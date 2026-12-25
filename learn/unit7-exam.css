@@ -1,0 +1,7 @@
+/* Source lesson statistics visuals, scoped to the comprehensive exam. */
+.stat-plot{display:inline-flex;vertical-align:middle;width:min(100%,250px);flex-direction:column;align-items:center;gap:2px;max-width:100%;font:600 15px system-ui,sans-serif;margin:3px}
+.scatter-chart{width:100%;height:auto;display:block;max-width:100%;aspect-ratio:250/248;border:1px solid #deded9;border-radius:8px}
+.box-plot{display:flex;width:min(100%,448px);margin:6px auto}.box-chart{width:100%;height:auto;display:block;border:1px solid #deded9;border-radius:8px}
+.exam-choices:has(.stat-plot){grid-template-columns:1fr}.choice:has(.stat-plot){min-height:0}.choice:has(.stat-plot) .choice-text{width:100%}.choice .box-plot{width:min(100%,448px)}
+.stat-table-wrap{max-width:100%;overflow-x:auto}.stat-table{margin:4px auto;border-collapse:collapse;font:600 1rem system-ui,sans-serif;text-align:center}.stat-table td,.stat-table th{padding:7px 8px;border:1px solid #deded9;white-space:nowrap}.stat-table th{background:#f7f7f5}
+@media(max-width:480px){.stat-table td,.stat-table th{padding:5px 6px;font-size:14px}.box-chart{min-width:0}.choice .stat-plot{width:min(100%,240px)}.choice .box-plot{width:100%}}

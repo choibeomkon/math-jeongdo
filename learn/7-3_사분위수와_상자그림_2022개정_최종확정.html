@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="중학교 3학년 사분위수와 상자그림를 기초부터 반복 연습하고 숙달을 확인하는 수학의 정도(正道) 학습 도구."><title>사분위수와 상자그림 | 수학 한걸음 · 수학의 정도(正道)</title>
+<style>
+:root{--ink:#182f39;--muted:#64747c;--line:#dce5e4;--surface:#fff;--bg:#f4f7f6;--teal:#176b66;--teal2:#23887d;--pale:#e7f5f1;--gold:#946116;--amber:#fff5df;--shadow:0 12px 40px #133b3310;--radius:24px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","맑은 고딕",Malgun Gothic,sans-serif;line-height:1.5}button{font:inherit;cursor:pointer;border:0;color:inherit}button:focus-visible{outline:3px solid #e4a93a;outline-offset:3px}button:disabled{cursor:default}a{color:inherit}header{background:#fff;border-bottom:1px solid var(--line)}.top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 24px}.brand{display:flex;align-items:center;gap:11px;background:none;padding:0;text-align:left;white-space:nowrap}.mark{display:grid;place-items:center;width:38px;height:38px;background:var(--teal);border-radius:12px;color:white;font-size:22px;font-weight:850}.brand b{font-size:20px;letter-spacing:-1px}.nav{display:flex;gap:7px}.nav button{background:none;border-radius:10px;padding:10px 15px;color:var(--muted);font-size:14px;font-weight:700}.nav button:hover,.nav button.active{background:var(--pale);color:var(--teal)}main{max-width:1000px;margin:0 auto;padding:34px 24px 60px}.sub{color:var(--muted);font-size:14px;font-weight:700;margin:0 0 8px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,37px);line-height:1.3;letter-spacing:-1.4px}h2{font-size:23px;letter-spacing:-.6px}h3{font-size:19px;letter-spacing:-.5px}p{line-height:1.6}.muted{color:var(--muted)}.small{font-size:13px}.hero{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius);padding:28px 30px;margin:0 0 23px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}.hero h1{margin:6px 0 12px}.hero .desc{color:var(--muted);font-size:15px}.heroMath{font-family:Cambria,"Times New Roman",serif;min-width:234px;background:#e9f3ef;border-radius:18px;padding:20px;text-align:center;font-size:34px;color:var(--teal);font-weight:700;letter-spacing:1px}.heroMath .mini{font-size:23px;display:block;margin-top:5px}.section-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 13px}.settings{display:flex;gap:5px;background:#e5ecea;border-radius:12px;padding:4px}.settings button{padding:7px 12px;background:none;border-radius:9px;font-weight:700;color:var(--muted);font-size:13px;white-space:nowrap}.settings button.selected{background:#fff;color:var(--teal);box-shadow:0 2px 5px #2145390c}.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.topic{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px 17px;text-align:left;display:grid;grid-template-columns:44px 1fr auto;gap:13px;align-items:center;transition:transform .15s,border .15s}.topic:hover{border-color:var(--teal2);transform:translateY(-2px)}.topic .num{border-radius:12px;background:#edf3f0;color:var(--teal);height:44px;display:grid;place-items:center;font-weight:800;font-size:17px}.topic .name{font-weight:800;letter-spacing:-.5px;font-size:17px;display:block}.topic .example{font-size:13px;color:var(--muted);display:block;margin-top:4px}.topic .arrow{font-size:22px;color:var(--teal)}.topic .status{display:block;font-size:12px;color:var(--teal);font-weight:700;margin-top:5px}.topic.mix{background:#eff8f5;border-color:#c6e5da}.resume{display:flex;align-items:center;gap:12px;justify-content:space-between;background:#e6f4ed;border:1px solid #c9e5d8;padding:14px 18px;border-radius:14px;margin-bottom:17px}.primary,.secondary,.quiet{border-radius:13px;font-weight:800;padding:14px 20px;min-height:48px;transition:background .15s}.primary{background:var(--teal);color:#fff}.primary:hover{background:#125852}.secondary{background:#fff;border:1px solid #b7ceca;color:var(--teal)}.secondary:hover{background:#e9f5f1}.quiet{background:#e8efed;color:var(--ink)}.quiet:hover{background:#dae8e3}.small-btn{font-size:14px;padding:10px 14px;min-height:0}.full{width:100%}.practice{max-width:740px;margin:auto}.back{background:none;color:var(--teal);padding:4px 0;font-size:14px;font-weight:800}.progress-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 7px;font-weight:750;font-size:14px;color:var(--muted)}.progress{width:100%;height:9px;background:#dde8e5;border-radius:8px;overflow:hidden}.progress>div{height:100%;background:var(--teal2);border-radius:8px;transition:width .25s}.practice-title{margin:27px 0 18px;font-size:clamp(23px,4vw,30px);letter-spacing:-.8px}.quiz-card{background:#fff;border:1px solid var(--line);border-radius:25px;padding:28px;box-shadow:var(--shadow)}.prompt{text-align:center;font-size:clamp(17px,3vw,21px);font-weight:700;word-break:keep-all}.equation-box{margin:18px auto 25px;min-height:125px;width:100%;background:#f0f5f3;display:grid;place-items:center;padding:24px 14px;border-radius:19px;text-align:center;font-weight:700;font-size:clamp(23px,4.8vw,43px);line-height:1.4;letter-spacing:.3px;overflow-wrap:anywhere}.equation-box.statement{font-family:inherit;font-size:clamp(19px,3.8vw,28px);word-break:keep-all}.math{font-family:Cambria,"Times New Roman","맑은 고딕",Malgun Gothic,serif}.rad{display:inline-flex;align-items:flex-start;vertical-align:middle;white-space:nowrap;line-height:1.1;font-family:Cambria,"Times New Roman",serif}.rad .sign{font-size:1.15em;line-height:1.06;margin-right:-.03em}.rad .body{border-top:.075em solid currentColor;padding:.03em .08em 0;line-height:1.08}.answers{display:grid;grid-template-columns:1fr 1fr;gap:13px}.choice{border:2px solid #dce5e4;background:#fff;border-radius:16px;min-height:88px;padding:14px 10px;position:relative;font-size:clamp(23px,4vw,34px);font-weight:750;color:var(--ink);display:grid;place-items:center}.choice .key{position:absolute;top:8px;left:9px;font-size:11px;line-height:1;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#edf1f0;color:#72817e}.choice:not(:disabled):hover{border-color:#67b7a3;background:#f1faf6}.choice.good{border-color:#42967d;background:#e2f5e9;color:#166b4f}.choice.wrong{border-color:#d8ad6c;background:#fff1d9;color:#995a16}.choice:disabled:not(.good):not(.wrong){opacity:.55}.choice .tag{position:absolute;right:8px;top:7px;font-family:system-ui;font-size:11px;font-weight:800}.toolsrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:17px 0 0}.hint{padding:15px 17px;background:#fff6e3;border:1px solid #f1d7a6;color:#785627;border-radius:13px;margin-top:15px;font-size:15px;font-weight:600}.feedback{margin-top:20px;border-radius:16px;padding:18px 19px;background:var(--pale);border:1px solid #c4e5d8}.feedback.no{background:var(--amber);border-color:#f0dbb0}.feedback h3{color:#146b4a;margin-bottom:9px;font-size:22px}.feedback.no h3{color:#8b5b19}.feedback .explain{font-size:16px;line-height:1.8;word-break:keep-all}.feedback .explain .math{font-size:1.1em;font-weight:700}.answer-line{font-weight:800;margin-top:8px}.next{margin:14px 0 0;font-size:18px;min-height:60px}.keyboard{text-align:center;font-size:12px;color:var(--muted);margin-top:15px}.results,.record{max-width:740px;margin:auto}.result-card{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:27px;box-shadow:var(--shadow)}.score-head{text-align:center}.result-score{font-size:65px;line-height:1.15;font-weight:850;color:var(--teal);margin:7px 0;letter-spacing:-2px}.result-score small{font-size:25px;letter-spacing:0}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:25px 0}.stat{border:1px solid var(--line);background:#f7faf8;border-radius:14px;padding:15px;text-align:center}.stat strong{font-size:24px;display:block;color:var(--teal)}.stat span{font-size:13px;color:var(--muted)}.actions{display:grid;gap:10px;margin-top:24px}.review-list{display:grid;gap:7px;margin:14px 0 0}.review-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:#f6f8f7;border-radius:12px;font-size:14px}.review-item strong{font-size:14px}.record-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid #e5eeea;padding:13px 0}.record-row:last-child{border-bottom:0}.record-row b{font-size:16px}.bar{height:6px;border-radius:4px;background:#e0e8e4;margin-top:8px;overflow:hidden}.bar>div{height:100%;background:var(--teal2)}.record-row .right{text-align:right;font-size:13px;color:var(--muted)}.footer-note{margin:22px 0;color:var(--muted);font-size:13px;text-align:center}.empty{background:#f7f9f8;padding:16px;border-radius:12px;color:var(--muted)}.danger{border:1px solid #d8c8c4;color:#92584d;background:#fff}.alert{color:#8b5b19;background:#fff3df;border:1px solid #f3d9a0;padding:10px;border-radius:12px;margin:10px auto;max-width:740px;font-size:13px}.hidden{display:none!important}
+@media(max-width:620px){.top{padding:12px 14px}.brand b{font-size:17px}.mark{width:33px;height:33px;font-size:19px}.nav button{padding:8px 9px;font-size:12px}main{padding:23px 13px 36px}.hero{display:block;padding:23px 18px}.heroMath{display:none}.topic-grid{grid-template-columns:1fr}.topic{padding:14px;gap:12px}.section-row{align-items:flex-start;flex-wrap:wrap}.quiz-card{padding:18px 13px;border-radius:20px}.equation-box{min-height:105px;margin:14px auto 18px}.choice{min-height:74px}.answers{gap:9px}.choice .key{font-size:10px;width:16px;height:16px;top:5px;left:5px}.choice .tag{font-size:10px;right:5px;top:5px}.result-card{padding:17px}.stat{padding:11px 4px}.stat strong{font-size:23px}.keyboard{display:none}.resume{flex-wrap:wrap}.feedback{padding:16px 12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Formula and responsive layout improvements */
+.formula-content{width:100%;text-align:center;line-height:1.55;word-break:keep-all;overflow-wrap:normal}.formula{display:inline-flex;white-space:nowrap;vertical-align:middle;align-items:center;max-width:100%;font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,"Times New Roman","맑은 고딕",serif;font-weight:700}.native-math{display:none;font-size:1em;math-style:normal}.math-fallback{display:inline-flex;align-items:center;white-space:nowrap;gap:.035em;line-height:1.2}.has-mathml .native-math{display:revert}.has-mathml .math-fallback{display:none}.r-fallback{display:inline-flex;align-items:stretch;vertical-align:middle;line-height:1.12}.r-glyph{font-size:1.35em;line-height:1;align-self:flex-start;margin-right:-.04em}.r-body{display:inline-flex;align-items:center;border-top:.075em solid currentColor;padding:.08em .09em 0;min-height:1.06em;white-space:nowrap}.fraction{display:inline-grid;grid-template-rows:1fr 1fr;text-align:center;vertical-align:middle;line-height:1.06;font-size:.82em;min-width:.8em;align-items:center;margin:0 .06em}.fraction>span:first-child{border-bottom:.075em solid currentColor;padding:0 .12em .08em}.fraction>span:last-child{padding:.08em .12em 0}.power{display:inline-flex;white-space:nowrap;align-items:baseline}.power sup{font-size:.62em;position:relative;top:-.52em;line-height:1}.mgroup{display:inline-flex;align-items:center;gap:.03em}.equation-box{display:flex;justify-content:center;align-items:center;min-height:125px;overflow:hidden}.equation-box .formula{font-size:1em}.equation-box.statement .formula{font-size:1.05em}.choice .choice-content{display:flex;align-items:center;justify-content:center;min-width:0;max-width:100%;padding:4px 9px}.choice .formula{font-size:.94em}.feedback .formula,.hint .formula{font-size:1.08em}.mistake-note{font-size:14px;line-height:1.65;margin-top:13px;padding-top:11px;border-top:1px solid #e9d7b6}.practice-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 14px}.practice-heading .practice-title{margin:0}.level-label{font-size:12px;font-weight:700;color:var(--teal);background:var(--pale);padding:6px 10px;border-radius:9px;white-space:nowrap}.difficulty-row{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:13px;color:var(--muted);font-weight:700;flex-wrap:wrap}.backup-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.heroMath>.formula{font-size:1em}.heroMath .mini{font-size:20px}.formula-content .formula{max-width:none}.choice .formula{max-width:none}.choice:disabled:not(.good):not(.wrong){opacity:.65}.settings button:focus-visible{outline-offset:1px}
+@media(max-width:620px){.equation-box{min-height:110px;padding:18px 8px}.equation-box .formula{font-size:1em}.choice .choice-content{padding:10px 2px 4px}.choice .formula{font-size:.88em}.difficulty-row{margin-top:1px}.practice-heading{gap:6px}.level-label{font-size:11px}.choice{min-height:83px}.settings button{padding:7px 9px}}
+@media(max-width:350px){.settings button{padding:6px 7px;font-size:12px}.choice .formula{font-size:.79em}.equation-box{font-size:23px}.topic .name{font-size:15px}.choice{padding:10px 3px}}
+
+.learning-mode{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 15px}.learn-choice{text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 17px;display:grid;gap:3px}.learn-choice b{font-size:18px;letter-spacing:-.5px}.learn-choice span{font-size:13px;color:var(--muted)}.learn-choice.chosen{border:2px solid var(--teal);background:var(--pale);padding:14px 16px;color:var(--teal)}.mastery-summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid var(--line);background:#fff;border-radius:14px}.mastery-summary b{font-size:15px}.mastery-summary button{white-space:nowrap}.chosen-answer{border-color:var(--teal2);background:var(--pale)!important;opacity:1!important;color:var(--teal)}.check-answer-note{background:#eef3f1;color:var(--muted);border-radius:12px;margin-top:18px;padding:14px 16px;font-size:15px}.mastery-result{border:1px solid #c2d9d0;background:#f1f7f4;padding:15px;border-radius:14px;margin:0 0 20px}.mastery-result p{font-size:14px;margin-top:5px}.check-review{margin-top:20px}.mistake-card{border:1px solid var(--line);border-radius:12px;margin-top:9px;overflow:hidden}.mistake-card summary{padding:12px;cursor:pointer;font-weight:700;background:#f4f8f6}.mistake-body{padding:14px}.review-formula{background:#eef3f1;border-radius:9px;text-align:center;padding:10px;margin:10px 0;font-size:25px}.mistake-body p{line-height:1.7}.mistake-body .explain{margin-top:10px}.record-row .right{max-width:60%;overflow-wrap:anywhere}
+@media(max-width:620px){.learning-mode{gap:7px}.learn-choice{padding:12px 10px}.learn-choice.chosen{padding:11px 9px}.learn-choice b{font-size:16px}.learn-choice span{font-size:12px}.mastery-summary{align-items:flex-start;flex-direction:column;gap:8px}.mastery-summary button{width:100%}.mastery-summary .small{font-size:12px}.record-row .right{max-width:none}.mistake-body{padding:10px}}
+
+.notebook-shortcut{margin-top:18px;padding:15px 17px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:#fff;border-radius:14px}.notebook-shortcut b{font-size:16px}.notebook-shortcut p{margin:3px 0 0}.notebook-shortcut button{white-space:nowrap}
+.note-controls{margin:0 0 13px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.note-select{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--muted)}.note-select select{max-width:210px;border:1px solid #b9d0c9;border-radius:10px;background:#fff;padding:9px;font:inherit;color:var(--ink)}.note-list{display:grid;gap:12px;margin-top:14px}.note-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 4px 14px #133b3309}.note-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.note-head b{font-size:15px}.note-head button{white-space:nowrap}.note-prompt{font-size:15px;font-weight:700;margin-top:12px;word-break:keep-all}.note-formula{background:#f1f5f3;border-radius:12px;padding:13px;text-align:center;font-size:clamp(20px,4vw,28px);line-height:1.7;word-break:keep-all;margin:8px 0 10px}.note-detail{font-size:14px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted)}.note-detail summary{cursor:pointer;font-weight:700;color:var(--teal);padding:4px 0}.note-detail-body{padding:10px 0 0;color:var(--ink);line-height:1.8;word-break:keep-all}.note-detail-body p+p{margin-top:8px}.note-pager{display:flex;align-items:center;justify-content:center;gap:16px;margin:18px 0}.note-pager button:disabled{opacity:.45}.empty-note{padding:24px 16px;text-align:center;border:1px solid var(--line);border-radius:14px;background:white;color:var(--muted);word-break:keep-all}.note-select select:focus-visible{outline:2px solid #e4a93a;outline-offset:2px}
+@media(max-width:480px){.top{flex-wrap:wrap;gap:8px;padding:10px 14px}.nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.nav button{width:100%;text-align:center;padding:8px 6px;font-size:13px}.notebook-shortcut{padding:12px;gap:7px}.notebook-shortcut b{font-size:14px}.notebook-shortcut button{font-size:12px;padding:9px}.note-card{padding:12px}.note-head b{font-size:14px}.note-head button{font-size:12px;padding:9px}.note-select select{max-width:190px}.note-controls{gap:8px}}
+
+.help-view{max-width:740px;margin:auto}.help-lead{font-size:17px;color:var(--muted);margin:7px 0 18px;word-break:keep-all}.guide-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}.guide-steps{list-style:none;padding:0;margin:0}.guide-steps li{display:flex;gap:13px;align-items:flex-start;padding:17px 19px;border-bottom:1px solid var(--line)}.guide-steps li:last-child{border-bottom:0}.guide-number{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--pale);color:var(--teal);font-weight:800}.guide-steps h2{font-size:17px;line-height:1.4;margin-bottom:5px}.guide-steps p{font-size:14px;line-height:1.7;color:var(--muted);word-break:keep-all}.guide-note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin:15px 0}.guide-note b{font-size:15px}.guide-note ul{margin:8px 0 0;padding-left:19px;color:var(--muted);font-size:13px;line-height:1.8;word-break:keep-all}.guide-note li+li{margin-top:4px}
+@media(max-width:600px){.top{flex-wrap:wrap;gap:8px;padding:10px 14px}.nav{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.nav button{width:100%;text-align:center;padding:8px 3px;font-size:12px;white-space:nowrap}.guide-steps li{padding:14px 12px;gap:10px}.guide-steps p{font-size:14px}.help-lead{font-size:15px;margin-bottom:13px}.guide-note{padding:12px}}
+
+.quick-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 14px;box-shadow:var(--shadow)}.quick-card .sub{margin-bottom:5px}.quick-card h2{font-size:23px;line-height:1.35;margin-bottom:4px}.quick-card .muted{font-size:14px}.quick-card>.primary,.quick-card>.secondary{margin-top:16px;font-size:17px;min-height:52px}.quick-info{display:flex;align-items:center;justify-content:space-between;gap:16px}.mastery-compact{background:var(--pale);border-radius:13px;padding:11px 14px;text-align:center;flex-shrink:0}.mastery-compact strong{display:block;color:var(--teal);font-size:23px;line-height:1.25}.mastery-compact span{display:block;font-size:12px;color:#436b61}.quick-rule{margin-top:10px;line-height:1.55}.resume-card{border-color:#c6e2d7}.last-result{padding:13px 16px}
+.learning-options,.result-more{border:1px solid var(--line);background:#fff;border-radius:15px;margin:14px 0;overflow:hidden}.learning-options>summary,.result-more>summary{cursor:pointer;list-style:none;padding:15px 17px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:750;color:var(--ink);word-break:keep-all}.learning-options>summary::-webkit-details-marker,.result-more>summary::-webkit-details-marker{display:none}.learning-options>summary::after,.result-more>summary::after{content:'+';color:var(--teal);font-size:22px;font-weight:500}.learning-options[open]>summary::after,.result-more[open]>summary::after{content:'−'}.learning-options>summary .small{display:block;font-weight:500;margin-top:3px}.options-body,.result-more-body{padding:0 16px 16px}.options-body .section-row{margin-top:17px}.result-recommend{padding:14px 0 7px}.result-recommend .primary{min-height:53px;font-size:16px}.result-more-body.actions{margin-top:0;gap:8px}.result-more-body h3{font-size:16px;margin:10px 0 6px}.result-home{margin-top:5px}.record-management .backup-row{margin:11px 0}.record-management #clear{margin-top:8px}.draft-answer{border-color:var(--teal2);background:var(--pale);color:var(--teal)}.confirm-guide{font-size:14px;color:var(--muted);margin-top:15px;text-align:center}.primary:disabled{opacity:.5;cursor:not-allowed}.quick-card .sub,.result-recommend .sub{font-size:13px}.quick-card .sub{margin-top:0}
+@media(max-width:600px){.hero{padding:18px 16px;margin-bottom:14px}.quick-card{padding:15px 13px}.quick-card h2{font-size:19px}.quick-info{gap:8px}.mastery-compact{padding:9px 10px}.mastery-compact strong{font-size:20px}.mastery-compact span{font-size:11px}.quick-card>.primary,.quick-card>.secondary{font-size:16px;margin-top:13px}.quick-rule{font-size:12px}.learning-options>summary,.result-more>summary{padding:14px 13px}.options-body,.result-more-body{padding:0 10px 12px}.result-recommend .primary{min-height:52px}.confirm-guide{font-size:13px}.quick-card .muted{font-size:13px}}
+.stat strong.stat-empty{font-size:clamp(14px,2.8vw,17px);line-height:1.4;min-height:1.98em;display:flex;align-items:center;justify-content:center;word-break:keep-all;color:var(--muted)}
+
+/* 수학의 정도(正道) 홈페이지 전용 연결: 저장소의 루트 자산을 재사용합니다. */
+@font-face{font-family:"GangwonEdu Modu";font-style:normal;font-weight:400;font-display:swap;src:url("../GangwonEduModu-Light.woff2") format("woff2")}
+@font-face{font-family:"GangwonEdu Modu";font-style:normal;font-weight:700;font-display:swap;src:url("../GangwonEduModu-Bold.woff2") format("woff2")}
+:root{color-scheme:light;--ink:#242424;--muted:#66635f;--line:#e7e5e0;--bg:#f8f7f5;--teal:#386b47;--teal2:#4b8059;--pale:#edf3eb;--shadow:0 9px 30px #2424240b}
+.site-integrated body{font-family:"GangwonEdu Modu","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+.brand{color:var(--ink);text-decoration:none;flex-shrink:0}
+.brand:focus-visible{outline:3px solid var(--teal);outline-offset:4px;border-radius:6px}
+.brand-fallback{display:flex;align-items:center;gap:10px}
+.brand-fallback[hidden],.site-logo[hidden]{display:none!important}
+.brand-fallback b{display:block;font-size:18px;line-height:1.25;letter-spacing:-.45px}
+.brand-fallback small{display:block;color:var(--muted);font-size:12px;font-weight:400;line-height:1.3}
+.site-logo{display:block;width:216px;height:auto}
+.top{max-width:1144px}
+.topic .name,.record-row b,.footer-note,.feedback h3,.note-head b,.practice-title{word-break:keep-all;overflow-wrap:anywhere}
+.equation-box{background:#f0f3ef}
+.choice{border-color:#dce5dd}
+.choice.draft-answer,.learn-choice.chosen{border-color:#6e9c77;background:#edf5ec;color:#386b47}
+.choice .tag,.choice .key{font-family:inherit}
+@supports (clip-path:polygon(0 0,100% 0,100% 100%)){
+ .r-fallback{gap:0;align-items:stretch}
+ .r-glyph{display:block;position:relative;align-self:stretch;flex:0 0 .62em;min-height:1.1em;font-size:1em;line-height:1;margin:0 -.035em 0 0;overflow:hidden;text-indent:-10000px}
+ .r-glyph::before{content:"";position:absolute;inset:0;background:currentColor;clip-path:polygon(0 56%,12% 51%,35% 84%,80% 0,100% 0,100% 7%,87% 7%,37% 100%,27% 100%,6% 61%,0 65%)}
+ .r-body{border-top:.075em solid currentColor}
+}
+@media(max-width:620px){
+ .top{padding:7px 13px;gap:5px;flex-wrap:wrap}
+ .site-logo{width:160px}
+ .brand-fallback b{font-size:17px}
+ .brand-fallback small{font-size:11px}
+ .nav{display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .nav button{min-height:44px;padding:8px 3px;font-size:13px;white-space:nowrap}
+ main{padding-top:15px}
+ .progress-header{margin-top:10px}
+ .practice-heading{margin:14px 0 10px}
+ .quiz-card{padding:14px 11px}
+ .equation-box{margin:10px auto 12px;min-height:92px;padding:12px 7px;font-size:clamp(25px,6.5vw,34px)}
+ .choice{min-height:80px;padding:10px 5px;font-size:27px}
+ .choice .formula{font-size:1em}
+ .choice .choice-content{padding:12px 1px 5px}
+ .choice .key{top:4px;left:4px}
+ .choice .tag{font-size:10px;right:4px;top:4px}
+ .answers{gap:8px}
+}
+@media(max-width:350px){
+ .site-logo{width:144px}
+ .top{padding:5px 10px;gap:3px}
+ main{padding:10px 10px 28px}
+ .progress-header{margin-top:5px}
+ .practice-heading{margin:10px 0 8px}
+ .practice-heading .practice-title{font-size:21px}
+ .level-label{font-size:10px}
+ .quiz-card{padding:11px 9px}
+ .equation-box{min-height:84px;margin:8px auto 10px;padding:9px 5px;font-size:25px}
+ .choice{min-height:76px;font-size:25px}
+ .answers{gap:7px}
+ .toolsrow{margin-top:10px}
+}
+
+/* 수학의 정도 공통 디자인 — 홈페이지(style.css) 및 중3 단원 페이지(grade3.css) 기준.
+   학습 UI는 독립 문서로 유지해 호스트 전역 CSS 충돌을 방지합니다. */
+:root{--ink:#242424;--muted:#66635f;--line:#e7e5e0;--surface:#fff;--bg:#fff;--soft:#f8f7f5;--teal:#386b47;--teal2:#386b47;--pale:#f4f3f0;--shadow:none;--radius:10px;--primary:#272727;--primary-hover:#444}
+body{background:#fff;color:var(--ink);line-height:1.65;min-height:100vh}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #777;outline-offset:3px}
+a{text-decoration:none}
+.site-header{background:#fff;border-bottom:1px solid var(--line)}
+.top{width:min(1080px,calc(100% - 64px));margin:0 auto;max-width:none;min-height:102px;padding:0;gap:24px;flex-wrap:nowrap}
+.site-logo{width:252px;height:auto}
+.brand{padding:0}
+.brand-fallback b{font-size:20px}
+.brand-fallback small{font-size:12px}
+.mark{background:var(--primary);border-radius:8px}
+.site-nav{display:flex;align-items:center;gap:32px;font-size:14px;font-weight:700;white-space:nowrap}
+.site-nav[hidden]{display:none!important}
+.site-nav a{padding:12px 0}
+.site-nav a:hover,.unit-back:hover{text-decoration:underline;text-underline-offset:5px}
+.tool-nav-wrap{width:min(760px,calc(100% - 48px));margin:25px auto 0}
+.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;width:100%;border:1px solid #dfdcd7;border-radius:7px;overflow:hidden;background:#fff}
+.nav button{font-size:15px;font-weight:700;min-height:48px;white-space:nowrap;padding:10px 8px;border-radius:0;background:#fff;color:#444}
+.nav button+button{border-left:1px solid #dfdcd7}
+.nav button:hover{background:#f5f4f1;color:#242424}
+.nav button.active,.nav button.active:hover{background:#292929;color:#fff}
+.nav button:focus-visible{outline-offset:-4px}
+main{width:min(760px,calc(100% - 48px));max-width:none;padding:24px 0 58px}
+.practice,.results,.record,.help-view{max-width:none}
+.unit-back{display:inline-flex;align-items:center;min-height:36px;font-size:14px;font-weight:700;color:#555;margin:0 0 8px}
+.hero{border:0;border-radius:0;box-shadow:none;padding:12px 0 25px;gap:20px;margin:0 0 22px;border-bottom:1px solid var(--line);background:#fff}
+.hero h1{font-size:clamp(29px,4vw,39px);line-height:1.35;letter-spacing:-.035em;margin:8px 0 12px}
+.hero .sub{font-weight:400;font-size:14px;line-height:1.7}
+.hero .desc{line-height:1.8;word-break:keep-all}
+.heroMath{background:#f4f3f0;color:var(--ink);min-width:218px;padding:22px 16px;border-radius:12px}
+.heroMath .mini{color:#595959}
+h2{font-size:23px;font-weight:700;letter-spacing:-.025em}
+h3{font-weight:700;letter-spacing:-.025em}
+.quick-card,.quiz-card,.result-card,.topic,.guide-card,.guide-note,.note-card,.notebook-shortcut,.learning-options,.result-more,.resume,.stat,.empty-note{border-radius:10px;border-color:var(--line);box-shadow:none}
+.quick-card{padding:22px 20px}
+.quick-card .sub,.result-recommend .sub{color:#66635f}
+.quick-info{gap:12px}
+.mastery-compact{background:var(--soft);border:1px solid var(--line);border-radius:8px}
+.mastery-compact strong,.mastery-compact span{color:var(--ink)}
+.primary,.secondary,.quiet{border-radius:8px;font-weight:700}
+.primary{background:var(--primary);color:#fff}
+.primary:hover{background:var(--primary-hover)}
+.secondary{background:#fff;border:1px solid #d1cec8;color:var(--ink)}
+.secondary:hover{background:#f4f3f0}
+.quiet{background:#f4f3f0;color:var(--ink)}
+.quiet:hover{background:#eceae6}
+.danger{color:#92584d;border-color:#d8c8c4;background:#fff}
+.back{color:#4b4b4b}
+.settings{border:1px solid #dfdcd7;background:#f4f3f0;border-radius:7px;padding:3px}
+.settings button{border-radius:5px;color:#555;box-shadow:none;min-height:34px}
+.settings button.selected{background:#292929;color:#fff;box-shadow:none}
+.learn-choice{border-color:var(--line);border-radius:8px;color:#555;background:#fff}
+.learn-choice.chosen{border-color:#292929;color:#242424;background:#f4f3f0}
+.topic:hover{border-color:#999;background:#fafaf9;transform:none}
+.topic .num,.guide-number{background:#f4f3f0;color:#414141;border-radius:7px}
+.topic .arrow,.learning-options>summary::after,.result-more>summary::after{color:#666}
+.topic.mix{background:#faf9f7;border-color:var(--line)}
+.resume,.resume-card{background:#faf9f7;border-color:var(--line)}
+.progress{background:#eae8e4;border-radius:4px;height:8px}
+.progress>div{background:#292929;border-radius:4px}
+.level-label{background:#f4f3f0;color:#555;border-radius:5px}
+.equation-box,.note-formula,.review-formula{background:#f4f3f0;border-radius:8px;color:var(--ink)}
+.quiz-card{padding:26px}
+.choice{border-color:#dedbd6;border-radius:8px}
+.choice .key{background:#f4f3f0;color:#67645f;border-radius:4px}
+.choice:not(:disabled):hover{background:#faf9f7;border-color:#777}
+.choice.draft-answer,.choice.draft-answer:not(:disabled):hover{background:#f4f3f0;color:#242424;border-color:#292929}
+.choice.good{border-color:#386b47;background:#edf4ea;color:#285335}
+.choice.wrong{border-color:#d8ad6c;background:#fff1d9;color:#995a16}
+.feedback:not(.no){background:#edf4ea;border-color:#cddfca}
+.feedback:not(.no) h3{color:#285335}
+.feedback{border-radius:8px}
+.hint{border-radius:8px}
+.result-score{color:#242424}
+.stat{background:#f8f7f5}
+.stat strong{color:#242424}
+.stat strong.stat-empty{color:var(--muted)}
+.review-item,.empty,.check-answer-note{background:#f8f7f5;border-radius:7px}
+.record-row{border-color:var(--line)}
+.bar{background:#eae8e4}
+.bar>div{background:#386b47}
+.note-select select{border-color:#d1cec8;border-radius:7px}
+.note-detail summary{color:#333}
+.footer-note{font-size:12px;color:#727272}
+@media(max-width:800px){.top{width:calc(100% - 40px)}.site-nav{gap:20px}}
+@media(max-width:620px){
+ .top{width:calc(100% - 28px);min-height:0;padding:7px 0;gap:8px;flex-wrap:nowrap}
+ .site-logo{width:174px}
+ .site-nav{gap:10px;font-size:12px}
+ .site-nav a{min-height:44px;display:flex;align-items:center;padding:8px 1px}
+ .brand-fallback b{font-size:17px}
+ .brand-fallback small{font-size:11px}
+ .tool-nav-wrap{width:calc(100% - 28px);margin:12px auto 0}
+ .nav button{min-height:44px;font-size:13px;padding:8px 3px}
+ main{width:calc(100% - 28px);padding:15px 0 35px}
+ .unit-back{font-size:13px;margin:0;min-height:32px}
+ .hero{padding:10px 0 18px;margin-bottom:15px}
+ .hero h1{font-size:30px;margin:6px 0 9px}
+ .hero .sub{font-size:13px}
+ .heroMath{display:none}
+ .quick-card{padding:16px 14px}
+ .quiz-card{padding:14px 11px}
+ .result-card{padding:17px}
+}
+@media(max-width:350px){
+ .top{width:calc(100% - 20px);padding:5px 0;gap:4px}
+ .site-logo{width:145px}
+ .site-nav{gap:7px;font-size:12px}
+ .brand-fallback b{font-size:15px}
+ .tool-nav-wrap{width:calc(100% - 20px);margin-top:8px}
+ main{width:calc(100% - 20px);padding:9px 0 28px}
+ .hero h1{font-size:28px}
+ .quiz-card{padding:11px 9px}
+}
+
+.chosen-answer{border-color:#292929;background:#f4f3f0!important;color:#242424}
+.mistake-card{border-radius:8px}
+.mistake-card summary{background:#f8f7f5}
+.mastery-result{border-radius:8px;background:#f5f7f3;border-color:#d9e4d5}
+@media(min-width:621px){
+ main:has(.practice){padding-top:12px}
+ .practice .progress-header{margin-top:9px;margin-bottom:5px}
+ .practice-heading{margin:14px 0 10px}
+ .quiz-card{padding:18px 20px}
+ .practice .equation-box{margin:12px auto 15px;min-height:110px;padding:14px 12px}
+ .practice .choice{padding:10px 8px}
+ .practice .toolsrow{margin-top:12px}
+}
+
+/* Long algebra, root comparisons and multi-part options in this unit. */
+.topic-grid .topic{grid-template-columns:44px minmax(0,1fr) auto;min-width:0}
+.topic .example{overflow-wrap:anywhere;line-height:1.65}
+.topic .example .formula{font-size:1em;max-width:100%;overflow-x:visible;vertical-align:middle}
+.topic .name{word-break:keep-all;overflow-wrap:anywhere}
+.settings{max-width:100%;flex-wrap:wrap}
+.resume>div{min-width:0;overflow-wrap:anywhere}
+.answers:has(.choice:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.choice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:20px minmax(0,1fr);gap:3px;min-width:0;align-items:center;justify-items:center;padding:8px 10px 12px}
+.choice .key{position:static;grid-row:1;grid-column:1;justify-self:start}
+.choice .tag{position:static;grid-row:1;grid-column:2;justify-self:end;white-space:nowrap;line-height:1.3}
+.choice .choice-content{grid-row:2;grid-column:1/-1;min-width:0;max-width:100%;width:100%;padding:0;justify-content:safe center;overflow-x:visible;}
+.choice .formula{max-width:none}
+.equation-box{min-width:0;overflow:hidden}
+.equation-box .formula-content{max-width:100%;min-width:0;white-space:pre-line;overflow-x:visible;}
+.single-formula{display:flex;justify-content:safe center;align-items:center}
+.single-formula>.formula{flex-shrink:0;max-width:none}
+.formula-content:not(.single-formula) .formula,.feedback .formula,.hint .formula,.note-formula .formula,.note-detail-body .formula,.review-formula .formula,.mistake-body .formula{max-width:100%;overflow-x:visible;justify-content:safe center;;vertical-align:middle}
+.note-formula,.review-formula{overflow-wrap:anywhere;white-space:pre-line;overflow-x:visible}
+
+.progress-header>span{min-width:0;overflow-wrap:anywhere}
+.stat strong{overflow-wrap:anywhere}
+@media(max-width:620px){
+ .choice{min-height:76px;padding:7px 6px 11px;grid-template-rows:17px minmax(0,1fr)}
+ .choice .tag{font-size:10px}
+ .choice .choice-content{padding:0}
+ .quiz-card .toolsrow{flex-wrap:wrap}
+ .topic-grid .topic{grid-template-columns:40px minmax(0,1fr) auto}
+ .practice-heading h1{min-width:0;overflow-wrap:anywhere}
+ .equation-box.math{font-size:clamp(19px,4.4vw,29px)}
+ .equation-box.statement{font-size:clamp(16px,4.2vw,22px)}
+ .record-row .right{max-width:145px;overflow-wrap:anywhere}
+}
+@media(max-width:350px){.choice .tag{font-size:9px}.choice .choice-content{font-size:21px}}
+
+
+/* Shared responsive layout: one page scroll, no nested scrolling for ordinary formulas. */
+main,#app,.practice,.results,.record,.help-view,.quiz-card,.note-list,.note-card,.note-detail-body,.mistake-body{min-width:0;max-width:100%}
+.hero>div,.quick-info>div,.resume>div,.record-row>div,.review-item>*,.note-head>div,.notebook-shortcut>div,.guide-steps li>div,.topic>span,.topic>div{min-width:0}
+.answers{grid-template-columns:repeat(2,minmax(0,1fr))}
+.answers:has(.choice:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.answers.wide-options{grid-template-columns:minmax(0,1fr)!important}
+.answers.wide-options .choice{min-height:64px}
+.choice .choice-content,.equation-box .formula-content,.note-formula,.review-formula,.visual-scroll{overflow:visible;min-width:0;max-width:100%}
+.equation-box{overflow:visible}
+.formula:not(.fit-scroll){max-width:none!important;overflow:visible!important;flex:0 0 auto;white-space:nowrap}
+.formula.fit-scroll{max-width:100%;overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start;flex:0 1 auto;white-space:nowrap;vertical-align:middle;padding-block:3px;scrollbar-width:thin}
+.formula.fit-scroll>.native-math,.formula.fit-scroll>.math-fallback{flex:none}
+.formula-content{overflow-wrap:anywhere;word-break:keep-all}
+.single-formula,.choice .choice-content{justify-content:safe center}
+.choice .tag{white-space:normal;overflow-wrap:anywhere;text-align:right}
+.prompt,.explain,.hint,.note-prompt,.note-detail-body,.mistake-body,.record-row,.review-item,.quick-card,.guide-card,.notebook-shortcut{overflow-wrap:anywhere}
+.note-head,.quick-info,.notebook-shortcut,.review-item,.resume{flex-wrap:wrap}
+.note-select{max-width:100%}
+.note-select select{min-width:0;max-width:min(190px,100%)}
+.sqrt-table{max-width:100%;width:100%;table-layout:fixed}
+.sqrt-table th,.sqrt-table td{overflow-wrap:anywhere}
+.lesson-diagram{max-width:100%;height:auto}
+@media(max-width:620px){
+ .practice .progress-header{margin:9px 0 5px}
+ .practice-heading{margin:11px 0 9px}
+ .practice .equation-box{min-height:90px;padding:12px 8px;margin:10px auto 13px}
+ .practice .answers{gap:8px}
+ .practice .choice{min-height:68px;padding:7px 6px 9px}
+ .practice .toolsrow{margin-top:10px}
+ .practice .keyboard{display:none}
+ .site-nav{min-width:0;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;row-gap:0}
+ .top .brand{min-width:0;max-width:100%;flex:0 1 auto}
+ .site-logo{max-width:100%;height:auto}
+ .nav button{white-space:normal;overflow-wrap:anywhere}
+ .sqrt-table th,.sqrt-table td{padding:6px 1px}
+}
+@media(max-width:350px){
+ .site-nav{gap:3px 6px}
+ .top .brand{flex-shrink:1}
+ .brand-fallback{gap:4px}
+ .brand-fallback .mark{flex-shrink:0}
+ .brand-fallback b{white-space:normal;font-size:14px}
+ .brand-fallback small{white-space:normal}
+ .note-select{width:100%}
+ .note-select select{max-width:calc(100% - 40px)}
+ .note-pager{gap:8px}
+}
+
+/* 종합 시험: 기존 학습 도구의 카드·답안 버튼 디자인 재사용 */
+.exam-entry{margin-top:12px}.exam-topic{width:100%;grid-template-columns:44px minmax(0,1fr) auto}.exam-topic:disabled{opacity:.75;cursor:default;transform:none}.exam-topic:disabled:hover{border-color:var(--line);background:#faf9f7}.exam-last{margin-top:8px}.exam-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.exam-nav button:disabled{opacity:.45}@media(max-width:620px){.exam-topic{grid-template-columns:40px minmax(0,1fr) auto}.exam-nav .secondary{padding:12px 6px;font-size:14px}}
+/* 80점 이상 달성 시 표시하는 단원 트로피 */
+.trophy-icon{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;font-size:26px;line-height:1;background:radial-gradient(circle,#fff8d6,#f8e5a2);border:1px solid #d7aa49;border-radius:10px;color:#86560b;box-shadow:0 0 9px #edc65966}
+.trophy-icon::before,.trophy-icon::after{position:absolute;content:"✦";color:#a96a08;text-shadow:0 0 5px #ffd455;pointer-events:none;line-height:1;animation:trophy-twinkle 2.8s ease-in-out infinite}
+.trophy-icon::before{top:1px;right:1px;font-size:11px}
+.trophy-icon::after{bottom:2px;left:2px;font-size:9px;animation-delay:1.4s}
+@keyframes trophy-twinkle{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.13)}}
+.exam-topic .num.trophy-icon{background:radial-gradient(circle,#fff8d6,#f8e5a2);border:1px solid #d7aa49;color:#86560b;font-size:25px}
+.exam-topic .trophy-status{color:#86560b;font-weight:700}
+.trophy-celebration{display:flex;align-items:center;gap:13px;padding:14px;margin:14px 0;border:1px solid #d9b967;border-radius:10px;background:linear-gradient(120deg,#fffbec,#fff0bf);color:#795110;text-align:left;overflow:hidden}
+.trophy-celebration .trophy-icon{width:54px;height:54px;font-size:34px}
+.trophy-celebration b{display:block;font-size:17px;line-height:1.35}
+.trophy-celebration p{margin:4px 0 0;font-size:13px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.trophy-icon::before,.trophy-icon::after{animation:none;opacity:1}}
+/* 시험 중 학습 메뉴 잠금: 평상시 디자인은 변경하지 않음 */
+.nav button:disabled,.nav button:disabled:hover{background:#f5f4f1;color:#777;cursor:not-allowed}
+.brand[aria-disabled="true"],.site-nav[aria-disabled="true"]{pointer-events:none;cursor:default}
+.exam-lock-notice{margin:8px 0 12px;color:var(--muted);font-size:13px}
+.plain-answer{font-family:system-ui,sans-serif;font-size:.76em;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;white-space:normal;display:inline-block;max-width:100%}
+/* 통계의 산점도: 기존 문제 카드 내부에서만 사용 */
+.stat-plot{display:inline-flex;vertical-align:middle;width:min(100%,250px);flex-direction:column;align-items:center;gap:2px;max-width:100%;font:600 15px system-ui,sans-serif;margin:3px}
+.scatter-chart{width:100%;height:auto;display:block;max-width:100%;aspect-ratio:250/248;border:1px solid var(--line);border-radius:8px}
+.plot-label{font-size:16px;font-weight:800;color:var(--ink)}
+.choice .stat-plot{width:min(100%,235px);margin:0}
+.answers:has(.stat-plot) .choice{min-height:0}
+.heroMath .stat-plot{width:180px;margin:0}
+@media(max-width:480px){.answers:has(.stat-plot){grid-template-columns:1fr}.choice .stat-plot{width:min(100%,240px)}.equation-box .stat-plot{margin:2px 0}}
+
+.box-plot{display:flex;width:min(100%,448px);margin:6px auto}.box-chart{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}.choice .box-plot{width:min(100%,448px)}.answers:has(.box-plot){grid-template-columns:1fr}.heroMath .box-plot{width:220px}.formula-content:has(.box-plot){white-space:normal}
+.stat-table-wrap{max-width:100%;overflow-x:auto}.stat-table{margin:4px auto;border-collapse:collapse;font:600 1rem system-ui,sans-serif;text-align:center}.stat-table td,.stat-table th{padding:7px 10px;border:1px solid var(--line);white-space:nowrap}.stat-table th{background:#f2f4f1}@media(max-width:480px){.stat-table td,.stat-table th{padding:5px 7px}} .quartile-guide p{line-height:1.65;margin:7px 0}.quartile-guide .box-input{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;margin:8px 0;font:inherit}.quartile-reminder{margin:0 0 8px;text-align:center}.box-plot{width:min(100%,448px)} @media(max-width:480px){.box-chart text{font-size:18px}} </style><link rel="stylesheet" href="../typography.css?v=20261225-r6"></head><body>
+<header class="site-header"><div class="top"><a class="brand" id="brand" href="#app" aria-label="학습 홈"><img id="siteLogo" class="site-logo" width="2172" height="724" alt="MATHKONI 수학의 정도(正道)" hidden><span id="brandFallback" class="brand-fallback"><span class="mark">√</span><span><b>수학의 정도(正道)</b><small>수학 한걸음</small></span></span></a><nav id="siteNav" class="site-nav" aria-label="주 메뉴" hidden><a href="../learning.html?v=20261226-r18">학습 도구</a><a href="../progress.html?v=9">학습 현황</a><a href="../philosophy.html?v=20261225-r11">교육 철학</a></nav></div></header><div class="tool-nav-wrap"><nav class="nav" aria-label="학습 메뉴"><button id="homeNav">학습하기</button><button id="noteNav">오답노트</button><button id="recordNav">내 기록</button><button id="helpNav">사용 안내</button></nav></div>
+<main id="app"></main><noscript>학습을 시작하려면 브라우저에서 자바스크립트를 허용해주세요.</noscript>
+<script>
+
+'use strict';
+const KEY='math_step_g3_7_3_boxplot_2022_v2', VERSION=9, UNIT_ID='grade3-7-3';
+const TOPICS=[{"id":1,"title":"제1사분위수 구하기","example":"예) 아래쪽 절반의 중앙값","choices":4},{"id":2,"title":"제2사분위수 구하기","example":"예) 전체 자료의 중앙값","choices":4},{"id":3,"title":"제3사분위수 구하기","example":"예) 위쪽 절반의 중앙값","choices":4},{"id":4,"title":"상자그림 읽기","example":"예) 다섯 값 읽기","choices":4},{"id":5,"title":"자료에 맞는 상자그림 고르기","example":"예) 다섯 값으로 나타내기","choices":4},{"id":6,"title":"두 상자그림 비교하기","example":"예) 중앙값과 상자의 길이 비교","choices":3},{"id":7,"title":"두 집단의 분포 해석하기","example":"예) 실제 기록의 중심과 퍼진 정도","choices":4},{"id":8,"title":"상자그림 구성하는 다섯 값 고르기","example":"예) 최솟값부터 최댓값까지","choices":4},{"id":9,"title":"개념 확인 OX","example":"예) 사분위수와 상자그림","choices":2}];
+const TYPE_COUNT=TOPICS.length, MIX_ID=TYPE_COUNT+1, EXAM_SIZE=TYPE_COUNT*2, TYPE_IDS=TOPICS.map(t=>t.id), BACKUP_APP="math-step-"+UNIT_ID;
+const CAUSES={calc:'계산 및 자료 확인',concept:'개념 구별'};
+const MESSAGES={calc:'자료와 조건을 다시 읽고 계산 과정 또는 그래프의 좌표를 확인해 보세요.',concept:'문제에 사용된 개념의 뜻과 조건을 확인해 보세요.'};
+let seedState=null;
+function randomUnit(){if(seedState===null)return Math.random();seedState=(seedState+0x6D2B79F5)>>>0;let t=seedState;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;}
+const app=document.querySelector('#app'), rand=(a,b)=>a+Math.floor(randomUnit()*(b-a+1)), pick=a=>a[rand(0,a.length-1)];
+const shuffle=a=>{let b=[...a];for(let i=b.length-1;i>0;i--){let j=rand(0,i);[b[i],b[j]]=[b[j],b[i]]}return b};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rad=x=>'√{'+x+'}',frac=(n,d)=>'F{'+n+'/'+d+'}',neg=x=>x==='0'?'0':'−'+x,pm=x=>x==='0'?'0':'±'+x,mark=x=>'⟦'+x+'⟧';
+const topic=id=>TOPICS.find(t=>t.id===id)||{id:MIX_ID,title:"집중 복습"},pct=(a,b)=>b?Math.round(a/b*100):0;
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),gcd=(a,b)=>b?gcd(b,a%b):a;
+function accessible(s){let b=decodeBox(s);if(b)return (b.label?b.label+" ":"")+"상자그림: "+b.a.join(", ");let p=decodePlot(s);if(p)return (p.label?p.label+' ':'')+'산점도 '+p.points.map(q=>'('+q.join(', ')+')').join(', ');return String(s).replace(/F\{(\d+)\/(\d+)\}/g,'$2분의 $1').replace(/√\{/g,'제곱근 ').replace(/\}/g,' ').replace(/²/g,'의 제곱').replace(/±/g,'플러스 마이너스 ').replace(/−/g,'마이너스 ')}
+// A small, offline formula renderer: native MathML and a complete CSS fallback.
+function parseFormula(source){
+ const s=String(source);let i=0;
+ function token(){let ch=s[i];if(ch==='√'&&s[i+1]==='{'){i+=2;let children=seq('}');if(s[i]==='}')i++;return {k:'root',children}}
+ if(ch==='F'&&s[i+1]==='{'){i+=2;let end=s.indexOf('}',i);if(end===-1)end=s.length;let [n,d]=s.slice(i,end).split('/');i=end+1;return {k:'frac',n:n||'0',d:d||'1'}}
+ if(ch==='('){i++;let children=seq(')');if(s[i]===')')i++;return {k:'group',children}}
+ let m=s.slice(i).match(/^\d+(?:\.\d+)?/);if(m){i+=m[0].length;return {k:'num',v:m[0]}}
+ i++;return {k:/^[+−±=×÷□]$/.test(ch)?'op':'text',v:ch}}
+ function seq(stop){let a=[];while(i<s.length&&s[i]!==stop){if(s[i]===' '){i++;continue}if(s[i]==='²'&&a.length){i++;a[a.length-1]={k:'sq',base:a[a.length-1]}}else a.push(token())}return a}
+ return seq('');
+}
+function renderNodes(nodes,native){
+ const each=(n)=>{if(n.k==='num')return native?'<mn>'+esc(n.v)+'</mn>':esc(n.v);
+ if(n.k==='op'||n.k==='text')return native?'<'+(n.k==='op'?'mo':'mtext')+'>'+esc(n.v)+'</'+(n.k==='op'?'mo':'mtext')+'>':'<span>'+esc(n.v)+'</span>';
+ if(n.k==='root')return native?'<msqrt><mrow>'+renderNodes(n.children,true)+'</mrow></msqrt>':'<span class="r-fallback"><span class="r-glyph">√</span><span class="r-body">'+renderNodes(n.children,false)+'</span></span>';
+ if(n.k==='frac')return native?'<mfrac><mn>'+esc(n.n)+'</mn><mn>'+esc(n.d)+'</mn></mfrac>':'<span class="fraction"><span>'+esc(n.n)+'</span><span>'+esc(n.d)+'</span></span>';
+ if(n.k==='group')return native?'<mrow><mo>(</mo>'+renderNodes(n.children,true)+'<mo>)</mo></mrow>':'<span class="mgroup">('+renderNodes(n.children,false)+')</span>';
+ if(n.k==='sq')return native?'<msup>'+each(n.base)+'<mn>2</mn></msup>':'<span class="power">'+each(n.base)+'<sup>2</sup></span>';
+ return ''};
+ return nodes.map(each).join('');
+}
+function formula(s){if(decodeBox(s))return boxHTML(s);if(decodePlot(s))return plotHTML(s);if(/[가-힣]/.test(String(s)))return '<span class="plain-answer">'+esc(s)+'</span>';let n=parseFormula(s);return '<span class="formula" role="math" aria-label="'+esc(accessible(s))+'"><math class="native-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-hidden="true"><mrow>'+renderNodes(n,true)+'</mrow></math><span class="math-fallback" aria-hidden="true">'+renderNodes(n,false)+'</span></span>'}
+
+function decodePlot(s){
+ const m=String(s).match(/^\[\[PLOT:([AB]?)\|((?:\d,\d)(?:;\d,\d){2,8})\]\]$/);
+ if(!m)return null;let points=m[2].split(';').map(p=>p.split(',').map(Number));
+ if(points.some(p=>p.some(n=>!Number.isInteger(n)||n<0||n>9))||new Set(points.map(p=>p.join(','))).size!==points.length)return null;
+ return {label:m[1],points};
+}
+function plotHTML(s){
+ const p=decodePlot(s);if(!p)return esc(s);
+ const x=v=>28+v*20,y=v=>220-v*20, ticks=range(1,9);
+ const grid=ticks.map(v=>'<path d="M '+x(v)+' 20 V 220 M 28 '+y(v)+' H 228" stroke="#deded9" stroke-width=".75"/><text x="'+x(v)+'" y="235" text-anchor="middle">'+v+'</text><text x="20" y="'+(y(v)+3)+'" text-anchor="end">'+v+'</text>').join('');
+ let pts=p.points.map(([a,b])=>'<circle cx="'+x(a)+'" cy="'+y(b)+'" r="4.4" fill="#245e56" stroke="#fff" stroke-width=".5"/>').join('');
+ let desc=(p.label?p.label+' 산점도: ':'산점도: ')+p.points.map(q=>'('+q.join(', ')+')').join(', ');
+ return '<span class="stat-plot">'+(p.label?'<span class="plot-label">'+esc(p.label)+'</span>':'')+'<svg class="scatter-chart" viewBox="0 0 250 248" role="img" aria-label="'+esc(desc)+'" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="250" height="248" rx="8" fill="white"/><g fill="#404040" font-family="system-ui,sans-serif" font-size="10">'+grid+'<path d="M 28 16 V 220 H 234 M 24 22 L 28 16 L 32 22 M 228 216 L 234 220 L 228 224" fill="none" stroke="#484848" stroke-width="1.3"/><text x="19" y="234">0</text><text x="238" y="222">x</text><text x="31" y="13">y</text>'+pts+'</g></svg></span>';
+}
+
+function decodeBox(s){
+ const m=String(s).match(/^\[\[BOX:([AB]?)\|((?:\d{1,2}(?:\.5)?)(?:,\d{1,2}(?:\.5)?){4})\]\]$/);
+ if(!m)return null;const a=m[2].split(',').map(Number);
+ if(a.some((v,i)=>v<0||v>20||(i>0&&v<a[i-1])))return null;
+ return {label:m[1],a};
+}
+function boxHTML(s){
+ const p=decodeBox(s);if(!p)return esc(s);
+ const [a,b,c,d,e]=p.a,x=v=>24+v*20;
+ const halfTicks=range(0,39).map(i=>i/2+.5).filter(v=>!Number.isInteger(v)).map(v=>'<path d="M '+x(v)+' 76 V 79" stroke="#aaa"/>').join('');
+ const ticks=range(0,20).map(v=>'<path d="M '+x(v)+' 74 V '+(v%2===0?82:78)+'" stroke="#555"/>'+(v%2===0?'<text x="'+x(v)+'" y="99" text-anchor="middle">'+v+'</text>':'')).join('');
+ const desc=(p.label?p.label+' ':'')+'상자그림: 최솟값 '+a+', 제1사분위수 '+b+', 중앙값 '+c+', 제3사분위수 '+d+', 최댓값 '+e;
+ return '<span class="stat-plot box-plot">'+(p.label?'<span class="plot-label">'+p.label+'</span>':'')+'<svg class="box-chart" viewBox="0 0 448 108" role="img" aria-label="'+esc(desc)+'" xmlns="http://www.w3.org/2000/svg"><rect width="448" height="108" rx="8" fill="white"/><g font-family="system-ui,sans-serif" font-size="16" fill="#333"><path d="M 24 76 H 424" stroke="#555"/>'+halfTicks+ticks+[...new Set(p.a)].map(v=>'<path d="M '+x(v)+' 60 V 75" stroke="#9aa9a5" stroke-dasharray="2 2"/>').join('')+'<path d="M '+x(a)+' 40 H '+x(e)+' M '+x(a)+' 27 V 53 M '+x(e)+' 27 V 53" stroke="#245e56" stroke-width="2" fill="none"/><rect x="'+x(b)+'" y="22" width="'+(x(d)-x(b))+'" height="36" fill="#dcece7" stroke="#245e56" stroke-width="2"/><path d="M '+x(c)+' 22 V 58" stroke="#245e56" stroke-width="3"/></g></svg></span>';
+}
+
+function tableHTML(s){const rows=String(s).split('\n');if(rows.length!==2)return null;const a=rows.map(r=>r.match(/^(자료|도수|x|y)\s*:\s*(.+)$/));if(!a.every(Boolean)||!((a[0][1]==='자료'&&a[1][1]==='도수')||(a[0][1]==='x'&&a[1][1]==='y')))return null;const values=a.map(m=>m[2].split(/\s+/));if(values[0].length!==values[1].length||values[0].length>9||values.some(r=>r.some(v=>!/^[-−]?\d+(?:\.\d+)?$/.test(v))))return null;return '<div class="stat-table-wrap"><table class="stat-table" aria-label="'+(a[0][1]==='x'?'두 변량의 자료':'도수 자료')+'"><tbody>'+a.map((m,i)=>'<tr><th scope="row">'+esc(m[1])+'</th>'+values[i].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+ function prose(s){const table=tableHTML(s);if(table)return table;return String(s).split(/(\[\[BOX:[AB]?\|[0-9,.]+\]\]|\[\[PLOT:[AB]?\|[0-9,;]+\]\]|⟦[^⟧]*⟧)/g).map(x=>decodeBox(x)?boxHTML(x):decodePlot(x)?plotHTML(x):x.startsWith('⟦')&&x.endsWith('⟧')?formula(x.slice(1,-1)):esc(x)).join('')}
+try{if(typeof CSS!=='undefined'&&CSS.supports('math-style','normal'))document.documentElement.classList.add('has-mathml')}catch(e){}
+function semanticKey(t,p,e){
+ let expr=String(e).replace(/−/g,'-');
+ // Normalize unordered data lists, including blanks and text-labelled data.
+ expr=expr.replace(/(?:-?\d+(?:\.\d+)?|□)(?:, (?:-?\d+(?:\.\d+)?|□)){2,}/g,s=>s.split(', ').sort((a,b)=>a==='□'?1:b==='□'?-1:Number(a)-Number(b)).join(','));
+ expr=expr.replace(/\[\[PLOT:([AB]?)\|([0-9,;]+)\]\]/g,(_,lab,pts)=>'[[PLOT:'+lab+'|'+pts.split(';').sort().join(';')+']]');
+ return t+'|'+p+'|'+expr;
+}
+function valueKey(s){let v=String(s).replace(/^−/,'-');if(/^-?\d+(?:\.\d+)?$/.test(v))return 'num:'+Number(v);let m=v.match(/^√\{(\d+(?:\.\d+)?)\}$/);if(m)return 'num:'+Math.sqrt(Number(m[1]));return 'text:'+v}
+const sum=a=>a.reduce((s,v)=>s+v,0), avg=a=>sum(a)/a.length, sort=a=>[...a].sort((a,b)=>a-b);
+const display=n=>String(n).replace(/^-/,'−'), list=a=>a.map(display).join(', '), textList=a=>list(a);
+const nums=(ans,alts=[])=>[...new Set([ans,...alts,ans+1,ans+2,ans+3,ans-1,ans-2].map(display))].slice(0,4);
+const mk=(t,p,e,a,opts,h,x,ox=false)=>{
+ a=String(a);const c=ox?['O','X']:shuffle([...new Set([a,...opts.map(String)])].slice(0,TOPICS[t-1].choices||4));
+ if(c.length!==(ox?2:TOPICS[t-1].choices||4))throw Error('선택지 부족');
+ return {type:t,level:1,prompt:p,expr:e,correct:a,choices:c,reasons:Object.fromEntries(c.filter(v=>v!==a).map(v=>[v,ox?'concept':'calc'])),hint:h,explain:x,textExpr:true,ox,key:semanticKey(t,p,e)};
+};
+const qnum=(t,p,e,a,alts,h,x)=>mk(t,p,e,display(a),nums(a,alts),h,x);
+const qox=(t,e,yes,h,x)=>mk(t,'다음 설명이 옳을까요?',e,yes?'O':'X',[],h,x,true);
+const dataNear=(n,m)=>{let a=Array.from({length:n-1},()=>rand(-3,3));a.push(-sum(a));if(Math.abs(a[n-1])>5)return dataNear(n,m);return shuffle(a.map(d=>m+d))};
+const median=a=>{let b=sort(a),m=Math.floor(b.length/2);return b.length%2?b[m]:(b[m-1]+b[m])/2};
+const variance=a=>avg(a.map(v=>(v-avg(a))**2));
+const sqrtText=v=>Number.isInteger(Math.sqrt(v))?String(Math.sqrt(v)):rad(String(v));
+const rootOptions=v=>[sqrtText(v),sqrtText(v+1),sqrtText(v+4),sqrtText(v+9),display(v),display(v+2),display(v+5)];
+
+const box=(a,label='')=>'[[BOX:'+label+'|'+a.join(',')+']]';
+function quartiles(a){
+ let b=sort(a),n=b.length,k=Math.floor(n/2);
+ return [b[0],median(b.slice(0,k)),median(b),median(b.slice(n-k)),b[n-1]];
+}
+const quartileRule='사분위수 계산 약속: 자료를 크기순으로 정렬합니다. 홀수 개이면 가운데 값(Q2)을 두 절반에서 제외하고, 짝수 개이면 똑같은 개수로 나눕니다. 각 절반의 중앙값이 Q1과 Q3입니다. 중앙의 값이 두 개이면 그 평균을 사용합니다.';
+const quartileHint=quartileRule;
+function boxData(){
+ const n=pick([7,8,9,10]), mode=rand(0,6);
+ if(mode===0)return shuffle(range(0,20)).slice(0,n);
+ let a=sort(Array.from({length:n},()=>rand(1,19)));
+ if(mode===1){for(let i=0;i<=Math.ceil(Math.floor(n/2)/2);i++)a[i]=a[0];}
+ if(mode===2){for(let i=n-1;i>=n-1-Math.ceil(Math.floor(n/2)/2);i--)a[i]=a[n-1];}
+ if(mode===3){const k=Math.floor(n/2),v=a[k];for(let i=1;i<n-1;i++)a[i]=v;}
+ if(mode===4){const v=rand(1,19);for(let i=0;i<n;i++)a[i]=v;}
+ return shuffle(a);
+}
+function parseBoxInput(raw){
+ const text=String(raw).trim();if(!text||text.length>160||!/^\d+(?:(?:\s*,\s*|\s+)\d+)*$/.test(text))return null;
+ const a=text.split(/[\s,]+/).map(Number);return a.length>=4&&a.length<=20&&a.every(v=>Number.isInteger(v)&&v>=0&&v<=20)?a:null;
+}
+function randomSummary(){return quartiles(boxData())}
+const validFive=a=>Array.isArray(a)&&a.length===5&&a.every((v,i)=>Number.isFinite(v)&&v>=0&&v<=20&&Number.isInteger(v*2)&&(!i||v>=a[i-1]));
+function boxCandidates(b){
+ let c=[];
+ for(let j=0;j<5;j++)for(let delta of [-2,-1,-.5,.5,1,2]){
+  let v=[...b];v[j]+=delta;if(validFive(v)&&v.join()!==b.join())c.push(v);
+ }
+ let a=[b,...shuffle(c)].filter((v,i,all)=>all.findIndex(z=>z.join()===v.join())===i).slice(0,4);
+ while(a.length<4){let v=randomSummary();if(!a.some(z=>z.join()===v.join()))a.push(v)}
+ return a;
+}
+const boxTags=['최솟값','제1사분위수(Q1)','제2사분위수(Q2)','제3사분위수(Q3)','최댓값'];
+const boxMetrics=[z=>z[2],z=>z[3]-z[1],z=>z[4]-z[0]];
+const metricNames=['중앙값','상자의 길이(Q3 − Q1)','최댓값과 최솟값의 차'];
+const metricExplanations=['가운데 선의 위치를 비교하세요.','상자의 양 끝 값의 차로 가운데 절반의 퍼진 정도를 비교하세요.','수염 양 끝 값의 차로 전체 범위를 비교하세요.'];
+const cmp=(a,b)=>a>b?'A 자료':a<b?'B 자료':'같다';
+function boxNumeric(t,p,e,a,alts,h,x){
+ return qnum(t,p,e,a,[...new Set([...shuffle(alts),a-.5,a+.5,a-1,a+1,a-2,a+2,...shuffle(range(0,40).map(i=>i/2))])].filter(v=>v>=0&&v<=20&&v!==a),h,x);
+}
+function generate73box(t){
+ let a=boxData(),b=quartiles(a),j=t,tag=boxTags;
+ if(t<=3)return boxNumeric(t,'다음 자료의 '+tag[t]+'를 구하세요.',list(a),b[t],b.filter((_,i)=>i!==t),quartileHint,'정렬하면 '+list(sort(a))+'입니다. '+tag[t]+'는 '+b[t]+'입니다. '+quartileHint);
+ if(t===4){
+  b=randomSummary();j=rand(0,4);
+  return boxNumeric(t,'다음 상자그림에서 '+tag[j]+'의 값을 읽으세요.',box(b),b[j],b.filter((_,i)=>i!==j),'왼쪽 수염 끝, 상자의 왼쪽 끝, 상자 안의 선, 상자의 오른쪽 끝, 오른쪽 수염 끝을 차례로 확인하세요. 일부 값은 서로 같을 수 있어요.','다섯 값은 '+list(b)+'입니다. '+tag[j]+'는 '+b[j]+'입니다.');
+ }
+ if(t===5){
+  let choices=boxCandidates(b).map(v=>box(v));
+  return mk(t,'다음 자료를 나타낸 상자그림을 고르세요.',list(a),box(b),choices,quartileHint,'정렬된 자료: '+list(sort(a))+'\n최솟값, Q1, Q2, Q3, 최댓값은 각각 '+list(b)+'입니다. '+box(b));
+ }
+ if(t===6){
+  let u=randomSummary(),v=randomSummary(),mode=rand(0,2),x=boxMetrics[mode](u),y=boxMetrics[mode](v),which=metricNames[mode],ans=cmp(x,y);
+  return mk(t,'다음 두 상자그림에서 '+which+'가 더 큰 자료는?',box(u,'A')+'\n'+box(v,'B'),ans,['A 자료','B 자료','같다'],metricExplanations[mode],which+'는 A가 '+x+', B가 '+y+'입니다. '+(x===y?'두 값이 같습니다.':ans+'가 더 큽니다.'));
+ }
+ if(t===7){
+  let u=randomSummary(),v=randomSummary(),context=pick(['두 모둠의 20점 만점 퀴즈 점수(점)','두 학급의 독서 시간(분)','두 모둠의 줄넘기 기록(회)','두 반의 문제 풀이 완료 시간(분)']);
+  const names=['중앙값','상자 길이(가운데 절반의 퍼진 정도)','전체 범위(최댓값−최솟값)'];
+  const statements=names.map((name,i)=>{let x=boxMetrics[i](u),y=boxMetrics[i](v),r=x>y?0:x<y?1:2;return {true:['A의 '+name+'가 B보다 크다.','B의 '+name+'가 A보다 크다.','A와 B의 '+name+'가 같다.'][r],false:['A의 '+name+'가 B보다 크다.','B의 '+name+'가 A보다 크다.','A와 B의 '+name+'가 같다.'].filter((_,j)=>j!==r),x,y}});
+  let i=rand(0,2),correct=statements[i].true,alts=statements.map(s=>pick(s.false));
+  return mk(t,context+'를 조사했습니다. 옳은 해석을 고르세요.',box(u,'A')+'\n'+box(v,'B'),correct,alts,'중앙값은 중심, 상자 길이는 가운데 절반의 퍼진 정도, 전체 범위는 양 끝 수염 사이 거리를 비교합니다. 평균이나 정확한 학생 수는 상자그림만으로 확정할 수 없습니다.',statements.map((s,i)=>names[i]+': A '+s.x+', B '+s.y+' → '+s.true).join('\n'));
+ }
+ if(t===8){
+  const choices=boxCandidates(b).map(v=>list(v));
+  return mk(t,'상자그림을 그리기 위한 다섯 값(최솟값, Q1, Q2, Q3, 최댓값)을 순서대로 고르세요.',list(a),list(b),choices,quartileHint,'정렬된 자료: '+list(sort(a))+'\n다섯 값은 '+list(b)+'입니다. 이 값을 수직선에 표시하면 다음과 같습니다.\n'+box(b));
+ }
+ let yes=rand(0,1)===1;
+ switch(rand(0,3)){
+ case 0:{let j=rand(1,3),v=yes?b[j]:b[j]+.5;return qox(t,'자료: '+list(a)+'\n'+tag[j]+'는 '+v+'이다.',yes,quartileHint,'정렬된 자료: '+list(sort(a))+'입니다. '+tag[j]+'는 '+b[j]+'입니다.')}
+ case 1:{let u=randomSummary(),v=u[3]-u[1];return qox(t,box(u)+'\n상자의 길이는 '+(yes?v:v+.5)+'이다.',yes,'상자의 오른쪽 끝(Q3)에서 왼쪽 끝(Q1)을 빼세요.','상자의 길이는 '+mark(u[3]+'−'+u[1]+'='+v)+'입니다.')}
+ case 2:{let u=randomSummary(),j=pick([0,2,4]);return qox(t,box(u)+'\n'+tag[j]+'는 '+(yes?u[j]:u[j]+.5)+'이다.',yes,'상자그림의 다섯 대표 위치를 확인하세요.',tag[j]+'는 '+u[j]+'입니다.')}
+ default:{let u=randomSummary(),v=randomSummary(),m=rand(0,2),x=boxMetrics[m](u),y=boxMetrics[m](v),truth=x>y;return qox(t,box(u,'A')+'\n'+box(v,'B')+'\nA 자료의 '+metricNames[m]+'가 B 자료보다 크다.',truth,metricExplanations[m],metricNames[m]+'는 A가 '+x+', B가 '+y+'입니다.')}
+ }
+}
+
+function recreate(type,seed){
+ if(!TYPE_IDS.includes(type)||!Number.isInteger(seed)||seed<0||seed>4294967295)return null;
+ const prior=seedState;seedState=seed;
+ try{return {...generate73box(type),seed}}finally{seedState=prior}
+}
+function generate(type){if(!TYPE_IDS.includes(type))throw Error("잘못된 유형");return recreate(type,Math.floor(Math.random()*4294967296))}
+function checkDefault(){return {rounds:0,best:0,last:0,streak:0,mastered:false}}
+function cleanChecks(obj){let out={};for(let level of [1,2,3]){let x=obj?.[level];if(!x||typeof x!=='object')continue;let c=checkDefault();c.rounds=countInt(x.rounds);c.best=Math.min(100,countInt(x.best));c.last=Math.min(100,countInt(x.last));c.streak=Math.min(2,c.rounds,countInt(x.streak));c.mastered=!!(x.mastered&&c.rounds>=2&&c.best>=90);if(c.streak===2)c.mastered=true;out[level]=c}return out}
+function statDefault(){return {attempt:0,correct:0,best:0,rounds:0,level:1,run:0,errors:{},checks:{},checkAttempt:0,checkCorrect:0,roundHistory:[]}}
+const countInt=(n,max=100000000)=>Number.isInteger(n)&&n>=0&&n<=max?n:0;
+function cleanErrors(e){let out={};for(let k of Object.keys(CAUSES)){let n=countInt(e?.[k]);if(n)out[k]=n}return out}
+function cleanStats(obj){let out={};for(let t of TOPICS){let v=obj?.[t.id];if(!v)continue;out[t.id]={...statDefault(),attempt:v.attempt,correct:v.correct,best:v.best,rounds:v.rounds,errors:{...v.errors},checks:v.checks[1]?{'1':{...v.checks[1]}}:{},roundHistory:[...v.roundHistory]}}return out}
+function blankExamRecord(){return {unitId:UNIT_ID,attempts:0,bestCorrect:0,lastCorrect:0,history:[]}}
+function cleanExamRecord(v){return {...blankExamRecord(),attempts:v.attempts,bestCorrect:v.bestCorrect,lastCorrect:v.lastCorrect,history:[...v.history]}}
+const blank=()=>({version:VERSION,mode:10,difficulty:1,learning:'practice',stats:{},notebook:{},session:null,exam:null,lastCompletedExam:null,examRecord:blankExamRecord()});
+function questionSnapshot(q){
+ if(!q||q.level!==1||!Array.isArray(q.choices)||q.choices.length!==topic(q.type).choices||!q.choices.every(v=>typeof v==='string'&&v.length<=200)||new Set(q.choices.map(valueKey)).size!==q.choices.length)return null;
+ let expected;try{expected=recreate(q.type,q.seed)}catch(e){return null}if(!expected)return null;
+ for(const k of ['type','level','prompt','expr','correct','hint','explain','textExpr','ox','key','seed'])if(q[k]!==expected[k])return null;
+ if(q.choices.length!==expected.choices.length||!q.choices.every(v=>expected.choices.includes(v))||!sameMap(q.reasons,expected.reasons))return null;
+ // Reject every malformed or incomplete graph marker, not only fully closed matches.
+ for(const text of [q.expr,q.correct,q.hint,q.explain,...q.choices]){
+  let rest=text.replace(/\[\[(?:BOX|PLOT):[^\]]*\]\]/g,token=>(decodeBox(token)||decodePlot(token))?'':'[[INVALID]]');
+  if(rest.includes('[[')||rest.includes(']]'))return null;
+ }
+ return {...expected,choices:[...q.choices]};
+}
+function examDistributionOK(qs){return qs.length===EXAM_SIZE&&TYPE_IDS.every(t=>qs.filter(q=>q.type===t).length===2)}
+function cleanLocalExam(raw){
+ if(!raw||typeof raw.finished!=='boolean'||!Number.isInteger(raw.index)||raw.index<0||raw.index>=EXAM_SIZE||typeof raw.id!=='string'||!raw.id.startsWith(UNIT_ID+'-')||raw.id.length>180||!Number.isFinite(raw.startedAt)||raw.startedAt<0||(raw.finished?(!Number.isFinite(raw.finishedAt)||raw.finishedAt<raw.startedAt):(raw.finishedAt!=null))||!Array.isArray(raw.questions)||raw.questions.length!==EXAM_SIZE||!Array.isArray(raw.answers)||raw.answers.length!==EXAM_SIZE)return null;
+ let ids=new Set(),keys=new Set(),qs=[];
+ for(let [i,q] of raw.questions.entries()){
+  let snap=questionSnapshot(q);if(!snap||snap.level!==1||q.id!==raw.id+'-'+(i+1)||ids.has(q.id)||keys.has(snap.key))return null;
+  ids.add(q.id);keys.add(snap.key);qs.push({...snap,id:q.id});
+ }
+ if(!examDistributionOK(qs)||!raw.answers.every((v,i)=>v===null||qs[i].choices.includes(v)))return null;
+ if(raw.finished&&raw.answers.some(v=>v===null))return null;
+ let n=raw.finished?qs.filter((q,i)=>q.correct===raw.answers[i]).length:0;if(raw.scoreCount!==n)return null;
+ return {id:raw.id,questions:qs,answers:[...raw.answers],index:Math.min(EXAM_SIZE-1,countInt(raw.index)),finished:!!raw.finished,scoreCount:n,startedAt:Number.isFinite(raw.startedAt)?raw.startedAt:0,finishedAt:Number.isFinite(raw.finishedAt)?raw.finishedAt:null};
+}
+function noteKey(q){return JSON.stringify([semanticKey(q.type,q.prompt,q.expr),q.correct])}
+function cleanNotebook(obj){
+ let out={};if(!obj||typeof obj!=='object')return out;
+ for(let raw of Object.values(obj)){let q=questionSnapshot(raw?.q);if(!q||!q.choices.includes(raw.lastSelected)||raw.lastSelected===q.correct)continue;
+ let key=noteKey(q),wrongCount=Math.max(1,countInt(raw.wrongCount)),reviewStreak=Math.min(2,countInt(raw.reviewStreak)),updated=Number.isFinite(raw.updated)&&raw.updated>=0?raw.updated:0;
+ out[key]={q,lastSelected:raw.lastSelected,wrongCount,reviewStreak,updated,lastSource:raw.lastSource==='check'?'check':raw.lastSource==='exam'?'exam':raw.lastSource==='notebook'?'notebook':'practice'};}
+ return out;
+}
+function recordWrong(q,selected,source='practice'){
+ let snap=questionSnapshot(q);if(!snap||!snap.choices.includes(selected)||selected===snap.correct)return null;
+ let key=noteKey(snap),prior=data.notebook[key];
+ data.notebook[key]={q:snap,lastSelected:selected,wrongCount:(prior?.wrongCount||0)+1,reviewStreak:0,updated:Date.now(),lastSource:source};return key;
+}
+function noteResolved(n){return n.reviewStreak>=2}
+function noteCount(){return Object.values(data.notebook).filter(n=>!noteResolved(n)).length}
+function captureAssessmentNotes(s){
+ if(!s?.assessment||s.notesCaptured)return;
+ for(let m of s.mistakes||[])recordWrong(m.q,m.selected,'check');
+ s.notesCaptured=true;
+}
+let data=blank(),storageOK=true,migrationNote=false,recoveryNote=false,lastStorage=null,storageKnown=false,storageBlocked='';
+const objectRecord=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const boundedInt=(x,hi=100000000)=>Number.isInteger(x)&&x>=0&&x<=hi;
+function sameMap(a,b){return objectRecord(a)&&objectRecord(b)&&Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>Object.hasOwn(b,k)&&a[k]===b[k])}
+function sameArray(a,b){return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>v===b[i])}
+function addCount(o,k){o[k]=(o[k]||0)+1}
+function roundSummary(history){
+ let rounds=history.length,best=0,correct=0,c=checkDefault();
+ for(const v of history){
+  const aided=v>=11,score=aided?v-11:v;correct+=score;best=Math.max(best,score*10);
+  if(!aided){c.rounds++;c.last=score*10;c.best=Math.max(c.best,c.last);c.streak=c.last>=90?Math.min(2,c.streak+1):0;if(c.streak===2)c.mastered=true}
+ }
+ return {rounds,best,correct,checks:c.rounds?{'1':c}:{}};
+}
+function examSummary(history){return {attempts:history.length,bestCorrect:history.reduce((m,v)=>Math.max(m,v),0),lastCorrect:history.length?history[history.length-1]:0}}
+function validSession(s){
+ const obj=objectRecord, n=boundedInt;
+ if(!obj(s)||![...TYPE_IDS,MIX_ID].includes(s.topic)||s.difficulty!==1||s.assessment!==false||!n(s.limit,10)||s.limit<1||!n(s.attempt,s.limit)||!n(s.correct,s.attempt)||!n(s.hintCount,s.attempt)||typeof s.finished!=='boolean'||typeof s.logged!=='boolean'||typeof s.hint!=='boolean'||typeof s.hintUsed!=='boolean'||s.hint&&!s.hintUsed)return false;
+ let q=questionSnapshot(s.q);
+ if(!q||q.level!==1||s.q.key!==q.key||!(s.selected===null||q.choices.includes(s.selected))||(s.selected!==null&&s.attempt===0)||s.finished&&(s.attempt!==s.limit||s.selected===null)||s.attempt===s.limit&&s.selected===null)return false;
+ if(!Array.isArray(s.retry)||!s.retry.every(x=>TYPE_IDS.includes(x))||new Set(s.retry).size!==s.retry.length||!Array.isArray(s.seen)||s.seen.length>10||!s.seen.every(x=>typeof x==='string'&&x.length<=900)||new Set(s.seen).size!==s.seen.length||!Array.isArray(s.reviewTypes)||!s.reviewTypes.every(x=>TYPE_IDS.includes(x))||!Array.isArray(s.history)||s.history.length!==s.attempt)return false;
+ let counts={},errors={},wrong={},right=0,hints=0,seen=[],noteIds=[],wrongIds=[],byType={};
+ for(let i=0;i<s.history.length;i++){
+  let h=s.history[i],p=h&&recreate(h.type,h.seed);if(!p||typeof h.hintUsed!=='boolean'||!p.choices.includes(h.selected))return false;
+  if(!s.notebookReview&&h.type!==s.topic)return false;
+  addCount(counts,h.type);seen.push(p.key);noteIds.push(noteKey(p));if(h.hintUsed)hints++;
+  const good=h.selected===p.correct;if(!byType[h.type])byType[h.type]={attempt:0,correct:0,errors:{}};let st=byType[h.type];st.attempt++;
+  if(good){right++;st.correct++}else{const cause=p.reasons[h.selected]||'calc';addCount(errors,cause);addCount(wrong,h.type);addCount(st.errors,cause);const id=noteKey(p);if(!wrongIds.includes(id))wrongIds.push(id);if(!data.notebook[id])return false;}
+ }
+ if(s.selected===null){addCount(counts,q.type);seen.push(q.key);noteIds.push(noteKey(q))}
+ else{let h=s.history[s.history.length-1];if(h.type!==q.type||h.seed!==q.seed||h.selected!==s.selected||h.hintUsed!==s.hintUsed)return false}
+ if(right!==s.correct||hints!==s.hintCount||!sameMap(s.counts,counts)||!sameMap(s.errors,errors)||!sameMap(s.wrong,wrong)||!sameArray(s.wrongNoteIds||[],wrongIds))return false;
+ for(let [id,a] of Object.entries(byType)){let st=data.stats[id];if(!st||st.attempt<a.attempt||st.correct<a.correct||st.attempt-st.correct<a.attempt-a.correct||Object.entries(a.errors).some(([k,n])=>(st.errors[k]||0)<n))return false;}
+ if(s.notebookReview){
+  return !!(s.review&&!s.logged&&Array.isArray(s.noteIds)&&s.noteIds.length===s.limit&&new Set(s.noteIds).size===s.limit&&s.noteIds.every(k=>Object.hasOwn(data.notebook,k))&&n(s.resolvedThisRun,s.correct)&&sameArray(s.noteIds.slice(0,noteIds.length),noteIds)&&s.currentNoteId===noteKey(q)&&data.notebook[s.currentNoteId]?.q.key===q.key&&s.seen.length===0);
+ }
+ const complete=s.attempt===10;
+ if(s.limit!==10||!TYPE_IDS.includes(s.topic)||q.type!==s.topic||s.review||s.reviewTypes.length!==0||!sameArray(s.seen,seen)||new Set(seen).size!==seen.length||s.logged!==complete||s.masteryEvaluated!==(complete&&hints===0))return false;
+ if(complete){let h=data.stats[s.topic]?.roundHistory;if(!h||h[h.length-1]!==right+(hints?11:0))return false;}
+ return true;
+}
+function resumablePractice(s){return validSession(s)}
+try{
+ lastStorage=localStorage.getItem(KEY);storageKnown=true;const loaded=JSON.parse(lastStorage||'null');
+ if(lastStorage!==null){
+  if(!loaded||loaded.version!==VERSION||!validBackup({...loaded,app:BACKUP_APP,unitId:UNIT_ID})){storageBlocked='invalid';storageOK=false}
+  else{
+   data.stats=cleanStats(loaded.stats);data.notebook=cleanNotebook(loaded.notebook);data.examRecord=cleanExamRecord(loaded.examRecord);
+   data.lastCompletedExam=cleanLocalExam(loaded.lastCompletedExam);
+   const ex=cleanLocalExam(loaded.exam);
+   if(ex&&(!canStartExam()||ex.finished&&(!data.lastCompletedExam||ex.id!==data.lastCompletedExam.id||JSON.stringify(ex)!==JSON.stringify(data.lastCompletedExam)))){recoveryNote=true;data.exam=data.lastCompletedExam}
+   else{data.exam=ex||data.lastCompletedExam;if(ex?.finished)data.lastCompletedExam=ex;if(loaded.exam&&!ex)recoveryNote=true}
+   if(loaded.session){if(resumablePractice(loaded.session))data.session=loaded.session;else recoveryNote=true}
+  }
+ }
+}catch(e){storageOK=false;if(storageKnown)storageBlocked='invalid'}
+function save(force=false){
+ try{const current=localStorage.getItem(KEY);
+  if(!force&&(storageBlocked||(!storageKnown&&current!==null)||(storageKnown&&current!==lastStorage))){if(!storageBlocked)storageBlocked='external';storageOK=false;return false}
+  let raw=JSON.stringify(data);localStorage.setItem(KEY,raw);lastStorage=raw;storageKnown=true;storageOK=true;storageBlocked='';return true
+ }catch(e){storageOK=false;return false}
+}
+
+function stat(id){return data.stats[id]||statDefault()}
+function mutableStat(id){if(!data.stats[id])data.stats[id]=statDefault();return data.stats[id]}
+function checkRecord(id){return stat(id).checks?.[1]||checkDefault()}
+function currentlyMastered(c){return !!(c.mastered&&c.streak>=2&&c.last>=90)}
+function isMastered(id){return currentlyMastered(checkRecord(id))}
+function masteryText(id){let c=checkRecord(id);return currentlyMastered(c)?'숙달 확인':c.mastered?'이전 숙달 · 재확인 '+c.streak+'/2회':c.rounds?'90점 이상 연속 '+c.streak+'/2회':'아직 확인 전'}
+function logAssessmentAttempts(s){
+ if(!s?.assessment)return;captureAssessmentNotes(s);if(s.assessmentStatsLogged)return;
+ for(let a of s.assessed||[]){if(!TYPE_IDS.includes(a.type))continue;let st=mutableStat(a.type);st.attempt++;st.checkAttempt++;if(a.right){st.correct++;st.checkCorrect++}else{let cause=CAUSES[a.cause]?a.cause:'calc';st.errors[cause]=(st.errors[cause]||0)+1}
+ if(s.topic===MIX_ID){let mix=mutableStat(MIX_ID);mix.attempt++;mix.checkAttempt++;if(a.right){mix.correct++;mix.checkCorrect++}}}
+ s.assessmentStatsLogged=true;
+}
+function logCheck(s){
+ if(!s.assessment||s.attempt!==s.limit||s.logged||s.limit!==10)return;
+ let st=mutableStat(s.topic),c=st.checks[s.difficulty]||checkDefault(),score=pct(s.correct,s.attempt);
+ c.rounds++;c.last=score;c.best=Math.max(c.best,score);c.streak=score>=90?Math.min(2,c.streak+1):0;if(c.streak>=2)c.mastered=true;st.checks[s.difficulty]=c;s.logged=true;
+}
+let page='home';
+const getSession=()=>data.session;
+function setNav(){
+ const locked=examNavigationLocked();
+ const states={homeNav:page!=='record'&&page!=='notebook'&&page!=='help',recordNav:page==='record',noteNav:page==='notebook',helpNav:page==='help'};
+ for(const [id,active] of Object.entries(states)){
+  const el=document.querySelector('#'+id);el.disabled=locked;el.classList.toggle('active',!locked&&active);
+ }
+ for(const id of ['brand','siteNav']){
+  const el=document.querySelector('#'+id);el.inert=locked;
+  if(locked)el.setAttribute('aria-disabled','true');else el.removeAttribute('aria-disabled');
+ }
+}
+// Fit complete mathematical expressions before using an exceptional local overflow area.
+// The same routine covers home, practice, feedback, results and notebook details.
+let fitFrame=0;
+function fitFormulaLayout(){
+ if(typeof window.getComputedStyle!=='function')return;
+ const groups=[...app.querySelectorAll('.answers')],forms=[...app.querySelectorAll('.formula')];
+ // Clear previous fitting before measuring the current viewport and font.
+ for(const g of groups)g.classList.remove('wide-options');
+ for(const el of forms){el.style.fontSize='';el.style.maxWidth='';el.classList.remove('fit-scroll');if(el.dataset.fitScroll){el.removeAttribute('tabindex');el.removeAttribute('title');delete el.dataset.fitScroll}}
+ function available(el){
+  for(let p=el.parentElement;p&&p!==app.parentElement;p=p.parentElement){
+   const st=window.getComputedStyle(p);
+   if(st.display==='none')return 0;
+   if(st.display==='inline'||st.display==='contents')continue;
+   if(p.clientWidth>0)return Math.max(0,p.clientWidth-(parseFloat(st.paddingLeft)||0)-(parseFloat(st.paddingRight)||0)-2);
+  }
+  return 0;
+ }
+ function width(el){return Math.max(el.getBoundingClientRect().width,el.scrollWidth||0)}
+ // Keep short answers in their original grid. Use one column only if the
+ // current columns would require an unreadably small mathematical expression.
+ for(const g of groups){
+  for(const el of g.querySelectorAll('.choice-content .formula')){
+   let room=available(el),w=width(el),size=parseFloat(window.getComputedStyle(el).fontSize)||16;
+   if(room>0&&w>room+1&&size*room/w<Math.min(size,16)){g.classList.add('wide-options');break}
+  }
+ }
+ for(const el of forms){
+  if(!el.getClientRects().length)continue;
+  const room=available(el),base=parseFloat(window.getComputedStyle(el).fontSize)||16;
+  if(room<=0)continue;
+  let w=width(el);
+  if(w>room+1){
+   let floor=Math.min(base,14);
+   let size=Math.max(floor,Math.min(base,Math.floor(base*(room-1)/w*10)/10));
+   el.style.fontSize=size+'px';
+   w=width(el);
+   if(w>room+1&&size>floor){size=Math.max(floor,size*(room-1)/w);el.style.fontSize=size+'px';w=width(el)}
+   // Do not truncate a very long expression or make it too small to read.
+   // Only this exceptional element may scroll; never its entire parent.
+   if(w>room+2){
+    el.style.maxWidth=room+'px';el.classList.add('fit-scroll');el.dataset.fitScroll='1';
+    if(!el.closest('button'))el.setAttribute('tabindex','0');
+    el.title='긴 수식은 필요한 경우 좌우로 이동하여 확인하세요.';
+   }
+  }
+ }
+}
+function queueFormulaFit(){
+ if(typeof window.getComputedStyle!=='function')return;
+ fitFormulaLayout();
+ if(typeof requestAnimationFrame==='function'&&typeof cancelAnimationFrame==='function'){
+  if(fitFrame)cancelAnimationFrame(fitFrame);
+  fitFrame=requestAnimationFrame(()=>{fitFrame=0;fitFormulaLayout()});
+ }
+}
+if(typeof window.addEventListener==='function'){
+ window.addEventListener('resize',queueFormulaFit);
+ if(typeof app.addEventListener==='function')app.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS'&&e.target.open)queueFormulaFit()},true);
+ if(document.fonts?.ready)document.fonts.ready.then(queueFormulaFit);
+}
+
+function base(html){app.innerHTML=(!storageOK?'<div class="alert" role="status">'+(storageBlocked==='external'?'다른 창에서 학습 기록을 변경했어요. 덮어쓰기를 방지하기 위해 이 창의 자동 저장을 중지했습니다. 내 기록에서 백업하고 새로고침하세요.':storageBlocked==='invalid'?'기존 기록을 읽을 수 없어요. 원본을 보호하기 위해 자동 저장을 중지했습니다. 내 기록에서 복원하거나 초기화하세요.':'기록 자동 저장을 사용할 수 없어요. 학습은 가능하며 내 기록에서 백업할 수 있습니다.')+'</div>':'')+(recoveryNote?'<div class="alert" role="status">진행 중인 문제 기록을 읽지 못했어요. 완료된 학습 기록과 시험 결과는 유지했습니다. <button class="secondary small-btn" id="recoveryDismiss">확인</button></div>':'')+html;const dismiss=app.querySelector('#recoveryDismiss');if(dismiss)dismiss.onclick=()=>{recoveryNote=false;render()};setNav();queueFormulaFit()}
+function goHome(){if(examNavigationLocked())return;page='home';render();window.scrollTo(0,0)}
+function goRecord(){if(examNavigationLocked())return;page='record';render();window.scrollTo(0,0)}
+function goNotebook(){if(examNavigationLocked())return;page='notebook';render();window.scrollTo(0,0)}
+let helpReturn='home';
+function goHelp(){if(examNavigationLocked())return;if(page!=='help')helpReturn=page;page='help';render();window.scrollTo(0,0)}
+function returnFromHelp(){if(examNavigationLocked())return;page=helpReturn==='help'?'home':helpReturn;render();window.scrollTo(0,0)}
+// 각 유형별 완료 연습의 최고 정답률이 90% 이상이면 종합 시험 응시 가능.
+let examError='';
+function currentExam(){return data.exam}
+function examInProgress(){const e=currentExam();return !!(e&&!e.finished)}
+function examNavigationLocked(){return examInProgress()}
+function currentExamRecord(){return data.examRecord}
+function qualifiedTypes(){return TYPE_IDS.filter(t=>stat(t).rounds>0&&stat(t).best>=90)}
+function canStartExam(){return qualifiedTypes().length===TYPE_COUNT}
+function hasTrophy(){const r=currentExamRecord();return r.attempts>0&&r.bestCorrect*100>=EXAM_SIZE*80}
+function trophyCard(title,description){
+ return '<div class="trophy-celebration"><span class="trophy-icon" aria-hidden="true">🏆</span><div><b>'+esc(title)+'</b><p>'+esc(description)+'</p></div></div>';
+}
+function createLocalExam(){
+ let pool=[],used=new Set();
+ for(let t of TYPE_IDS){
+  for(let j=0;j<2;j++){
+   let q=null;for(let i=0;i<120;i++){const c=generate(t);if(!used.has(c.key)){q=c;break}}
+   if(!q)throw Error('Question pool exhausted');used.add(q.key);pool.push(q)
+  }
+ }
+ const id=UNIT_ID+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+ const questions=shuffle(pool).map((q,i)=>({...q,id:id+'-'+(i+1)}));
+ return {id,questions,answers:Array(EXAM_SIZE).fill(null),index:0,finished:false,scoreCount:0,startedAt:Date.now()};
+}
+function startExam(){
+ const e=currentExam();
+ if(e&&!e.finished){page='exam';render();window.scrollTo(0,0);return}
+ if(!canStartExam())return;
+ examError='';
+ try{data.exam=createLocalExam()}catch(e){examError='시험 문제를 만들지 못했어요. 다시 시도해 주세요.';render();return}
+ save();page='exam';render();window.scrollTo(0,0);
+}
+function examEntryHTML(){
+ const e=currentExam(),inProgress=examInProgress(),n=qualifiedTypes().length,ready=canStartExam()||inProgress,earned=hasTrophy();
+ const desc=inProgress?e.answers.filter(v=>v!==null).length+' / '+EXAM_SIZE+'문제 응답 완료':n+'/'+TYPE_COUNT+' 유형 90% 이상 달성'+(ready?' · 응시 가능':' · 응시 조건 미충족');
+ return '<div class="exam-entry"><button class="topic mix exam-topic" id="examStart" '+(ready?'':'disabled')+'><span class="num'+(earned?' trophy-icon':'')+'" '+(earned?'aria-hidden="true"':'')+'>'+(earned?'🏆':'종합')+'</span><span><span class="name">'+(inProgress?'종합 시험 이어서 풀기':'종합 시험')+'</span><span class="example">'+EXAM_SIZE+'문제 · 유형별 2문제 · 80점 이상 트로피</span><span class="status">'+esc(desc)+'</span>'+(earned?'<span class="status trophy-status">단원 트로피 획득 완료</span>':'<span class="status">80점 이상 달성 시 트로피 획득</span>')+'</span><span class="arrow" aria-hidden="true">'+(ready?'→':'🔒')+'</span></button>'+
+ (e?.finished?'<button class="secondary small-btn full exam-last" id="lastExamResult">최근 시험 결과 보기 ('+pct(e.scoreCount,EXAM_SIZE)+'점)</button>':'')+
+ (examError?'<div class="alert" role="status">'+esc(examError)+'</div>':'')+'</div>';
+}
+function chooseExamAnswer(i){
+ const e=currentExam();if(page!=='exam'||!e||e.finished||!Number.isInteger(i)||i<0||i>=e.questions[e.index].choices.length)return;
+ e.answers[e.index]=e.questions[e.index].choices[i];save();examPage();
+}
+function moveExam(step){
+ const e=currentExam();if(!e||e.finished)return;
+ e.index=Math.max(0,Math.min(EXAM_SIZE-1,e.index+step));save();examPage();window.scrollTo(0,0)
+}
+function examPage(){
+ const e=currentExam();if(!e){page='home';return render()}if(e.finished){page='examResult';return examResult()}
+ const q=e.questions[e.index],answered=e.answers.filter(v=>v!==null).length,selected=e.answers[e.index];
+ const choices=q.choices.map((v,i)=>'<button class="choice '+(v===selected?'draft-answer':'')+'" data-exam-choice="'+i+'" aria-pressed="'+(v===selected)+'" aria-label="'+esc(accessible(v))+'"><span class="key">'+(i+1)+'</span><span class="choice-content">'+formula(v)+'</span>'+(v===selected?'<span class="tag">선택한 답</span>':'')+'</button>').join('');
+ base('<div class="practice"><button class="back" id="examBack">시험 포기하기</button><div class="progress-header"><span>문제 '+(e.index+1)+' / '+EXAM_SIZE+'</span><span>'+answered+'문제 응답 완료</span></div><div class="progress" role="progressbar" aria-label="응답한 문제" aria-valuenow="'+answered+'" aria-valuemin="0" aria-valuemax="'+EXAM_SIZE+'"><div style="width:'+pct(answered,EXAM_SIZE)+'%"></div></div>'+
+ '<p class="exam-lock-notice">시험을 제출하거나 포기해야 다른 학습 메뉴를 이용할 수 있어요.</p><div class="practice-heading"><h1 class="practice-title">종합 시험</h1><span class="level-label">제출 후 채점</span></div><div class="quiz-card"><div class="prompt">'+esc(q.prompt)+'</div><div class="equation-box '+(q.textExpr?'statement':'math')+'"><div class="formula-content">'+(q.textExpr?prose(q.expr):formula(q.expr))+'</div></div><div class="answers">'+choices+'</div>'+
+ '<div class="exam-nav"><button class="secondary" id="examPrev" '+(e.index===0?'disabled':'')+'>← 이전 문제</button><button class="secondary" id="examNext" '+(e.index===EXAM_SIZE-1?'disabled':'')+'>다음 문제 →</button></div><button class="primary full next" id="examSubmit" '+(answered!==EXAM_SIZE?'disabled':'')+'>'+('시험 제출하기 ('+answered+'/'+EXAM_SIZE+')')+'</button>'+
+ (examError?'<div class="alert" role="status">'+esc(examError)+'</div>':'')+'</div><p class="keyboard">키보드: 숫자 1~'+q.choices.length+' 선택 · Enter 다음 문제</p></div>');
+ document.querySelector('#examBack').onclick=cancelActiveExam;
+ app.querySelectorAll('[data-exam-choice]').forEach(b=>b.onclick=()=>chooseExamAnswer(+b.dataset.examChoice));
+ document.querySelector('#examPrev').onclick=()=>moveExam(-1);
+ document.querySelector('#examNext').onclick=()=>moveExam(1);
+ document.querySelector('#examSubmit').onclick=submitExam;
+}
+function cancelActiveExam(){
+ const e=currentExam();if(page!=='exam'||!e||e.finished)return;
+ if(!confirm('시험을 포기할까요? 작성한 답안은 삭제되며 채점하거나 응시 횟수에 반영하지 않습니다. 기존 학습 기록은 유지됩니다.'))return;
+ examError='';data.exam=data.lastCompletedExam;save();goHome();
+}
+function gradeLocalExam(e){
+ if(e!==currentExam()||e.finished||!e.answers.every((v,i)=>e.questions[i].choices.includes(v)))return false;
+ let score=0;
+ e.questions.forEach((q,i)=>{if(e.answers[i]===q.correct)score++;else recordWrong(q,e.answers[i],'exam')});
+ let r=data.examRecord;r.history.push(score);Object.assign(r,examSummary(r.history));
+ e.scoreCount=score;e.finished=true;e.finishedAt=Date.now();data.lastCompletedExam=e;save();return true
+}
+function submitExam(){
+ const e=currentExam();if(page!=='exam'||!e||e.finished||e.answers.some(v=>v===null))return;
+ if(!confirm(EXAM_SIZE+'문제의 답안을 제출할까요? 제출하면 답을 바꿀 수 없습니다.'))return;
+ examError='';
+ if(gradeLocalExam(e)){page='examResult';render();window.scrollTo(0,0)}
+}
+function examResult(){
+ const e=currentExam();if(!e||!e.finished)return goHome();
+ const score=pct(e.scoreCount,EXAM_SIZE),wrong=e.questions.map((q,i)=>({q,i,selected:e.answers[i]})).filter(m=>m.selected!==m.q.correct);
+ const reward=hasTrophy()?trophyCard(e.scoreCount*100>=EXAM_SIZE*80?'단원 트로피 획득!':'단원 트로피 획득 완료',e.scoreCount*100>=EXAM_SIZE*80?'종합 시험 80점 이상을 달성했어요!':'이전에 획득한 트로피는 계속 유지돼요.'):'<p class="small muted">종합 시험에서 80점 이상을 달성하면 단원 트로피를 획득해요.</p>';
+ let review=wrong.map(m=>'<details class="mistake-card"><summary>'+(m.i+1)+'번 · '+esc(topic(m.q.type).title)+'</summary><div class="mistake-body"><p>'+esc(m.q.prompt)+'</p><div class="review-formula">'+(m.q.textExpr?prose(m.q.expr):formula(m.q.expr))+'</div><p>선택한 답: '+formula(m.selected)+'　정답: '+formula(m.q.correct)+'</p>'+(m.q.explain?'<p class="explain">'+prose(m.q.explain)+'</p>':'')+'</div></details>').join('');
+ base('<div class="results"><button class="back" id="examHomeBack">← 학습 유형 선택</button><div class="result-card"><div class="score-head"><p class="sub">7-3. 사분위수와 상자그림</p><h1>종합 시험 결과</h1><div class="result-score">'+score+'<small>점</small></div></div><div class="stats"><div class="stat"><strong>'+EXAM_SIZE+'</strong><span>푼 문제</span></div><div class="stat"><strong>'+e.scoreCount+'</strong><span>맞힌 문제</span></div><div class="stat"><strong>'+wrong.length+'</strong><span>틀린 문제</span></div></div>'+reward+
+ (wrong.length?'<details class="result-more"><summary>틀린 문제와 해설 보기 ('+wrong.length+'문제)</summary><div class="result-more-body">'+review+'</div></details>':'')+
+ '<div class="actions"><button class="primary full" id="examAgain" '+(canStartExam()?'':'disabled')+'>다시 시험 보기</button>'+(wrong.length?'<button class="secondary full" id="examNotes">누적 오답노트 열기</button>':'')+'<button class="quiet full" id="examHome">학습 유형 선택</button></div></div></div>');
+ document.querySelector('#examHomeBack').onclick=goHome;document.querySelector('#examHome').onclick=goHome;document.querySelector('#examAgain').onclick=startExam;
+ let notes=app.querySelector('#examNotes');if(notes)notes.onclick=goNotebook;
+}
+function examRecordHTML(){
+ const r=currentExamRecord();
+ return '<div class="result-card"><h2>종합 시험</h2><div class="stats"><div class="stat"><strong>'+r.attempts+'</strong><span>응시 횟수</span></div><div class="stat"><strong>'+(r.attempts?pct(r.bestCorrect,EXAM_SIZE):'—')+'</strong><span>최고 점수</span></div><div class="stat"><strong>'+(r.attempts?pct(r.lastCorrect,EXAM_SIZE):'—')+'</strong><span>최근 점수</span></div></div>'+(hasTrophy()?trophyCard('단원 트로피 획득 완료','종합 시험 최고 점수 '+pct(r.bestCorrect,EXAM_SIZE)+'점'):'<p class="small muted">종합 시험 80점 이상 달성 시 단원 트로피를 획득해요.</p>')+'</div>';
+}
+function help(){
+ if(examInProgress()){page='exam';return examPage()}
+ const titles=[
+ ['반복 연습','학습할 유형을 선택하면 10문제가 시작돼요. 답을 고를 때마다 정답과 해설을 확인하고, 어려울 때는 힌트를 활용하세요.'],
+ ['종합 시험',TYPE_COUNT+'개 유형 각각에서 10문제 연습의 최고 정답률이 90% 이상이면 응시할 수 있어요. '+EXAM_SIZE+'문제는 유형별 2개씩 출제하며 힌트 없이, 마지막 제출 후 채점해요. 80점 이상이면 단원 트로피를 획득해요. 시험 중에는 학습 메뉴가 잠기며, 제출하거나 시험을 포기하면 다시 이용할 수 있어요.'],
+ ['오답노트','틀린 문제는 자동으로 저장돼요. 다시 풀어 힌트 없이 두 번 연속 맞히면 해결 완료로 표시됩니다.'],
+ ['내 기록','연습 결과와 숙달 여부를 확인하세요. 힌트 없이 완료한 10문제 연습에서 90% 이상을 두 회 연속 받으면 숙달로 표시됩니다.']
+ ];
+ base('<div class="record help-view"><h1>사용 안내</h1><p class="help-lead">반복의 끝에는 실력이 있다.</p><div class="guide-card"><ol class="guide-steps">'+titles.map(([title,body],i)=>'<li><span class="guide-number" aria-hidden="true">'+(i+1)+'</span><div><h2>'+esc(title)+'</h2><p>'+esc(body)+'</p></div></li>').join('')+'</ol></div><div class="guide-note"><b>알아두세요</b><ul><li>시간제한은 없습니다. 종이에 직접 계산해 보세요.</li><li>기록은 사용 중인 브라우저에 저장돼요. 기기나 브라우저 사이에 자동으로 동기화되지 않아요. 같은 기기·브라우저·파일(또는 사이트)에서 학습하세요.</li><li>공용 기기에서는 개인 브라우저 프로필을 사용하세요. 같은 프로필을 쓰면 기록이 섞일 수 있어요.</li><li>기기를 바꾸거나 기존 HTML에서 홈페이지로 옮길 때, 브라우저 데이터를 지우기 전에 내 기록에서 백업하세요. 기록 복원은 현재 기록을 교체해요.</li><li>트로피와 점수는 현재 브라우저의 개인 학습 기록이며, 공식 성적이나 순위가 아닙니다.</li><li>PC에서는 숫자 1~4로 답을 고르고 Enter 키로 다음 문제를 풀 수 있어요.</li></ul></div><button class="primary full" id="helpReturn">'+(helpReturn==='home'?'학습 시작하기 →':'이전 화면으로 돌아가기 →')+'</button></div>');
+ document.querySelector('#helpReturn').onclick=returnFromHelp;
+}
+function render(){if(examInProgress())page='exam';if((page==='practice'||page==='result')&&!data.session)page='home';if(page==='home')home();else if(page==='record')record();else if(page==='notebook')notebook();else if(page==='help')help();else if(page==='result')result();else if(page==='exam')examPage();else if(page==='examResult')examResult();else practice()}
+function home(){
+ if(examInProgress()){page='exam';return examPage()}
+ const s=getSession(),active=s&&!s.finished;
+ let cards=TOPICS.map(t=>{let st=stat(t.id),checked=checkRecord(t.id),info=currentlyMastered(checked)?'숙달 확인':st.rounds>0&&st.best>=90?'90% 달성':checked.mastered?'복습 필요':checked.rounds?'힌트 없이 90% 이상 '+checked.streak+'/2회':st.attempt>0?'풀이 '+st.attempt+'문제 · 정확도 '+pct(st.correct,st.attempt)+'%':'';
+ return '<button class="topic '+(t.id===MIX_ID?'mix':'')+'" data-topic="'+t.id+'"><span class="num">'+(t.id===MIX_ID?'종합':t.id)+'</span><span><span class="name">'+esc(t.title)+'</span><span class="example">'+esc(t.example)+'</span>'+(info?'<span class="status">'+esc(info)+'</span>':'')+'</span><span class="arrow" aria-hidden="true">→</span></button>'}).join('');
+ base((siteIntegrated?'<a class="unit-back" href="../grade3.html?v=20261226-r18#unit-7">← 중학교 3학년 단원 목록</a>':'')+'<section class="hero"><div><p class="sub">중학교 3학년 · 2022 개정 교육과정<br>Ⅶ. 통계</p><h1>7-3. 사분위수와 상자그림</h1><p class="desc">기초부터 충분히 연습하고, 스스로 풀 수 있는지 확인해 보세요.</p></div><div class="heroMath" aria-hidden="true">'+boxHTML(box([2,6,10,14,18]))+'</div></section>'+
+ (migrationNote?'<div class="resume"><span>학습 기록 검증 기준을 갱신했습니다.</span><button class="secondary small-btn" id="dismiss">확인</button></div>':'')+
+ (active?'<div class="quick-card resume-card"><div><p class="sub">진행 중인 학습</p><h2>'+esc(s.notebookReview?'오답 다시 풀기':s.review?'집중 복습':topic(s.topic).title)+'</h2><p class="muted">'+s.attempt+' / '+s.limit+'문제 완료</p></div><button class="primary full" id="resume">이어서 풀기 →</button></div>':'')+
+ '<div class="result-card quartile-guide"><h2>사분위수 계산 약속</h2><p>자료를 크기순으로 정렬하고 전체 중앙값을 Q2로 정합니다. 홀수 개이면 가운데 값을 제외하고, 짝수 개이면 같은 개수로 나눈 뒤 아래쪽 절반의 중앙값을 Q1, 위쪽 절반의 중앙값을 Q3로 정합니다. 가운데 값이 두 개이면 평균을 사용합니다.</p><p class="small muted">예: 1, 2, 3, 4, 5, 6, 7 → Q1 = 2, Q2 = 4, Q3 = 6</p><details class="result-more"><summary>자료를 직접 입력하여 상자그림 만들기</summary><div class="result-more-body"><label for="boxInput">0~20 사이의 정수 4~20개를 쉼표 또는 공백으로 입력하세요.</label><input id="boxInput" class="box-input" type="text" maxlength="160" value="2, 2, 4, 5, 7, 7, 9, 10" autocomplete="off"><button class="secondary full" id="makeBox">상자그림 그리기</button><div id="boxOutput" role="status"></div></div></details></div><div class="section-row"><h2>학습할 유형</h2><span class="small muted">10문제씩 반복 연습</span></div><div class="topic-grid">'+cards+'</div>'+examEntryHTML()+
+ (s&&s.finished?'<div class="resume last-result" style="margin-top:18px"><div><b>최근 학습 결과</b><div class="small muted">'+esc(s.notebookReview?'오답 복습':topic(s.topic).title)+' · '+pct(s.correct,s.attempt)+'%</div></div><button class="secondary small-btn" id="lastResult">결과 다시 보기</button></div>':'')+
+ '<div class="notebook-shortcut"><div><b>누적 오답노트</b><p class="small muted">다시 풀어 볼 문제 '+noteCount()+'개</p></div><button class="secondary small-btn" id="openNotebook">오답노트 열기 →</button></div><p class="footer-note">수학의 정도(正道) · 수학 한걸음 v12 · 기록은 현재 브라우저에 저장됩니다.</p>');
+ function launch(id){
+  if(s&&!s.finished){
+   if(!s.notebookReview&&!s.review&&s.topic===id){page='practice';render();window.scrollTo(0,0);return}
+   if(s.attempt>0&&!confirm('진행 중인 연습을 마치고 새로 시작할까요? 이미 푼 문제의 기록은 남습니다.'))return;
+  }
+  start(id);
+ }
+ app.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>launch(+b.dataset.topic));
+ const makeBox=app.querySelector('#makeBox');if(makeBox)makeBox.onclick=()=>{const input=app.querySelector('#boxInput'),output=app.querySelector('#boxOutput');let a=parseBoxInput(input.value);if(!a){output.textContent='0~20 사이의 정수 4~20개를 쉼표 또는 공백으로 구분해 입력하세요.';return}let z=quartiles(a);output.innerHTML='<p class="small muted">정렬: '+esc(list(sort(a)))+'</p><p>최솟값, Q1, Q2, Q3, 최댓값: '+esc(list(z))+'</p>'+boxHTML(box(z));};
+ document.querySelector('#examStart').onclick=startExam;
+ const lastExam=app.querySelector('#lastExamResult');if(lastExam)lastExam.onclick=()=>{page='examResult';render();window.scrollTo(0,0)};
+ if(active)document.querySelector('#resume').onclick=()=>{page='practice';render();window.scrollTo(0,0)};
+ if(s&&s.finished)document.querySelector('#lastResult').onclick=()=>{page='result';render();window.scrollTo(0,0)};
+ document.querySelector('#openNotebook').onclick=goNotebook;
+ if(migrationNote)document.querySelector('#dismiss').onclick=()=>{migrationNote=false;home()};
+}
+function chooseType(s){
+ let types=s.review?s.reviewTypes:s.topic===MIX_ID?TYPE_IDS:[s.topic];
+ let least=Math.min(...types.map(t=>s.counts[t]||0)),candidates=types.filter(t=>(s.counts[t]||0)===least);
+ let missed=candidates.filter(t=>s.retry.includes(t));let type=pick(missed.length?missed:candidates);
+ s.retry=s.retry.filter(t=>t!==type);return type;
+}
+function makeNext(s){
+ if(s.notebookReview){
+  const id=s.noteIds[s.attempt],entry=data.notebook[id];if(!entry)throw Error('Missing notebook item');
+  s.currentNoteId=id;s.q={...entry.q,choices:entry.q.ox?['O','X']:shuffle(entry.q.choices)};s.selected=null;s.draft=null;s.hint=false;s.hintUsed=false;s.counts[s.q.type]=(s.counts[s.q.type]||0)+1;return;
+ }
+ let type=chooseType(s),q,oldest;
+ for(let i=0;i<120;i++){let c=generate(type);let index=s.seen.lastIndexOf(c.key);if(index===-1){q=c;break}if(!oldest||index<oldest.index){oldest={q:c,index}}}
+ if(!q){for(let i=0;i<1000;i++){let c=generate(type);if(!s.seen.includes(c.key)){q=c;break}}}if(!q)throw Error('Question pool exhausted');s.seen.push(q.key);if(s.seen.length>160)s.seen.shift();s.counts[type]=(s.counts[type]||0)+1;s.q=q;s.selected=null;s.draft=null;s.hint=false;s.hintUsed=false;
+}
+function start(id,reviewTypes=[]){
+ if(examNavigationLocked())return;
+ if(!Number.isInteger(id)||id<1||id>TYPE_COUNT)return;
+ data.session={topic:id,limit:10,difficulty:1,assessment:false,attempt:0,correct:0,wrong:{},errors:{},counts:{},retry:[],seen:[],history:[],q:null,selected:null,hint:false,finished:false,review:reviewTypes.length>0,reviewTypes:[...new Set(reviewTypes)],logged:false,hintCount:0,wrongNoteIds:[],masteryEvaluated:false};makeNext(data.session);save();page='practice';render();window.scrollTo(0,0)
+}
+function startNotebook(ids){
+ if(examNavigationLocked())return;
+ let selected=[...new Set(ids)].filter(k=>Object.hasOwn(data.notebook,k)).slice(0,10);if(!selected.length)return;
+ const current=getSession();if(current&&!current.finished&&current.attempt>0&&!confirm('현재 학습을 마치고 오답을 다시 풀까요? 진행 중인 학습은 종료됩니다.'))return;
+ const types=[...new Set(selected.map(k=>data.notebook[k].q.type))];
+ data.session={topic:types.length===1?types[0]:MIX_ID,limit:selected.length,difficulty:1,assessment:false,attempt:0,correct:0,wrong:{},errors:{},counts:{},retry:[],seen:[],history:[],q:null,selected:null,hint:false,finished:false,review:true,reviewTypes:types,logged:false,mistakes:[],assessed:[],assessmentStatsLogged:false,hintCount:0,notebookReview:true,noteIds:selected,resolvedThisRun:0};makeNext(data.session);save();page='practice';render();window.scrollTo(0,0)
+}
+function practice(){
+ if(examInProgress()){page='exam';return examPage()}
+ const s=getSession();if(s.finished){page='result';return result()}
+ const q=s.q,answered=s.selected!==null,correct=answered&&s.selected===q.correct,current=s.attempt+(answered?0:1),progress=Math.min(100,s.attempt/s.limit*100);
+ const choices=q.choices.map((v,i)=>'<button class="choice '+(answered?(v===q.correct?'good':v===s.selected?'wrong':''):'')+'" data-choice="'+i+'" '+(answered?'disabled':'')+' aria-label="'+esc(accessible(v))+'"><span class="key">'+(i+1)+'</span><span class="choice-content">'+formula(v)+'</span>'+(answered&&v===q.correct?'<span class="tag">정답</span>':answered&&v===s.selected?'<span class="tag">내 답</span>':'')+'</button>').join('');
+ let reason=q.reasons?.[s.selected]||'calc';
+ base('<div class="practice"><button class="back" id="back">'+(s.notebookReview?'← 오답노트':'← 학습 유형 선택')+'</button><div class="progress-header"><span>문제 '+current+' / '+s.limit+'</span><span>'+(s.attempt?'정답 '+s.correct+'개 · 정확도 '+pct(s.correct,s.attempt)+'%':'아직 풀기 전')+'</span></div><div class="progress" role="progressbar" aria-label="완료한 문제" aria-valuenow="'+s.attempt+'" aria-valuemin="0" aria-valuemax="'+s.limit+'"><div style="width:'+progress+'%"></div></div>'+
+ '<div class="practice-heading"><h1 class="practice-title">'+esc(s.notebookReview?'오답 다시 풀기':s.review?'틀린 유형 집중 복습':topic(s.topic).title)+'</h1><span class="level-label">'+(s.notebookReview?'오답 복습':'반복 연습')+'</span></div><div class="quiz-card"><div class="prompt">'+esc(q.prompt)+'</div>'+((q.type<=3||q.type===5||q.type===8||(q.type===9&&q.expr.startsWith('자료:')))?'<p class="small muted quartile-reminder">홀수 개 자료는 중앙값을 제외하고 두 절반으로 나눕니다. 짝수 개는 같은 개수로 나눕니다.</p>':'')+'<div class="equation-box '+(q.textExpr?'statement':'math')+'"><div class="formula-content">'+(q.textExpr?prose(q.expr):formula(q.expr))+'</div></div><div class="answers">'+choices+'</div>'+
+ (!answered?'<div class="toolsrow"><button class="secondary small-btn" id="hint" aria-expanded="'+s.hint+'">'+(s.hint?'힌트 닫기':'힌트 보기')+'</button><span class="small muted">종이에 직접 계산해 보세요.</span></div>':'')+
+ (!answered&&s.hint?'<div class="hint" role="status">'+prose(q.hint)+'</div>':'')+
+ (answered?'<div class="feedback '+(correct?'':'no')+'" role="status"><h3>'+(correct?'맞았습니다. 풀이를 확인해요.':'풀이의 어느 부분을 다시 확인할까요?')+'</h3><div class="explain">'+prose(q.explain)+'</div>'+(correct?'':'<div class="answer-line">정답: '+formula(q.correct)+'</div><div class="mistake-note"><b>다시 확인할 부분</b> · '+esc(CAUSES[reason])+'<br>'+esc(MESSAGES[reason])+'</div>')+'</div><button class="primary full next" id="next">'+(s.attempt>=s.limit?'연습 결과 보기':'다음 문제 →')+'</button>':'')+
+ '</div><p class="keyboard">키보드: 숫자 1~'+q.choices.length+' 선택 · Enter 다음 문제</p></div>');
+ app.querySelector('#back').onclick=s.notebookReview?goNotebook:goHome;
+ app.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>chooseAnswer(+b.dataset.choice));
+ let hb=app.querySelector('#hint');if(hb)hb.onclick=()=>{s.hint=!s.hint;if(s.hint){s.hintUsed=true;if(s.notebookReview){const n=data.notebook[s.currentNoteId];if(n){n.reviewStreak=0;n.updated=Date.now()}}}save();practice();app.querySelector('#hint')?.focus({preventScroll:true})};
+ let nb=app.querySelector('#next');if(nb)nb.onclick=next;
+}
+function chooseAnswer(i){
+ let s=getSession();if(page!=='practice'||!s||s.finished||s.selected!==null||!Number.isInteger(i)||i<0||i>=s.q.choices.length)return;
+ s.selected=s.q.choices[i];s.draft=null;s.history.push({type:s.q.type,seed:s.q.seed,selected:s.selected,hintUsed:s.hintUsed});s.attempt++;if(s.hintUsed)s.hintCount=(s.hintCount||0)+1;
+ let right=s.selected===s.q.correct,type=s.q.type,cause=s.q.reasons?.[s.selected]||'calc';
+ if(right)s.correct++;else{s.errors[cause]=(s.errors[cause]||0)+1;s.wrong[type]=(s.wrong[type]||0)+1;if(!s.retry.includes(type))s.retry.push(type)}
+ if(!right){let key=recordWrong(s.q,s.selected,s.notebookReview?'notebook':'practice');if(key){if(!Array.isArray(s.wrongNoteIds))s.wrongNoteIds=[];if(!s.wrongNoteIds.includes(key))s.wrongNoteIds.push(key)}}
+ else if(s.notebookReview){let n=data.notebook[s.currentNoteId];if(n){let was=noteResolved(n);n.reviewStreak=s.hintUsed?0:Math.min(2,n.reviewStreak+1);n.updated=Date.now();if(!was&&noteResolved(n))s.resolvedThisRun++}}
+ let st=mutableStat(type);st.attempt++;if(right)st.correct++;else st.errors[cause]=(st.errors[cause]||0)+1;
+ if(s.topic===MIX_ID&&!s.review){let mix=mutableStat(MIX_ID);mix.attempt++;if(right)mix.correct++}
+ commitPractice(s);save();practice();let nextBtn=document.querySelector('#next');if(nextBtn)nextBtn.focus({preventScroll:true})
+}
+function next(){
+ if(examNavigationLocked())return;
+ let s=getSession();if(!s||s.finished||s.selected===null)return;if(s.attempt>=s.limit)return finish();s.hintUsed=false;makeNext(s);save();practice();window.scrollTo(0,0)
+}
+function commitPractice(s){
+ if(!s||s.logged||s.review||s.notebookReview||s.limit!==10||s.attempt!==10)return false;
+ let st=mutableStat(s.topic),score=pct(s.correct,s.attempt);
+ st.roundHistory.push(s.correct+(s.hintCount?11:0));const verified=roundSummary(st.roundHistory);st.rounds=verified.rounds;st.best=verified.best;s.logged=true;
+ // Mastery is part of ordinary practice, not a separate assessment. Only
+ // unassisted full rounds are eligible; aided rounds leave mastery unchanged.
+ if(!s.hintCount){
+  let c=st.checks[1]||checkDefault();
+  c.rounds++;c.last=score;c.best=Math.max(c.best,score);c.streak=score>=90?Math.min(2,c.streak+1):0;if(c.streak>=2)c.mastered=true;
+  st.checks[1]=c;s.masteryEvaluated=true;
+ }
+ return true
+}
+function finish(){
+ if(examNavigationLocked())return;
+ const s=getSession();if(!s||s.attempt!==s.limit||s.finished)return;
+ commitPractice(s);s.finished=true;save();page='result';render();window.scrollTo(0,0)
+}
+function causeList(err){return Object.entries(err||{}).filter(([k,v])=>CAUSES[k]&&v>0).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="review-item"><strong>'+esc(CAUSES[k])+'</strong><span>'+v+'회</span></div>').join('')}
+function result(){
+ if(examInProgress()){page='exam';return examPage()}
+ const s=getSession();if(!s)return goHome();if(s.notebookReview)return notebookResult(s);
+ let score=pct(s.correct,s.attempt),wrong=Object.keys(s.wrong).map(Number),c=checkRecord(s.topic);
+ let wrongIds=[...new Set(s.wrongNoteIds||[])].filter(k=>Object.hasOwn(data.notebook,k));
+ base('<div class="results"><button class="back" id="back">← 학습 유형 선택</button><div class="result-card"><div class="score-head"><p class="sub">'+esc(s.review?'집중 복습':topic(s.topic).title)+'</p><h1>반복 연습 결과</h1><div class="result-score">'+score+'<small>%</small></div><p class="muted">연습한 문제의 정답률입니다.</p></div><div class="stats"><div class="stat"><strong>'+s.attempt+'</strong><span>푼 문제</span></div><div class="stat"><strong>'+s.correct+'</strong><span>맞힌 문제</span></div><div class="stat"><strong>'+(s.attempt-s.correct)+'</strong><span>틀린 문제</span></div></div>'+
+ (s.masteryEvaluated?'<div class="mastery-result"><b>'+(currentlyMastered(c)?'숙달 확인':'힌트 없이 90% 이상 연속 '+c.streak+'/2회')+'</b><p>힌트 없이 완료한 연습 결과를 기준으로 합니다.</p></div>':'')+
+ '<p class="small muted">힌트를 사용한 문제: '+(s.hintCount||0)+'개'+(s.hintCount?' · 힌트를 사용한 회차는 숙달 기록에 반영하지 않아요.':'')+'</p>'+
+ '<div class="actions"><button class="primary full" id="again">다시 10문제 풀기</button>'+
+ (wrong.length?'<button class="secondary full" id="reviewNotes">틀린 문제 다시 풀기'+(wrongIds.length?' ('+Math.min(10,wrongIds.length)+'문제)':'')+'</button>':'')+
+ '<button class="quiet full" id="home">학습 유형 선택</button></div>'+
+ (wrong.length?'<details class="result-more"><summary>틀린 유형과 실수 원인 보기 ('+(s.attempt-s.correct)+'문제)</summary><div class="result-more-body"><h3>틀린 유형</h3><div class="review-list">'+wrong.map(t=>'<div class="review-item"><strong>'+esc(topic(t).title)+'</strong><span>'+s.wrong[t]+'문제</span></div>').join('')+'</div><h3 style="margin-top:18px">선택지에 따른 실수 가능성</h3><div class="review-list">'+causeList(s.errors)+'</div></div></details>':'')+
+ '</div></div>');
+ document.querySelector('#back').onclick=goHome;document.querySelector('#home').onclick=goHome;
+ document.querySelector('#again').onclick=()=>start(s.topic,s.review?s.reviewTypes:[]);
+ if(wrong.length)document.querySelector('#reviewNotes').onclick=()=>{if(wrongIds.length)startNotebook(wrongIds);else{noteFilter='open';noteType=0;notePage=0;goNotebook()}};
+}
+let noteFilter='open',noteType=0,notePage=0;
+function notebookResult(s){
+ base('<div class="results"><button class="back" id="back">← 오답노트</button><div class="result-card"><div class="score-head"><p class="sub">오답 다시 풀기</p><h1>복습 결과</h1><div class="result-score">'+pct(s.correct,s.attempt)+'<small>%</small></div><p class="muted">힌트 없이 같은 문제를 두 번 연속 맞히면 해결한 것으로 표시됩니다.</p></div><div class="stats"><div class="stat"><strong>'+s.attempt+'</strong><span>푼 문제</span></div><div class="stat"><strong>'+s.correct+'</strong><span>맞힌 문제</span></div><div class="stat"><strong>'+s.resolvedThisRun+'</strong><span>새로 해결</span></div></div><div class="actions"><button class="primary full" id="returnNotes">오답노트로 돌아가기</button><button class="secondary full" id="repeatNotes">같은 오답 다시 풀기</button><button class="quiet full" id="home">학습 유형 선택</button></div></div></div>');
+ document.querySelector('#back').onclick=goNotebook;document.querySelector('#returnNotes').onclick=goNotebook;document.querySelector('#repeatNotes').onclick=()=>startNotebook(s.noteIds);document.querySelector('#home').onclick=goHome;
+}
+function notebook(){
+ if(examInProgress()){page='exam';return examPage()}
+ let items=Object.entries(data.notebook),open=items.filter(([,n])=>!noteResolved(n)).length;
+ let filtered=items.filter(([,n])=>(noteType===0||n.q.type===noteType)&&(noteFilter==='all'||(noteFilter==='open'?!noteResolved(n):noteResolved(n)))).sort((a,b)=>b[1].updated-a[1].updated||a[0].localeCompare(b[0]));
+ let pages=Math.max(1,Math.ceil(filtered.length/12));notePage=Math.max(0,Math.min(notePage,pages-1));let shown=filtered.slice(notePage*12,notePage*12+12);
+ let cards=shown.map(([id,n],i)=>'<article class="note-card"><div class="note-head"><div><b>'+esc(topic(n.q.type).title)+'</b><div class="small muted">오답 '+n.wrongCount+'회 · '+(noteResolved(n)?'해결 완료':'힌트 없는 연속 정답 '+n.reviewStreak+'/2회')+'</div></div><button class="secondary small-btn" data-note-index="'+i+'">다시 풀기</button></div><p class="note-prompt">'+esc(n.q.prompt)+'</p><div class="note-formula">'+(n.q.textExpr?prose(n.q.expr):formula(n.q.expr))+'</div><details class="note-detail"><summary>최근 오답·정답·해설 보기</summary><div class="note-detail-body"><p>최근 선택: '+formula(n.lastSelected)+'　정답: '+formula(n.q.correct)+'</p><p>'+prose(n.q.explain)+'</p></div></details></article>').join('');
+ base('<div class="record notebook-view"><h1>누적 오답노트</h1><p class="muted" style="margin-top:8px">틀린 문제를 모아 다시 풉니다. 힌트 없이 2회 연속 맞히면 해결 완료로 표시됩니다.</p><div class="stats"><div class="stat"><strong>'+items.length+'</strong><span>누적 문제</span></div><div class="stat"><strong>'+open+'</strong><span>복습 필요</span></div><div class="stat"><strong>'+(items.length-open)+'</strong><span>해결 완료</span></div></div><div class="note-controls"><div class="settings note-filters" role="group" aria-label="오답 상태">'+[['open','복습 필요'],['all','전체'],['resolved','해결 완료']].map(([k,t])=>'<button class="'+(noteFilter===k?'selected':'')+'" data-note-filter="'+k+'" aria-pressed="'+(noteFilter===k)+'">'+t+'</button>').join('')+'</div><label class="note-select"><span>유형</span><select id="noteType" aria-label="오답 유형"><option value="0">전체 유형</option>'+TOPICS.map(t=>'<option value="'+t.id+'" '+(noteType===t.id?'selected':'')+'>'+esc(t.title)+'</option>').join('')+'</select></label></div>'+
+ (filtered.length?'<button class="primary full" id="batchReview">이 목록에서 '+Math.min(10,filtered.length)+'문제 다시 풀기</button><div class="note-list">'+cards+'</div>'+(pages>1?'<div class="note-pager"><button class="secondary small-btn" id="prevNotes" '+(notePage===0?'disabled':'')+'>이전</button><span>'+(notePage+1)+' / '+pages+'</span><button class="secondary small-btn" id="nextNotes" '+(notePage===pages-1?'disabled':'')+'>다음</button></div>':''):'<div class="empty-note">'+(items.length?'조건에 해당하는 오답이 없습니다.':'아직 저장된 오답이 없습니다. 연습에서 틀리면 자동으로 저장됩니다.')+'</div>')+'<p class="footer-note">다시 틀리거나 힌트를 사용하면 연속 정답이 초기화됩니다. 오답노트는 내 기록에서 백업할 수 있어요.</p></div>');
+ app.querySelectorAll('[data-note-filter]').forEach(b=>b.onclick=()=>{noteFilter=b.dataset.noteFilter;notePage=0;notebook()});
+ app.querySelector('#noteType').onchange=e=>{noteType=+e.target.value;notePage=0;notebook()};
+ app.querySelectorAll('[data-note-index]').forEach(b=>b.onclick=()=>startNotebook([shown[+b.dataset.noteIndex][0]]));
+ if(filtered.length)app.querySelector('#batchReview').onclick=()=>startNotebook(filtered.slice(0,10).map(([id])=>id));
+ if(pages>1){app.querySelector('#prevNotes').onclick=()=>{if(notePage>0){notePage--;notebook();window.scrollTo(0,0)}};app.querySelector('#nextNotes').onclick=()=>{if(notePage<pages-1){notePage++;notebook();window.scrollTo(0,0)}}}
+}
+
+function validBackup(o){
+ const obj=objectRecord, integer=boundedInt;
+ if(!obj(o)||o.app!==BACKUP_APP||o.unitId!==UNIT_ID||o.version!==VERSION||!obj(o.stats)||!obj(o.notebook)||!obj(o.examRecord))return false;
+ let e=o.examRecord;
+ if(e.unitId!==UNIT_ID||!Array.isArray(e.history)||e.history.length>100000||!e.history.every(x=>integer(x,EXAM_SIZE)))return false;
+ const er=examSummary(e.history);if(e.attempts!==er.attempts||e.bestCorrect!==er.bestCorrect||e.lastCorrect!==er.lastCorrect)return false;
+ for(let [id,v] of Object.entries(o.stats)){
+  if(!TYPE_IDS.includes(Number(id))||String(Number(id))!==id||!obj(v)||!integer(v.attempt)||!integer(v.correct,v.attempt)||!obj(v.checks)||!obj(v.errors)||v.checkAttempt!==0||v.checkCorrect!==0||v.level!==1||v.run!==0||!Array.isArray(v.roundHistory)||v.roundHistory.length>100000||!v.roundHistory.every(x=>integer(x,21)))return false;
+  const r=roundSummary(v.roundHistory);
+  if(v.rounds!==r.rounds||v.best!==r.best||r.rounds*10>v.attempt||r.correct>v.correct||v.correct-r.correct>v.attempt-r.rounds*10||Object.keys(v.checks).length!==Object.keys(r.checks).length)return false;
+  if(r.checks[1]&&!sameMap(v.checks[1],r.checks[1]))return false;
+  for(let [k,n] of Object.entries(v.errors))if(!Object.hasOwn(CAUSES,k)||!integer(n,v.attempt-v.correct)||n===0)return false;
+  if(sum(Object.values(v.errors))!==v.attempt-v.correct)return false;
+ }
+ if(e.attempts&&TYPE_IDS.some(t=>!o.stats[t]||o.stats[t].rounds<1||o.stats[t].best<90))return false;
+ for(let [key,n] of Object.entries(o.notebook)){
+  const q=questionSnapshot(n?.q);if(!q||key!==noteKey(q)||!q.choices.includes(n.lastSelected)||n.lastSelected===q.correct||!integer(n.wrongCount)||n.wrongCount<1||!integer(n.reviewStreak,2)||!Number.isFinite(n.updated)||n.updated<0||!['practice','exam','notebook'].includes(n.lastSource))return false;
+ }
+ if(e.attempts){let ex=cleanLocalExam(o.lastCompletedExam);if(!ex||!ex.finished||ex.scoreCount!==e.lastCorrect)return false}
+ else if(o.lastCompletedExam!=null)return false;
+ return true;
+}
+
+function record(){
+ if(examInProgress()){page='exam';return examPage()}
+ const st=TOPICS.map(t=>stat(t.id));let total=st.reduce((a,b)=>a+b.attempt,0),correct=st.reduce((a,b)=>a+b.correct,0),covered=TYPE_IDS.filter(isMastered).length,allErrors={};for(let s of st)for(let [k,v] of Object.entries(s.errors||{}))allErrors[k]=(allErrors[k]||0)+v;
+ base('<div class="record"><h1>나의 학습 기록</h1><p class="muted" style="margin-top:8px">연습한 문제와 숙달 여부를 확인할 수 있어요.</p><div class="stats"><div class="stat"><strong>'+total+'</strong><span>푼 문제</span></div><div class="stat"><strong'+(total?'':' class="stat-empty"')+'>'+(total?pct(correct,total)+'%':'아직 학습 전')+'</strong><span>누적 정답률</span></div><div class="stat"><strong>'+covered+'/'+TYPE_COUNT+'</strong><span>숙달 유형</span></div></div><div class="result-card"><h2>유형별 연습 및 숙달 기록</h2>'+TOPICS.map(t=>{let s=stat(t.id);let rate=pct(s.correct,s.attempt);return '<div class="record-row"><div><b>'+esc(t.title)+'</b><div class="bar"><div style="width:'+rate+'%"></div></div></div><div class="right">'+(s.attempt?'누적 '+rate+'% · '+s.correct+'/'+s.attempt:'아직 연습 전')+(s.rounds?'<br>완료 '+s.rounds+'회 · 최고 '+s.best+'%':'')+'<br>숙달: '+esc(masteryText(t.id))+(checkRecord(t.id).rounds?'<br>최근 힌트 없는 기록 '+checkRecord(t.id).last+'점':'')+'</div></div>'}).join('')+'</div>'+
+ examRecordHTML()+
+ (Object.keys(allErrors).length?'<div class="result-card"><h2>다시 확인할 부분</h2><div class="review-list">'+causeList(allErrors)+'</div><p class="small muted" style="margin-top:10px">선택한 오답을 토대로 추정한 실수 유형입니다.</p></div>':'')+
+ '<div class="actions"><button class="primary full" id="home">학습하러 가기 →</button></div><details class="result-more record-management"><summary>기록 관리 (백업·복원·초기화)</summary><div class="result-more-body"><p class="small muted">학습 통계, 오답노트, 시험 기록은 현재 브라우저에 저장됩니다. 이번 검증 강화판은 이전 판과 저장 형식이 달라 별도로 기록합니다. 기기 변경이나 브라우저 데이터 삭제 전에 백업하세요. 백업에는 진행 중인 문제는 포함되지 않으며, 복원하면 현재 기록이 교체됩니다.</p><div class="backup-row"><button class="secondary full" id="export">기록 백업</button><button class="secondary full" id="import">기록 복원</button><input type="file" id="importFile" accept=".json,application/json" hidden></div><button class="danger secondary full" id="clear">학습 기록 초기화</button></div></details></div>');
+ document.querySelector('#home').onclick=goHome;
+ document.querySelector('#clear').onclick=()=>{if(examNavigationLocked())return;if(confirm('이 기기에 저장된 학습 기록, 오답노트, 시험 기록과 진행 중인 학습을 모두 삭제할까요?')){data=blank();save(true);record()}};
+ document.querySelector('#export').onclick=()=>{let blob=new Blob([JSON.stringify({app:BACKUP_APP,unitId:UNIT_ID,version:VERSION,stats:data.stats,notebook:data.notebook,examRecord:data.examRecord,lastCompletedExam:data.lastCompletedExam,mode:10,difficulty:1,learning:'practice'},null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='수학한걸음_7-3_학습기록.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+ let fileInput=document.querySelector('#importFile');document.querySelector('#import').onclick=()=>fileInput.click();fileInput.onchange=async()=>{if(examNavigationLocked()){fileInput.value='';return}let f=fileInput.files?.[0];if(!f)return;try{if(f.size>15000000)throw Error();let o=JSON.parse(await f.text());if(examNavigationLocked())return;if(!validBackup(o))throw Error();const restoredNotes=cleanNotebook(o.notebook);if(o.version>=4&&(!o.notebook||typeof o.notebook!=='object'||Array.isArray(o.notebook)||Object.keys(restoredNotes).length!==Object.keys(o.notebook).length))throw Error();if(confirm('백업의 학습 기록, 오답노트, 시험 기록으로 현재 기록을 교체할까요? 진행 중인 문제는 초기화됩니다.')){data=blank();data.stats=cleanStats(o.stats);data.notebook=restoredNotes;data.examRecord=cleanExamRecord(o.examRecord);data.lastCompletedExam=cleanLocalExam(o.lastCompletedExam);data.exam=data.lastCompletedExam;save(true);record()}}catch(e){alert('수학 한걸음에서 만든 올바른 백업 파일을 선택해 주세요.')}finally{fileInput.value=''}};
+}
+const brandLink=document.querySelector('#brand');
+const siteIntegrated=typeof location!=='undefined'&&/(^|\/)learn\/[^/]+$/.test(location.pathname);
+if(siteIntegrated){
+ document.documentElement.classList.add('site-integrated');document.querySelector('#siteNav').hidden=false;
+ brandLink.href='../learning.html?v=20261226-r18';brandLink.setAttribute('aria-label','수학의 정도 홈페이지 학습 도구로 돌아가기');
+ const logo=document.querySelector('#siteLogo'),fallback=document.querySelector('#brandFallback');
+ logo.onload=()=>{logo.hidden=false;fallback.hidden=true};logo.onerror=()=>{logo.hidden=true;fallback.hidden=false};logo.src='../logo.png';
+}
+brandLink.onclick=e=>{if(examNavigationLocked()||!siteIntegrated)e?.preventDefault?.();if(!siteIntegrated)goHome()};
+document.querySelector('#siteNav').onclick=e=>{if(examNavigationLocked())e?.preventDefault?.()};
+document.querySelector('#homeNav').onclick=goHome;document.querySelector('#recordNav').onclick=goRecord;document.querySelector('#noteNav').onclick=goNotebook;document.querySelector('#helpNav').onclick=goHelp;
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ if(page==='exam'){const ex=currentExam();if(!ex||ex.finished)return;const target=e.target;if(target&&['INPUT','TEXTAREA','SELECT'].includes(target.tagName))return;
+  if(/^[1-4]$/.test(e.key)&&+e.key<=ex.questions[ex.index].choices.length){e.preventDefault();chooseExamAnswer(+e.key-1)}
+  else if(e.key==='Enter'&&!target?.closest?.('button,a,input,textarea,select,[role="button"]')&&ex.index<EXAM_SIZE-1){e.preventDefault();moveExam(1)}
+  return;
+ }
+ if(page!=='practice')return;let s=getSession();if(!s||s.finished)return;let target=e.target;if(target&&['INPUT','TEXTAREA','SELECT'].includes(target.tagName))return;
+ if(/^[1-4]$/.test(e.key)&&s.selected===null&&+e.key<=s.q.choices.length){e.preventDefault();chooseAnswer(+e.key-1)}
+ else if(e.key==='Enter'&&!target?.closest?.('button,a,input,textarea,select,[role="button"]')&&s.selected!==null){e.preventDefault();next()}
+});
+if(typeof window.addEventListener==='function')window.addEventListener('storage',e=>{if((e.key===KEY||e.key===null)&&(e.newValue!==lastStorage||e.key===null)){storageBlocked='external';storageOK=false;render()}});
+window.addEventListener('beforeunload',e=>{if(examInProgress()){e.preventDefault();e.returnValue='';}});
+render();
+
+</script></body></html>

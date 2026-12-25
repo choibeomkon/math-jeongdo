@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>이차함수 그래프 그리기 | 수학의 정도(正道)</title>
+<link rel="stylesheet" href="../style.css?v=20261225-r3"><link rel="stylesheet" href="../typography.css?v=20261225-r6"><link rel="stylesheet" href="unit4-exam.css?v=1">
+<style>
+.plot-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:18px 0}.plot-grid label{display:block;text-align:center;font-weight:600;font-size:.88rem}.plot-grid select{width:100%;min-width:0;height:42px;border:1px solid #c8d9d5;border-radius:8px;background:#fff;color:#182f39;font:inherit;margin-top:6px;text-align:center;font-size:.92rem}.plot-grid label.good select{border:2px solid #176b66}.plot-grid label.bad select{border:2px solid #ad4141}.plot-stage svg{display:block;width:min(100%,380px);height:auto;margin:auto}.plot-stage{margin:12px auto}.plot-message{padding:12px;border:1px solid #dce5e4;border-radius:10px;margin:16px 0;overflow-wrap:anywhere}.plot-message[hidden]{display:none}.plot-guide{font-size:.9rem;color:#50636b}.plot-function{font-size:1.3rem;font-weight:600;text-align:center;overflow-wrap:anywhere}.plot-grid select:focus-visible{outline:3px solid #e4a93a;outline-offset:2px}
+</style></head>
+<body class="major-exam-page"><a class="skip-link" href="#main">본문 바로가기</a><header class="site-header"><div class="header-inner"><a class="brand" href="../" aria-label="수학의 정도 홈"><img src="../logo.png" width="2172" height="724" alt="수학의 정도(正道)"></a><nav aria-label="주 메뉴"><a href="../grade3.html?v=20261226-r18#unit-4">학습 도구</a><a href="../progress.html?v=9">학습 현황</a></nav></div></header>
+<main id="main" class="overview-main exam-main"><a class="exam-back" href="../grade3.html?v=20261226-r18#unit-4">← 중학교 3학년 단원 목록</a><h1>그래프 그리기 연습</h1><p class="small">중학교 3학년 · Ⅳ. 이차함수와 그래프</p>
+<div class="question-card"><p class="plot-guide">각 x에 대응하는 y를 선택하면 점이 좌표평면에 나타납니다. 다섯 점을 모두 올바르게 표시하면 포물선이 완성됩니다.</p><p class="plot-function" id="function"></p><div id="plot" class="plot-stage"></div><div id="coordinates" class="plot-grid"></div><button id="check" class="primary wide" disabled>그래프 확인하기</button><div class="plot-message" id="feedback" role="status" hidden></div><div class="actions"><button id="reset">다시 표시하기</button><button id="new">새로운 그래프</button></div><p class="plot-guide">이 활동은 실수 전체에서의 그래프를 이해하기 위한 보충 연습입니다. 표시 영역은 일부이며, 이 활동은 별도의 학습 점수나 트로피에 반영하지 않습니다.</p></div></main><footer><div class="content-width footer-inner"><span>수학의 정도(正道)</span><span>© 2026 MATHKONI. All rights reserved.</span></div></footer>
+<script>
+'use strict';
+(()=>{const $=id=>document.getElementById(id),pick=a=>a[Math.floor(Math.random()*a.length)],fmt=v=>String(v).replace(/-/g,'−'),ran=(a,b)=>Array.from({length:b-a+1},(_,i)=>i+a);let a,p,q,xs,values,done=false;
+const f=x=>a*(x-p)**2+q,expr=()=> 'y='+(a===1?'':a===-1?'−':fmt(a))+(p===0?'x²':'(x'+(p>0?'−':'+')+Math.abs(p)+')²')+(q>0?'+'+q:q<0?fmt(q):'');
+function plot(){
+ const xmin=Math.min(-3,p-3),xmax=Math.max(3,p+3),ys=xs.map(f),ymin=Math.min(-2,...ys,...values.filter(v=>v!==null))-1,ymax=Math.max(2,...ys,...values.filter(v=>v!==null))+1;
+ const L=36,R=302,T=15,B=260,X=x=>L+(x-xmin)/(xmax-xmin)*(R-L),Y=y=>B-(y-ymin)/(ymax-ymin)*(B-T),num=x=>Number(x.toFixed(2));
+ const l=(x1,y1,x2,y2,c,w=1)=>'<line x1="'+num(x1)+'" y1="'+num(y1)+'" x2="'+num(x2)+'" y2="'+num(y2)+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+ const t=(x,y,z,anchor='middle')=>'<text x="'+num(x)+'" y="'+num(y)+'" font-size="11" fill="#344f57" text-anchor="'+anchor+'">'+z+'</text>';
+ let h='<rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" rx="4" fill="#fff" stroke="#c8ddda"/>';
+ for(let x=xmin;x<=xmax;x++){h+=l(X(x),T,X(x),B,'#e1ebe9')+t(X(x),B+15,fmt(x))}
+ const step=Math.max(1,Math.ceil((ymax-ymin)/10));for(let y=Math.ceil(ymin/step)*step;y<=ymax;y+=step){h+=l(L,Y(y),R,Y(y),'#e1ebe9')+t(L-6,Y(y)+4,fmt(y),'end')}
+ h+=l(L,Y(0),R,Y(0),'#466363',1.6)+l(X(0),B,X(0),T,'#466363',1.6)+t(R+10,Y(0)+4,'x')+t(X(0)+8,T-4,'y')+t(X(0)+8,Y(0)-6,'O');
+ if(done){let d='',active=false;for(let i=0;i<=400;i++){let x=xmin+(xmax-xmin)*i/400,y=f(x);if(y<ymin||y>ymax){active=false;continue}d+=(active?' L ':' M ')+num(X(x))+' '+num(Y(y));active=true}h+='<path d="'+d+'" fill="none" stroke="#176b66" stroke-width="2.5" stroke-linecap="round"/>'}
+ values.forEach((v,i)=>{if(v!==null)h+='<circle cx="'+num(X(xs[i]))+'" cy="'+num(Y(v))+'" r="4.5" fill="'+(done?'#176b66':'#b37b23')+'" stroke="white" stroke-width="1"><title>('+fmt(xs[i])+', '+fmt(v)+')</title></circle>'});
+ $('plot').innerHTML='<svg viewBox="0 0 320 280" role="img" aria-label="좌표평면, 표시된 점 '+values.filter(v=>v!==null).length+'개'+(done?', 포물선 완성':'')+'" xmlns="http://www.w3.org/2000/svg">'+h+'</svg>';
+}
+function setSelects(){ $('coordinates').innerHTML=xs.map((x,i)=>'<label id="row'+i+'">x='+fmt(x)+'<select id="y'+i+'" aria-label="x='+fmt(x)+'일 때 y"><option value="">y 선택</option>'+ran(-12,12).map(v=>'<option value="'+v+'">'+fmt(v)+'</option>').join('')+'</select></label>').join('');xs.forEach((_,i)=>{$('y'+i).onchange=()=>{values[i]=$('y'+i).value===''?null:Number($('y'+i).value);done=false;xs.forEach((_,j)=>$('row'+j).className='');$('feedback').hidden=true;$('check').disabled=values.includes(null);plot()}})}
+function reset(){values=Array(5).fill(null);done=false;setSelects();$('check').disabled=true;$('feedback').hidden=true;plot()}
+function fresh(){let before=typeof a==='number'?expr():'';do{a=pick([-2,-1,1,2]);p=pick([-2,-1,0,1,2]);q=pick([-3,-2,-1,0,1,2,3])}while(expr()===before);xs=ran(p-2,p+2);$('function').textContent=expr();reset()}
+$('check').onclick=()=>{if(values.includes(null))return;let correct=0;xs.forEach((x,i)=>{let ok=values[i]===f(x);correct+=ok?1:0;$('row'+i).className=ok?'good':'bad'});done=correct===5;let kind=a>0?'최솟값':'최댓값';$('feedback').textContent=done?'정답입니다! 꼭짓점 ('+fmt(p)+', '+fmt(q)+')에서 '+kind+'은 '+fmt(q)+'입니다.':'5개 중 '+correct+'개의 점이 맞았습니다. 표시가 틀린 x값의 함숫값을 다시 계산해 보세요.';$('feedback').hidden=false;plot()};
+$('new').onclick=fresh;$('reset').onclick=reset;fresh();
+})();
+</script></body></html>

@@ -34,7 +34,16 @@
           ["mathkoni_grade3_quadratic_square_v1.trophy80.v1","3-3 제곱근을 이용한 이차방정식의 풀이","3-3_%EC%A0%9C%EA%B3%B1%EA%B7%BC%EC%9D%84_%EC%9D%B4%EC%9A%A9%ED%95%9C_%EC%9D%B4%EC%B0%A8%EB%B0%A9%EC%A0%95%EC%8B%9D%EC%9D%98_%ED%92%80%EC%9D%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-3-3","size":26},"20261226-r16-u23",null,13],
           ["mathkoni.quadratic-formula.v1.trophy80.v1","3-4 근의 공식을 이용한 이차방정식의 풀이","3-4_%EA%B7%BC%EC%9D%98_%EA%B3%B5%EC%8B%9D%EC%9D%84_%EC%9D%B4%EC%9A%A9%ED%95%9C_%EC%9D%B4%EC%B0%A8%EB%B0%A9%EC%A0%95%EC%8B%9D%EC%9D%98_%ED%92%80%EC%9D%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-3-4","size":26},"20261226-r16-u23",null,13]
         ]},
-        {id:4,title:'Ⅳ. 이차함수',units:[]}
+        {id:4,title:'Ⅳ. 이차함수',units:[
+          ["math_step_grade3_4_1_v1","4-1 이차함수의 뜻","4-1_이차함수의_뜻_최종확정.html","quadratic-v7",{"id":"grade3-4-1","size":12},"20261226-u4-r2"],
+          ["math_step_grade3_4_2_v1","4-2 이차함수 y=x², y=−x²의 그래프","4-2_이차함수_y=x²와_y=-x²의_그래프_최종확정.html","quadratic-v7",{"id":"grade3-4-2","size":10},"20261226-u4-r2"],
+          ["math_step_grade3_4_3_v1","4-3 이차함수 y=ax²의 그래프","4-3_이차함수_y=ax²의_그래프_최종확정.html","quadratic-v7",{"id":"grade3-4-3","size":12},"20261226-u4-r2"],
+          ["math_step_grade3_4_4_v1","4-4 이차함수 y=ax²+q의 그래프","4-4_이차함수_y=ax²+q의_그래프_최종확정.html","quadratic-v7",{"id":"grade3-4-4","size":12},"20261226-u4-r2"],
+          ["math_step_grade3_4_5_v1","4-5 이차함수 y=a(x−p)²의 그래프","4-5_이차함수_y=a(x-p)²의_그래프_최종확정.html","quadratic-v7",{"id":"grade3-4-5","size":12},"20261226-u4-r2"],
+          ["math_step_grade3_4_6_v1","4-6 이차함수 y=a(x−p)²+q의 그래프","4-6_이차함수_y=a(x-p)²+q의_그래프_최종확정.html","quadratic-v7",{"id":"grade3-4-6","size":14},"20261226-u4-r2"],
+          ["math_step_grade3_4_7_v1","4-7 이차함수 y=ax²+bx+c의 그래프","4-7_이차함수_y=ax²+bx+c의_그래프_최종확정.html","quadratic-v7",{"id":"grade3-4-7","size":14},"20261226-u4-r2"],
+          ["math_step_grade3_4_8_v1","4-8 이차함수의 최댓값과 최솟값","4-8_이차함수의_최댓값과_최솟값_최종확정.html","quadratic-v7",{"id":"grade3-4-8","size":14},"20261226-u4-r2"]
+        ]}
       ]},
       {semester:2,groups:[
         {id:5,title:'Ⅴ. 삼각비',units:[
@@ -44,7 +53,7 @@
           ['math_step_grade3_5_4_v1','5-4 삼각비의 활용','5-4_삼각비의_활용_최종확정.html','trig',{id:'grade3-5-4',size:16},'20261226-5-final']
         ]},
         {id:6,title:'Ⅵ. 원의 성질',units:[["math_step_grade3_6_1_v1","6-1 원과 현","6-1_원과_현_최종확정.html","circle6",{"id":"grade3-6-1","size":12},"20261226-u6"],["math_step_grade3_6_2_v1","6-2 원과 접선","6-2_원과_접선_최종확정.html","circle6",{"id":"grade3-6-2","size":12},"20261226-u6"],["math_step_grade3_6_3_v1","6-3 원주각","6-3_원주각_최종확정.html","circle6",{"id":"grade3-6-3","size":12},"20261226-u6"],["math_step_grade3_6_4_v1","6-4 원주각의 활용","6-4_원주각의_활용_최종확정.html","circle6",{"id":"grade3-6-4","size":14},"20261226-u6"]]},
-        {id:7,title:'Ⅶ. 통계',units:[]}
+        {id:7,title:'Ⅶ. 통계',units:[["math_step_g3_7_1_dispersion_2022_v2","7-1 산포도","7-1_산포도_2022개정_최종확정.html","statistics-v9",{"id":"grade3-7-1","size":10},"20261226-u7"],["math_step_g3_7_2_variance_2022_v2","7-2 분산과 표준편차","7-2_분산과_표준편차_2022개정_최종확정.html","statistics-v9",{"id":"grade3-7-2","size":16},"20261226-u7"],["math_step_g3_7_3_boxplot_2022_v2","7-3 사분위수와 상자그림","7-3_사분위수와_상자그림_2022개정_최종확정.html","statistics-v9",{"id":"grade3-7-3","size":18},"20261226-u7"],["math_step_g3_7_4_scatter_2022_v2","7-4 산점도와 상관관계","7-4_산점도와_상관관계_2022개정_최종확정.html","statistics-v9",{"id":"grade3-7-4","size":14},"20261226-u7"]]}
       ]}
     ]}
   ];
@@ -53,7 +62,7 @@
   const units=curriculum.flatMap(gradeUnits);
   const majorExam=[Major1.KEY,'1단원 종합시험','unit1-exam.html','major1',null,'1'];
   const majorExam5=[Major5.KEY,'5단원 종합시험','unit5-exam.html','major5',null,'1'];
-  const majorExams=[{unit:majorExam,model:Major1,id:1},{unit:[Major2.KEY,"2단원 종합시험","unit2-exam.html","major2",null,"1"],model:Major2,id:2},{unit:[Major3.KEY,"3단원 종합시험","unit3-exam.html","major3",null,"1"],model:Major3,id:3},{unit:[Major5.KEY,"5단원 종합시험","unit5-exam.html","major5",null,"1"],model:Major5,id:5},{unit:[Major6.KEY,"6단원 종합시험","unit6-exam.html","major6",null,"1"],model:Major6,id:6}];
+  const majorExams=[{unit:majorExam,model:Major1,id:1},{unit:[Major2.KEY,"2단원 종합시험","unit2-exam.html","major2",null,"1"],model:Major2,id:2},{unit:[Major3.KEY,"3단원 종합시험","unit3-exam.html","major3",null,"1"],model:Major3,id:3},{unit:[Major4.KEY,"4단원 종합시험","unit4-exam.html","major4",null,"1"],model:Major4,id:4},{unit:[Major5.KEY,"5단원 종합시험","unit5-exam.html","major5",null,"1"],model:Major5,id:5},{unit:[Major6.KEY,"6단원 종합시험","unit6-exam.html","major6",null,"1"],model:Major6,id:6},{unit:[Major7.KEY,"7단원 종합시험","unit7-exam.html","major7",null,"1"],model:Major7,id:7}];
   const backupUnits=[...units,...majorExams.map(x=>x.unit)];
   const keys=unit=>[unit[0],...(unit[6]?[unit[6]]:[])];
   const registry=new Map(backupUnits.flatMap(unit=>keys(unit).map(key=>[key,unit])));
@@ -91,6 +100,10 @@
     if(unit[3]==='major2')return Major2.valid(x);
     if(unit[3]==='major3')return Major3.valid(x);
     if(unit[3]==='major6')return Major6.valid(x);
+    if(unit[3]==='major4')return safeTree(x)&&Major4.valid(x);
+    if(unit[3]==='major7')return safeTree(x)&&Major7.valid(x);
+    if(unit[3]==='quadratic-v7')return safeTree(x)&&Major4.validLesson(x,unit[4].size/2,unit[4].id);
+    if(unit[3]==='statistics-v9')return safeTree(x)&&!!window.Major7Bank.find(b=>b.unitId===unit[4].id)?.validLesson(x);
 
     if(unit[3]==='trig')return TrigValidator.valid(unit,x);
     if(unit[3]==='circle6')return CircleValidator.valid(unit,x);
@@ -123,7 +136,7 @@
   function count(unit,x,legacy=false){
     if(!x)return [0,0];
     let pairs=[];
-    if(['trig','circle6','trophy80-v8'].includes(unit[3])||(unit[6]&&!legacy))pairs=Object.entries(x.stats).filter(([k])=>Number(k)>=1&&Number(k)<=unit[4].size/2).map(([,s])=>[s?.attempt,s?.correct]);
+    if(['trig','circle6','trophy80-v8','quadratic-v7','statistics-v9'].includes(unit[3])||(unit[6]&&!legacy))pairs=Object.entries(x.stats).filter(([k])=>Number(k)>=1&&Number(k)<=unit[4].size/2).map(([,s])=>[s?.attempt,s?.correct]);
     else switch(unit[3]){
       case 'sqrt':case 'properties':pairs=Object.entries(x.stats).filter(([k])=>/^[1-7]$/.test(k)).map(([,s])=>[s?.attempt,s?.correct]);break;
       case 'irrational':return [x.total,x.correct];
