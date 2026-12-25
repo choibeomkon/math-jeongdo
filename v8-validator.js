@@ -24,15 +24,23 @@ function validRoundStat(s){
  }
  return true;
 }
-function validExamRecord(r,unitId,size){
- const n=x=>Number.isSafeInteger(x)&&x>=0&&x<=100000000;
- return !!r&&r.unitId===unitId&&n(r.attempts)&&n(r.bestCorrect)&&n(r.lastCorrect)&&r.bestCorrect<=size&&r.lastCorrect<=r.bestCorrect&&(r.attempts>0||(r.bestCorrect===0&&r.lastCorrect===0))&&(r.attempts!==1||r.bestCorrect===r.lastCorrect);
+function validScorePair(r,id,oldSize,newSize){
+ if(!r||r.unitId!==id||![r.attempts,r.bestCorrect,r.lastCorrect].every(v=>Number.isSafeInteger(v)&&v>=0&&v<=100000000))return false;
+ const best=r.bestSize??oldSize,last=r.lastSize??oldSize;
+ if(![oldSize,newSize].includes(best)||![oldSize,newSize].includes(last)||r.bestCorrect>best||r.lastCorrect>last)return false;
+ const diff=r.bestCorrect*last-r.lastCorrect*best;
+ return diff>=0&&(r.attempts!==1||diff===0)&&(r.attempts>0||(!r.bestCorrect&&!r.lastCorrect));
+}
+function validExamRecord(r,id,oldSize,newSize){
+ return validScorePair(r,id,oldSize,newSize);
 }
 function validNoteMeta(n){return !!n&&Number.isSafeInteger(n.wrongCount)&&n.wrongCount>=1&&n.wrongCount<=100000000&&Number.isInteger(n.reviewStreak)&&n.reviewStreak>=0&&n.reviewStreak<=2&&Number.isFinite(n.updated)&&n.updated>=0}
 
 
   // Exact lesson graders, lazily initialized for integrity checking.
   const bankFactories={
+"grade3-2-9":()=>window.Applications2,
+"grade3-3-5":()=>window.Applications3,
 "grade3-2-1":()=>{
 const Bank=(()=>{
 
@@ -2157,7 +2165,7 @@ const TOPICS=[
 [9,'기본','일차항 계수가 포함된 제곱','(ax + b)² = c'],
 [10,'기본','근의 형태에서 상수 구하기','x = A ± √B'],
 [11,'기본','두 근의 곱','두 근을 직접 구한 뒤 계산'],
-[12,'기본','실근의 존재 조건','제곱식의 우변 부호'],
+[12,'기본','두 근과 중근 구별하기','제곱식의 우변이 양수 또는 0인 경우'],
 [13,'기본','완전제곱식과 상수 관계','p + q, q − p'],
 [14,'발전','중근 조건과 최댓값','자연수의 제곱 조건'],
 [15,'발전','식의 변형과 근에서 방정식 구하기','전개 또는 두 근에서 역추론'],
@@ -2167,7 +2175,7 @@ const TOPICS=[
 const GROUPS={'기초':[1,2,3,4,5,7], '기본':[6,8,9,10,11,12,13], '발전':[14,15,16,17]};
 const CONCEPTS=[
 {title:'제곱근을 이용한 풀이',text:'x² = a에서 a가 양수이면 x는 a의 양의 제곱근 또는 음의 제곱근입니다. ± 중 한쪽을 빠뜨리지 않아요.',formula:'x² = 20 → x = ±2√5',steps:['방정식을 x² = a의 꼴로 정리합니다.','양의 제곱근과 음의 제곱근을 모두 구합니다. ±는 서로 다른 두 근을 나타냅니다. 길이를 구하는 문제에서는 조건에 맞는 양수만 선택합니다.'],id:2},
-{title:'실근의 개수와 중근',text:'실수의 제곱은 항상 0 이상입니다. (x − p)² = q의 꼴에서 q가 양수이면 서로 다른 두 실근, q가 0이면 중근, q가 음수이면 실근이 없습니다.',formula:'(x − 4)² = 0 → x = 4 (중근)',steps:['제곱식의 계수가 1인지 확인합니다.','우변의 부호를 확인하여 실근의 개수를 판단합니다.'],id:12},
+{title:'두 근과 중근',text:'(x − p)² = q에서 q가 양수이면 서로 다른 두 근을 갖고, q가 0이면 중근을 갖습니다.',formula:'(x − 3)² = 0',steps:['괄호 안이 0이면 x = 3입니다.'],id:12},
 {title:'완전제곱식 만들기',text:'x² + bx의 일차항 계수 b를 반으로 나눈 뒤 제곱한 수를 더하면 완전제곱식이 됩니다. 방정식의 양변에 반드시 같은 수를 더합니다.',formula:'x² + 10x + 25 = (x + 5)²',steps:['일차항의 계수 10을 2로 나누면 5입니다.','5² = 25를 더하여 (x + 5)²으로 만듭니다. 일차항의 계수가 홀수여도 절반을 분수로 정확히 계산합니다.'],id:4},
 {title:'완전제곱식을 이용한 풀이',text:'상수항을 우변으로 이항하고 완전제곱식을 만든 뒤 제곱근을 이용하여 풉니다.',formula:'x² − 4x − 3 = 0',steps:['x² − 4x = 3','x² − 4x + 4 = 3 + 4','(x − 2)² = 7','x − 2 = ±√7','x = 2 ± √7'],id:7},
 {title:'이차항의 계수가 1이 아닌 경우',text:'양변을 0이 아닌 이차항의 계수로 나누면 이차항의 계수가 1인 이차방정식이 됩니다.',formula:'3x² + 12x − 6 = 0',steps:['x² + 4x − 2 = 0','x² + 4x = 2','x² + 4x + 4 = 2 + 4','(x + 2)² = 6','x = −2 ± √6'],id:6}
@@ -2232,23 +2240,25 @@ function generate(ref){let R=rng(ref.seed), I=(a,b)=>a+Math.floor(R()*(b-a+1)), 
  const easy=ref.variant==='concept';let h=F(nz(-6,6)), d=F(nonSq());
  switch(ref.id){
  case 1:{let b=F(nz(-11,11)),k=sq(divF(b,F(2))),hh=negF(divF(b,F(2)));set('다음 이차방정식이 중근을 가질 때 상수 k의 값을 구하세요.',eqn(poly([[1,X2],[b,X],[1,'<i>k</i>']]),'0'),[num('k =',k)],[step('중근을 가지려면 좌변이 완전제곱식이어야 합니다.'),step('일차항 계수의 절반을 제곱합니다.',eqn('k','('+fh(divF(b,F(2)))+')² = '+fh(k))),step('이때 중근은 '+ftext(hh)+'입니다.',eqn(square(1,negF(hh)),'0'))],'일차항의 계수를 2로 나눈 뒤 제곱하세요.',{kind:'quadratic',a:F(1),b,c:k,roots:[t(hh)],h:hh,d:F(0)});break}
- case 2:{let a=easy?1:pick([1,1,2,3,4,5,9,16]),D=easy?F(pick([4,9,16,2,3,5,8,12,20])):pick([d,F(I(2,7)**2),F(I(2,7),I(2,6)**2),F(0),F(-I(1,7))]);let c=mulF(F(a),D),rs=rset(F(0),D);set('제곱근을 이용하여 다음 이차방정식을 푸세요.',a===1?eqn(X2,fh(D)):eqn(P(a,0,negF(c)),'0'),[root('해',rs)],[...(a!==1?[step('상수항을 이항하고 양변을 '+a+'로 나눕니다.',eqn(X2,fh(D)))]:[]),...rootSteps(F(0),D)],'x²의 계수를 1로 만든 뒤 우변의 부호와 제곱근을 확인하세요.',{kind:'quadratic',a:F(a),b:F(0),c:negF(c),roots:rs,h:F(0),d:D});break}
+ case 2:{let a=easy?1:pick([1,1,2,3,4,5,9,16]),D=easy?F(pick([4,9,16,2,3,5,8,12,20])):pick([d,F(I(2,7)**2),F(I(2,7),I(2,6)**2),F(0),F(I(1,7))]);let c=mulF(F(a),D),rs=rset(F(0),D);set('제곱근을 이용하여 다음 이차방정식을 푸세요.',a===1?eqn(X2,fh(D)):eqn(P(a,0,negF(c)),'0'),[root('해',rs)],[...(a!==1?[step('상수항을 이항하고 양변을 '+a+'로 나눕니다.',eqn(X2,fh(D)))]:[]),...rootSteps(F(0),D)],'x²의 계수를 1로 만든 뒤 우변의 부호와 제곱근을 확인하세요.',{kind:'quadratic',a:F(a),b:F(0),c:negF(c),roots:rs,h:F(0),d:D});break}
  case 3:{
  if(ref.variant==='geometry'||(ref.variant!=='equation'&&I(0,5)===0)){let p=I(1,5),N=p*p+I(5,36);while(Number.isInteger(Math.sqrt(N)))N++;let D=F(N),val=sum(t(-p),sqrtF(D));
  q.levelOverride=ref.variant==='geometry'?'응용':'기초';
  set('한 변의 길이가 x cm인 정사각형의 가로와 세로를 각각 '+p+' cm씩 늘였더니 넓이가 '+N+' cm²인 정사각형이 되었습니다. 처음 정사각형의 한 변의 길이를 구하세요.',String(N)+' <span class="unit">cm²</span>',[exact('처음 한 변의 길이 (cm)',val)],[step('늘어난 정사각형의 한 변은 (x + '+p+') cm이므로 방정식을 세웁니다.',eqn(square(1,p),String(N))),step('제곱근을 이용하여 방정식을 풉니다.',eqn(X,fh(F(-p))+' ± '+ehtml(sqrtF(D)))),step('길이는 양수이므로 양수인 해만 선택합니다.',eqn(X,ehtml(val)))],'늘어난 정사각형의 한 변은 x + '+p+' cm이고, 처음 한 변의 길이는 양수입니다.',{kind:'geometry',p,N,expected:val});break}
- let a=pick([1,1,2,3,4]),D=pick([d,F(I(2,7)**2),F(nonSq(),a>1?a:pick([2,4,9])),F(0),F(-I(1,6))]),z=mulF(F(a),D),rs=rset(h,D);set('제곱근을 이용하여 다음 이차방정식을 푸세요.',eqn((a===1?'':a)+square(1,negF(h)),fh(z)),[root('해',rs)],[...(a!==1?[step('양변을 '+a+'로 나눕니다.',eqn(square(1,negF(h)),fh(D)))]:[]),...rootSteps(h,D)],'제곱식만 남도록 정리한 후 제곱근을 이용하세요.',{kind:'quadratic',a:F(a),b:mulF(F(-2*a),h),c:mulF(F(a),subF(sq(h),D)),roots:rs,h,d:D});break}
- case 4:{h=F(easy?nz(-4,4):nz(-9,9));d=F(easy?I(1,12):I(-6,20));let A=complete(1,h,d);set('빈칸을 채워 완전제곱식으로 나타내세요.',A.formula+line(eqn(P(1,A.b,0)+' + □',fh(negF(A.c))+' + □'))+line(eqn('('+X+' + □)²','□')),[num('양변에 더할 수',sq(h)),num('괄호 안 상수 p (x + p)',negF(h)),num('우변 q',d)],A.steps,'일차항의 계수를 반으로 나누고 제곱하면 양변에 더할 수가 됩니다.',A.audit);break}
- case 5:{h=F(nz(-13,13),pick([1,1,2]));d=F(I(-8,32));let A=complete(1,h,d);set('다음 식을 (x + p)² = q의 꼴로 나타낼 때 p, q를 구하세요.',A.formula,[num('p =',negF(h)),num('q =',d)],A.steps,'상수항을 이항하고 일차항 계수의 절반을 제곱해 더하세요.',A.audit);break}
- case 6:{let a=easy?I(2,4):pick([2,3,4,5,6,-2,-3,-4]);h=easy?F(nz(-3,3)):F(nz(-12,12),pick([1,2,3]));d=easy?F(I(1,8)):F(I(-7,28),pick([1,2,3]));let A=complete(a,h,d);set('양변을 이차항의 계수로 나눈 후 (x + p)² = q의 꼴로 나타내세요.',A.formula,[num('p =',negF(h)),num('q =',d)],A.steps,'양변을 이차항의 계수로 나누는 것이 첫 단계입니다.',A.audit);break}
- case 7:{h=easy?F(nz(-4,4)):F(nz(-11,11),pick([1,1,2]));d=easy?F(pick([2,3,5,7,9,16])):h[1]===2?subF(sq(h),F(nz(-10,8))):pick([d,F(I(2,6)**2),F(0),F(-I(1,6))]);let A=complete(1,h,d),other=!easy&&I(0,3)===0,form=other?eqn(X2,poly([[negF(A.b),X],[negF(A.c),'']])):A.formula;set('완전제곱식을 이용하여 이차방정식을 풀어 보세요.',form,[num('완전제곱식의 p (x + p)²',negF(h)),num('완전제곱식의 우변 q',d),root('최종 해',A.rs)],[...(other?[step('모든 항을 좌변으로 이항하여 정리합니다.',A.formula)]:[]),...A.steps,...rootSteps(h,d)],'상수항을 이항하고, 일차항 계수의 절반을 제곱하여 양변에 더하세요.',A.audit);break}
- case 8:{let a=pick([F(2),F(3),F(-3),F(-4),F(2,3),F(-3,4),F(3,2)]);h=F(nz(-12,12),pick([1,2,3]));d=pick([F(nonSq(),I(2,4)**2),F(nonSq(),I(2,5)),F(0),F(-I(1,6),2)]);let A=complete(a,h,d);set('완전제곱식을 이용하여 이차방정식을 풀어 보세요.',A.formula,[num('완전제곱식의 p (x + p)²',negF(h)),num('완전제곱식의 우변 q',d),root('최종 해',A.rs)],[...A.steps,...rootSteps(h,d)],'계수가 분수이거나 음수여도 양변을 이차항의 계수로 나누면 됩니다.',A.audit);break}
+ let a=pick([1,1,2,3,4]),D=pick([d,F(I(2,7)**2),F(nonSq(),a>1?a:pick([2,4,9])),F(0),F(I(1,6))]),z=mulF(F(a),D),rs=rset(h,D);set('제곱근을 이용하여 다음 이차방정식을 푸세요.',eqn((a===1?'':a)+square(1,negF(h)),fh(z)),[root('해',rs)],[...(a!==1?[step('양변을 '+a+'로 나눕니다.',eqn(square(1,negF(h)),fh(D)))]:[]),...rootSteps(h,D)],'제곱식만 남도록 정리한 후 제곱근을 이용하세요.',{kind:'quadratic',a:F(a),b:mulF(F(-2*a),h),c:mulF(F(a),subF(sq(h),D)),roots:rs,h,d:D});break}
+ case 4:{h=F(easy?nz(-4,4):nz(-9,9));d=F(easy?I(1,12):I(0,20));let A=complete(1,h,d);set('빈칸을 채워 완전제곱식으로 나타내세요.',A.formula+line(eqn(P(1,A.b,0)+' + □',fh(negF(A.c))+' + □'))+line(eqn('('+X+' + □)²','□')),[num('양변에 더할 수',sq(h)),num('괄호 안 상수 p (x + p)',negF(h)),num('우변 q',d)],A.steps,'일차항의 계수를 반으로 나누고 제곱하면 양변에 더할 수가 됩니다.',A.audit);break}
+ case 5:{h=F(nz(-13,13),pick([1,1,2]));d=F(I(0,32));let A=complete(1,h,d);set('다음 식을 (x + p)² = q의 꼴로 나타낼 때 p, q를 구하세요.',A.formula,[num('p =',negF(h)),num('q =',d)],A.steps,'상수항을 이항하고 일차항 계수의 절반을 제곱해 더하세요.',A.audit);break}
+ case 6:{let a=easy?I(2,4):pick([2,3,4,5,6,-2,-3,-4]);h=easy?F(nz(-3,3)):F(nz(-12,12),pick([1,2,3]));d=easy?F(I(1,8)):F(I(0,28),pick([1,2,3]));let A=complete(a,h,d);set('양변을 이차항의 계수로 나눈 후 (x + p)² = q의 꼴로 나타내세요.',A.formula,[num('p =',negF(h)),num('q =',d)],A.steps,'양변을 이차항의 계수로 나누는 것이 첫 단계입니다.',A.audit);break}
+ case 7:{h=easy?F(nz(-4,4)):F(nz(-11,11),pick([1,1,2]));d=easy?F(pick([2,3,5,7,9,16])):h[1]===2?subF(sq(h),F(nz(-10,-1))):pick([d,F(I(2,6)**2),F(0),F(I(1,6))]);let A=complete(1,h,d),other=!easy&&I(0,3)===0,form=other?eqn(X2,poly([[negF(A.b),X],[negF(A.c),'']])):A.formula;set('완전제곱식을 이용하여 이차방정식을 풀어 보세요.',form,[num('완전제곱식의 p (x + p)²',negF(h)),num('완전제곱식의 우변 q',d),root('최종 해',A.rs)],[...(other?[step('모든 항을 좌변으로 이항하여 정리합니다.',A.formula)]:[]),...A.steps,...rootSteps(h,d)],'상수항을 이항하고, 일차항 계수의 절반을 제곱하여 양변에 더하세요.',A.audit);break}
+ case 8:{let a=pick([F(2),F(3),F(-3),F(-4),F(2,3),F(-3,4),F(3,2)]);h=F(nz(-12,12),pick([1,2,3]));d=pick([F(nonSq(),I(2,4)**2),F(nonSq(),I(2,5)),F(0),F(I(1,6),2)]);let A=complete(a,h,d);set('완전제곱식을 이용하여 이차방정식을 풀어 보세요.',A.formula,[num('완전제곱식의 p (x + p)²',negF(h)),num('완전제곱식의 우변 q',d),root('최종 해',A.rs)],[...A.steps,...rootSteps(h,d)],'계수가 분수이거나 음수여도 양변을 이차항의 계수로 나누면 됩니다.',A.audit);break}
  case 9:{let a=I(2,6),b=nz(-9,9),c=pick([nonSq(),I(2,5)**2]);h=F(-b,a);d=F(c,a*a);let rs=rset(h,d);set('제곱근을 이용하여 다음 이차방정식을 푸세요.',eqn(square(a,b),String(c)),[root('해',rs)],[step('제곱근을 이용합니다.',eqn(linear(a,b),'±'+ehtml(sqrtF(F(c))))),step('상수항을 이항한 후 양변을 '+a+'로 나눕니다.',eqn(X,frac(fh(F(-b))+' ± '+ehtml(sqrtF(F(c))),a))),step('두 해를 나타냅니다.',eqn(X,rootHTML(rs)))],'먼저 괄호 안의 일차식이 각각 양·음의 제곱근과 같다고 놓으세요.',{kind:'quadratic',a:F(a*a),b:F(2*a*b),c:F(b*b-c),roots:rs,h,d});break}
  case 10:{h=F(nz(-8,8));d=F(pick([2,3,5,6,7,10,11,13,17]));let val=addF(h,d);set('다음 이차방정식의 해를 x = A ± √B (A, B는 유리수)라 할 때 A + B를 구하세요.',eqn(square(1,negF(h)),fh(d)),[num('A + B =',val)],[...rootSteps(h,d),step('두 근을 A ± √B로 나타내면 A = '+ftext(h)+', B = '+ftext(d)+'입니다.'),step('A와 B를 더합니다.',eqn('A + B',fh(val)))],'괄호 안 상수의 부호를 바꾼 수가 A입니다.',{kind:'scalar',expected:val});break}
- case 11:{let a=I(2,6),b=nz(-9,9),c=nonSq();h=F(-b,a);d=F(c,a*a);let rs=rset(h,d),val=subF(sq(h),d);set('다음 이차방정식의 두 근을 α, β라 할 때 αβ의 값을 구하세요.',eqn(square(a,b),String(c)),[num('αβ =',val)],[step('제곱근을 이용하여 두 근을 각각 구합니다.',eqn(X,rootHTML(rs))),step('두 근을 곱하고 합과 차의 곱을 이용합니다.','('+ehtml(rs[0])+')('+ehtml(rs[1])+')'),step('계산하면 다음과 같습니다.',eqn('αβ',fh(val)))],'근의 공식이나 근과 계수의 관계 대신 직접 구한 두 근을 곱하세요.',{kind:'product',roots:rs,expected:val});break}
- case 12:{if(easy||ref.variant==='count'||(ref.variant!=='condition'&&(ref.finalOnly||I(0,1)===0))){let a=easy?1:pick([-4,-3,-2,1,2,3,4]),c=easy?I(-6,6):nz(-12,12),D=F(c,a);let rs=rset(h,D),options=['서로 다른 두 실근','중근','실근 없음'];if(I(0,3)===0){c=0;D=F(0);rs=rset(h,D)}let ans=options[D[0]>0?0:D[0]===0?1:2];set('다음 이차방정식의 실근에 대한 설명으로 옳은 것을 고르세요.',eqn((a===1?'':a===-1?'−':a)+square(1,negF(h)),String(c)),[choice('실근의 개수',ans,options)],[step('양변을 '+a+'로 나눕니다.',eqn(square(1,negF(h)),fh(D))),step('우변은 '+(D[0]>0?'양수':D[0]===0?'0':'음수')+'이므로 '+(D[0]===0?'중근을 갖습니다.':D[0]>0?'서로 다른 두 실근을 갖습니다.':'실근이 없습니다.'))],'제곱식의 계수를 1로 만들고 우변의 부호를 판단하세요.',{kind:'count',d:D,expected:ans})}
- else{let a=pick([-5,-4,-3,-2,2,3,4,5]),p=nz(-8,8);let opts=['k > '+p,'k = '+p,'k < '+p,'모든 실수 k'];let ans=opts[a>0?0:2];set('다음 이차방정식이 서로 다른 두 실근을 갖기 위한 상수 k의 조건을 고르세요.',eqn(a+square(1,negF(h)),poly([[1,'<i>k</i>'],[-p,'']])),[choice('k의 조건',ans,opts)],[step('양변을 '+a+'로 나눕니다.',eqn(square(1,negF(h)),frac(poly([[1,'<i>k</i>'],[-p,'']]),a))),step('우변이 양수여야 서로 다른 두 실근을 갖습니다. '+(a<0?'분모가 음수이므로 분자가 음수여야 합니다.':'분모가 양수이므로 분자가 양수여야 합니다.')),step('따라서 '+ans+'입니다.')],'제곱식의 우변이 양수가 되는 조건을 생각하세요.',{kind:'condition',a,p,expected:ans})}break}
- case 13:{h=F(nz(-11,11),pick([1,2,2]));d=subF(sq(h),F(nz(-12,10)));let a=ref.finalOnly?1:pick([1,1,1,2,3]),A=complete(a,h,d),isAdd=I(0,1)===0,p=negF(h),val=isAdd?addF(p,d):subF(d,p),rel=isAdd?'p + q':'q − p';set('다음 식을 (x + p)² = q로 나타낼 때 '+rel+'의 값을 구하세요.',A.formula,[num(rel+' =',val)],[...A.steps,step('p = '+ftext(p)+', q = '+ftext(d)+'이므로 계산합니다.',eqn(esc(rel),fh(val)))],'완전제곱식의 괄호 안 상수와 우변을 정확히 구하세요.',{kind:'scalar',expected:val});break}
+ case 11:{let a=I(2,6),b=nz(-9,9),c=nonSq();h=F(-b,a);d=F(c,a*a);let rs=rset(h,d),val=subF(sq(h),d);set('다음 이차방정식의 두 근을 α, β라 할 때 αβ의 값을 구하세요.',eqn(square(a,b),String(c)),[num('αβ =',val)],[step('제곱근을 이용하여 두 근을 각각 구합니다.',eqn(X,rootHTML(rs))),step('두 근을 곱하고 합과 차의 곱을 이용합니다.','('+ehtml(rs[0])+')('+ehtml(rs[1])+')'),step('계산하면 다음과 같습니다.',eqn('αβ',fh(val)))],'제곱근을 이용해 직접 구한 두 근을 곱하세요.',{kind:'product',roots:rs,expected:val});break}
+ case 12:{
+  let a=pick([1,2,3,4]),D=F(pick([0,0,0,1,4,9,16])),ans=D[0]===0?'중근':'서로 다른 두 근';
+  set('다음 이차방정식의 근을 바르게 설명한 것을 고르세요.',eqn((a===1?'':a)+square(1,negF(h)),fh(mulF(F(a),D))),[choice('근의 종류',ans,['중근','서로 다른 두 근'])],
+  [step('제곱식만 남도록 양변을 '+a+'로 나눕니다.',eqn(square(1,negF(h)),fh(D))),...rootSteps(h,D),step(D[0]===0?'제곱식이 0이면 두 근이 일치하므로 중근입니다.':'양수의 제곱근은 두 개이므로 서로 다른 두 근입니다.')],'제곱식의 우변이 0인지 양수인지 살펴보세요.',{kind:'count',d:D,expected:ans});break}
+ case 13:{h=F(nz(-11,11),pick([1,2,2]));d=subF(sq(h),F(nz(-12,-1)));let a=ref.finalOnly?1:pick([1,1,1,2,3]),A=complete(a,h,d),isAdd=I(0,1)===0,p=negF(h),val=isAdd?addF(p,d):subF(d,p),rel=isAdd?'p + q':'q − p';set('다음 식을 (x + p)² = q로 나타낼 때 '+rel+'의 값을 구하세요.',A.formula,[num(rel+' =',val)],[...A.steps,step('p = '+ftext(p)+', q = '+ftext(d)+'이므로 계산합니다.',eqn(esc(rel),fh(val)))],'완전제곱식의 괄호 안 상수와 우변을 정확히 구하세요.',{kind:'scalar',expected:val});break}
  case 14:{let s=I(2,5),max=I(40,99),j=Math.floor(Math.sqrt(max)),val=2*s*j;set('두 자리 자연수 a, b (b ≤ '+max+')에 대하여 다음 이차방정식이 중근을 가질 때 a의 최댓값을 구하세요.',eqn(poly([[1,X2],[1,'<i>a</i>'+X],[s*s,'<i>b</i>']]),'0'),[num('a의 최댓값',F(val))],[step('중근 조건을 이용합니다.',eqn('(a/2)²',s*s+'b')),step('a² = '+(4*s*s)+'b이므로 a = '+(2*s)+'√b입니다. a가 자연수이려면 √b가 유리수여야 하므로 b는 완전제곱수입니다.'),step('조건을 만족하는 가장 큰 제곱수는 '+j*j+'입니다.',eqn('b',String(j*j))),step('따라서 a의 최댓값을 구합니다.',eqn('a',String(val)))],'a와 b의 관계를 완전제곱식으로 나타낸 뒤 b의 가능한 최댓값을 찾으세요.',{kind:'max',s,max,expected:val});break}
  case 15:{
  if(ref.variant==='reverse'||I(0,1)===0){h=F(nz(-8,8));d=F(pick([2,3,5,6,7,10,11,13,17]));let A=complete(1,h,d),b=A.b,c=A.c;
@@ -2622,7 +2632,9 @@ function validateLearningState(x,bank,unitId,n,allowActive=true){
  const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
  const int=(v,max=100000000)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
  const str=(v,max=250000)=>typeof v==='string'&&v.length<=max;
- const ar=Array.isArray,size=n*2;
+ const ar=Array.isArray,all=n*2,required=window.Grade3Plan?.[unitId]||Array.from({length:n},(_,i)=>i+1);
+ const size=x?.exam?.questions?.length??required.length*2;
+ if(size!==all&&size!==required.length*2)return false;
  const ids=Array.from({length:n},(_,i)=>String(i+1));
  const type=v=>Number.isInteger(v)&&v>=1&&v<=n;
  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -2644,6 +2656,7 @@ function validateLearningState(x,bank,unitId,n,allowActive=true){
  const plain=s=>esc(s).replace(/\^(\d+)/g,'<sup>$1</sup>').replace(/-/g,'−');
  function question(q){
   if(!obj(q)||!type(q.type)||q.level!==1||!['input','choice'].includes(q.mode)||!str(q.identity)||!['prompt','expr','hint','explain','correct'].every(k=>str(q[k],150000))||!ar(q.fields)||!ar(q.choices))return false;
+  if(bank.matches&&!bank.matches(q))return false;
   if(q.key!==undefined&&q.key!==q.identity)return false;
   let identity;try{identity=JSON.parse(q.identity)}catch{return false}
   if(!ar(identity)||identity[0]!==q.type||!str(identity[1],150000)||!str(identity[2],150000)||q.expr!=='H:'+identity[2])return false;
@@ -2661,9 +2674,9 @@ function validateLearningState(x,bank,unitId,n,allowActive=true){
  }
  function draft(q,d){return d===undefined||d===null||(q.mode==='input'&&ar(d)&&d.length===q.fields.length&&d.every(s=>str(s,160)))}
  try{
-  if(!obj(x)||x.version!==8||x.unitId!==unitId||!obj(x.stats)||!obj(x.notebook)||!validExamRecord(x.examRecord,unitId,size))return false;
+  if(!obj(x)||x.version!==8||x.unitId!==unitId||!obj(x.stats)||!obj(x.notebook)||!validExamRecord(x.examRecord,unitId,all,required.length*2))return false;
   if(!Object.entries(x.stats).every(([k,v])=>ids.includes(k)&&validRoundStat(v)))return false;
-  const qualified=ids.every(k=>x.stats[k]?.rounds>0&&x.stats[k]?.best>=90);
+  const qualified=(x.exam?.questions?.length===all?ids:required).every(k=>x.stats[k]?.rounds>0&&x.stats[k]?.best>=90);
   if((x.examRecord.attempts>0||x.exam!=null)&&!qualified)return false;
   if(!Object.entries(x.notebook).every(([k,z])=>validNoteMeta(z)&&question(z.q)&&k===noteKey(z.q)&&response(z.q,z.lastSelected)&&!correct(z.q,z.lastSelected)))return false;
   if(!allowActive&&(x.session!=null||x.exam!=null))return false;
@@ -2683,11 +2696,11 @@ function validateLearningState(x,bank,unitId,n,allowActive=true){
   }
   if(x.exam!=null){
    const e=x.exam;
-   if(!obj(e)||!str(e.id,180)||!e.id||!ar(e.questions)||e.questions.length!==size||!ar(e.answers)||e.answers.length!==size||!int(e.index,size-1)||typeof e.finished!=='boolean'||!int(e.scoreCount,size)||!Number.isFinite(e.startedAt)||e.startedAt<0||!e.questions.every(q=>question(q)&&str(q.id,180)&&q.id)||new Set(e.questions.map(q=>q.id)).size!==size||new Set(e.questions.map(q=>q.identity)).size!==size||!ids.every(k=>e.questions.filter(q=>q.type===Number(k)).length===2))return false;
+   if(!obj(e)||!str(e.id,180)||!e.id||!ar(e.questions)||e.questions.length!==size||!ar(e.answers)||e.answers.length!==size||!int(e.index,size-1)||typeof e.finished!=='boolean'||!int(e.scoreCount,size)||!Number.isFinite(e.startedAt)||e.startedAt<0||!e.questions.every(q=>question(q)&&str(q.id,180)&&q.id)||new Set(e.questions.map(q=>q.id)).size!==size||new Set(e.questions.map(q=>q.identity)).size!==size||!(size===all?ids:required).every(k=>e.questions.filter(q=>q.type===Number(k)).length===2))return false;
    if(!e.answers.every((a,i)=>a===null||response(e.questions[i],a)))return false;
    if(e.drafts!==undefined&&(!ar(e.drafts)||e.drafts.length!==size||!e.drafts.every((d,i)=>draft(e.questions[i],d))))return false;
    if(e.finished){
-    if(!Number.isFinite(e.finishedAt)||e.finishedAt<e.startedAt||e.answers.some(a=>a===null)||x.examRecord.attempts<1||e.scoreCount!==x.examRecord.lastCorrect||e.scoreCount!==e.questions.filter((q,i)=>correct(q,e.answers[i])).length)return false;
+    if(!Number.isFinite(e.finishedAt)||e.finishedAt<e.startedAt||e.answers.some(a=>a===null)||x.examRecord.attempts<1||(x.examRecord.lastSize??all)!==size||e.scoreCount!==x.examRecord.lastCorrect||e.scoreCount!==e.questions.filter((q,i)=>correct(q,e.answers[i])).length)return false;
    }else{
     if(e.scoreCount!==0||e.finishedAt!=null||!e.answers.every((a,i)=>a===null||ready(e.questions[i],a)))return false;
     if(ar(e.drafts)&&!e.drafts.every((d,i)=>{if(d==null)return true;const q=e.questions[i],v=normalize(q,d);return v&&bank.validInput(q.raw,v)?e.answers[i]==='R:'+JSON.stringify(v):e.answers[i]===null}))return false;

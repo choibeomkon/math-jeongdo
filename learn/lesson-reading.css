@@ -1,0 +1,18 @@
+/* Keep the shared navigation and long written choices readable at phone widths. */
+.site-integrated .site-header .top .site-nav a{white-space:nowrap}
+@media (max-width: 480px) {
+ .site-integrated .site-header .top{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:9px 0 0;min-height:0}
+ .site-integrated .site-header .top .site-nav{flex:0 0 auto;justify-content:flex-start;gap:19px;flex-wrap:nowrap;min-height:44px;font-size:15px}
+ .site-integrated .site-header .top .site-nav a{font-size:15px;min-height:44px}
+ .site-integrated .site-header .top .brand{flex:0 0 auto}
+}
+.practice .answers.long-options,.practice .answers:has(.reason-text){grid-template-columns:minmax(0,1fr)!important}
+.practice .answers.long-options .choice,.practice .answers:has(.reason-text) .choice{min-height:60px}
+.choice .choice-content .reason-text,.practice .answers.long-options .choice .bank-render{
+ font:600 clamp(16px,4vw,18px)/1.55 var(--font-reading,"Pretendard"),sans-serif;
+ word-break:keep-all;white-space:normal;overflow-wrap:anywhere;letter-spacing:-.02em;
+}
+.quiz-card .formula-content .reason-text,.mistake-card .reason-text{word-break:keep-all;white-space:normal}
+.quiz-card .equation-box.statement .formula-content{word-break:keep-all;overflow-wrap:anywhere}
+.quiz-card .equation-box.statement .formula-content svg[aria-label^="원 O와"]{max-width:240px;display:block;height:auto;margin:8px auto 0}
+

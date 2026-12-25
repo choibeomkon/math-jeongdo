@@ -975,7 +975,7 @@ function generate(t){
 return Object.freeze({unit:7,topics:TOPICS,generate,unused:null});
 })(),
 (()=>{
-const TOPICS=[{"id":1,"title":"최댓값과 최솟값의 존재 여부","example":"예) y=−2(x−1)²+3"},{"id":2,"title":"기본형에서 최대·최소 구하기","example":"예) y=−2x²+3"},{"id":3,"title":"극값을 갖는 x의 값 구하기","example":"예) y=2(x−3)²−1"},{"id":4,"title":"일반형에서 최대·최소 구하기","example":"예) y=x²−4x+1"},{"id":5,"title":"그래프에서 최대·최소 읽기","example":"예) 꼭짓점의 y좌표"},{"id":6,"title":"최댓값·최솟값을 이용해 상수 구하기","example":"예) y=x²−4x+c의 최솟값"},{"id":7,"title":"개념 확인 OX","example":"예) 위로 볼록이면 최댓값이 있다"}];
+const TOPICS=[{"id":1,"title":"최댓값과 최솟값의 존재 여부","example":"예) y=−2(x−1)²+3"},{"id":2,"title":"기본형에서 최대·최소 구하기","example":"예) y=−2x²+3"},{"id":3,"title":"최댓값 또는 최솟값을 갖는 x의 값 구하기","example":"예) y=2(x−3)²−1"},{"id":4,"title":"일반형에서 최대·최소 구하기","example":"예) y=x²−4x+1"},{"id":5,"title":"그래프에서 최대·최소 읽기","example":"예) 꼭짓점의 y좌표"},{"id":6,"title":"최댓값·최솟값을 이용해 상수 구하기","example":"예) y=x²−4x+c의 최솟값"},{"id":7,"title":"개념 확인 OX","example":"예) 위로 볼록이면 최댓값이 있다"}];
 const N=TOPICS.length, EXAM_SIZE=N*2, TYPE_IDS=TOPICS.map(t=>t.id), MIX_ID=N+1, OX_ID=N;
 const CAUSES={calc:"계산 확인",concept:"개념 구별",shape:"포물선의 모양",axis:"대칭축",vertex:"꼭짓점",shift:"평행이동",graph:"좌표와 그래프",square:"완전제곱식"};
 const MESSAGES={calc:"식을 대입하고 제곱과 부호를 차례대로 확인해 보세요.",concept:"정의와 문제의 조건을 다시 확인해 보세요.",shape:"계수의 부호와 절댓값을 구별하세요.",axis:"축에 대칭인 점의 y좌표는 같아요.",vertex:"꼭짓점의 x좌표와 y좌표를 구별하세요.",shift:"x축 방향 이동은 괄호 안 부호, y축 방향 이동은 바깥의 수를 확인하세요.",graph:"x좌표와 y좌표를 차례대로 확인하세요.",square:"이차항의 계수를 묶고 완전제곱식을 만들어 보세요."};
@@ -1128,7 +1128,7 @@ function generate(t){
  const yes=rand(0,1)===1,mode=rand(1,3);
  if(mode===1)return oxq(t,mark(form(a,p,q))+'의 '+(yes?kind:other)+'은 '+mark(fmt(q))+'이다.',yes,'a의 부호와 꼭짓점의 y좌표를 확인하세요.',rule);
  if(mode===2)return oxq(t,mark(form(a,p,q))+'의 '+kind+'을 갖는 x의 값은 '+mark(fmt(yes?p:p+1))+'이다.',yes,hint,rule);
- return oxq(t,mark(form(a,p,q))+'의 '+kind+'은 '+mark(fmt(yes?q:q+1))+'이다.',yes,'꼭짓점의 y좌표가 극값입니다.',rule);
+ return oxq(t,mark(form(a,p,q))+'의 '+kind+'은 '+mark(fmt(yes?q:q+1))+'이다.',yes,'꼭짓점의 y좌표가 최댓값 또는 최솟값입니다.',rule);
 }
 
 

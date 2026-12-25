@@ -71,12 +71,27 @@
   A.innerHTML=title('7단원 종합시험')+
    '<p class="small">답안은 자동 저장됩니다. 나갔다가 다시 들어와도 이어서 응시할 수 있습니다.</p>'+
    '<div class="exam-progress"><span>문제 '+(e.index+1)+' / 29</span><span>'+answered+'문항 응답 완료</span></div><progress max="29" value="'+answered+'" aria-label="응답 완료 문항"></progress>'+
-   '<div class="question-card"><div tabindex="-1" id="question-heading" class="question-prompt">'+esc(q.prompt)+'</div>'+expression(q)+F.renderVisual(q)+
+   '<div class="question-card"><div tabindex="-1" id="question-heading" class="question-prompt">'+esc(Scatter.prompt(q))+'</div>'+expression(q)+F.renderVisual(q)+
    '<div class="exam-choices">'+q.choices.map((v,i)=>'<button type="button" class="choice" data-choice="'+i+'" aria-pressed="'+(v===selected)+'" aria-label="'+esc((i+1)+'번 '+F.answerLabel(v))+'"><span class="number">'+(i+1)+'</span><span class="choice-text">'+F.answer(v)+'</span></button>').join('')+'</div>'+
    '<div class="actions"><button id="prev" '+(e.index===0?'disabled':'')+'>← 이전 문제</button><button id="next" '+(e.index===28?'disabled':'')+'>다음 문제 →</button></div></div>'+
    '<details class="exam-map" id="map" '+(mapOpen?'open':'')+'><summary>문제 번호로 이동 · '+answered+'/29</summary><div class="exam-map-grid">'+e.answers.map((v,i)=>'<button class="map-number '+(v!==null?'answered':'')+'" data-jump="'+i+'" aria-current="'+(i===e.index)+'" aria-label="'+(i+1)+'번 문제 '+(v!==null?'응답함':'미응답')+'">'+(i+1)+'</button>').join('')+'</div></details>'+
    '<button class="primary wide" id="submit" '+(answered!==29||blocked?'disabled':'')+'>시험 제출하기 ('+answered+'/29)</button>'+
-   '<div class="actions"><a class="exam-btn" href="../grade3.html?v=20261226-r18#unit-7">저장하고 나가기</a><button id="discard" '+(blocked?'disabled':'')+'>시험 포기하기</button></div>';
+   '<div class="actions"><a class="exam-btn" href="../grade3.html?v=20261226-r19#unit-7">저장하고 나가기</a><button id="discard" '+(blocked?'disabled':'')+'>시험 포기하기</button></div>';
+  if(Scatter.drawing(q)){
+   const host=A.querySelector('.exam-choices');host.replaceChildren();
+   Scatter.mount(host,Scatter.initial(e),points=>{
+    const next=Scatter.update(data.active,e.index,points);
+    if(!commit({...data,active:next}))return false;
+    const count=next.answers.filter(a=>a!==null).length;
+    A.querySelector('.exam-progress span:last-child').textContent=count+'문항 응답 완료';
+    A.querySelector('progress').value=count;
+    $('map').querySelector('summary').textContent='문제 번호로 이동 · '+count+'/'+M.TOTAL;
+    const b=A.querySelector('[data-jump="'+e.index+'"]'),done=next.answers[e.index]!==null;
+    b.classList.toggle('answered',done);b.setAttribute('aria-label',(e.index+1)+'번 문제 '+(done?'응답함':'미응답'));
+    $('submit').disabled=blocked||count!==M.TOTAL;
+    $('submit').textContent='시험 제출하기 ('+count+'/'+M.TOTAL+')';
+   });
+  }
   $('map').ontoggle=()=>{mapOpen=$('map')?.open||false};
   A.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.choice)));
   A.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>move(Number(b.dataset.jump)));
@@ -103,7 +118,7 @@
   if(commit({...data,active:null,last,attempts:data.attempts+1,bestCorrect:Math.max(data.bestCorrect,n),lastCorrect:n,notes})){mapOpen=false;go('result',true)}
  }
  function review(q,selected,label){
-  return '<details class="review-item"><summary>'+esc(label)+' · 7-'+q.unit+' '+esc(q.name)+'</summary><p>'+esc(q.prompt)+'</p>'+expression(q)+F.renderVisual(q)+
+  return '<details class="review-item"><summary>'+esc(label)+' · 7-'+q.unit+' '+esc(Scatter.drawing(q)?'산점도 직접 그리기':q.name)+'</summary><p>'+esc(Scatter.prompt(q))+'</p>'+expression(q)+F.renderVisual(q)+
    '<p class="wrong">선택한 답: '+F.answer(selected)+'</p><p class="correct">정답: '+F.answer(q.correct)+'</p><div class="explanation">'+prose(q.explain)+'</div><a href="'+M.href(q.unit-1,'')+'">이 소단원 복습하기 →</a></details>';
  }
  function result(){

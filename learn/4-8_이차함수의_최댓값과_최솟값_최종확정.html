@@ -318,14 +318,14 @@ main,#app,.practice,.results,.record,.help-view,.quiz-card,.note-list,.note-card
 .brand[aria-disabled="true"],.site-nav[aria-disabled="true"]{pointer-events:none;cursor:default}
 .exam-lock-notice{margin:8px 0 12px;color:var(--muted);font-size:13px}
 .graph-wrap{display:block;width:min(100%,340px);margin:auto;line-height:0}.graph-wrap svg{display:block;width:100%;height:auto;max-height:320px}.equation-box:has(.graph-wrap){padding:12px}.formula-content:has(.graph-wrap){width:100%}.plain-answer{font-family:inherit;font-size:clamp(15px,3.2vw,23px);word-break:keep-all;line-height:1.35}.heroMath{max-width:330px}.hero h1{overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="../typography.css?v=20261225-r6"></head><body>
-<header class="site-header"><div class="top"><a class="brand" id="brand" href="#app" aria-label="학습 홈"><img id="siteLogo" class="site-logo" width="2172" height="724" alt="MATHKONI 수학의 정도(正道)" hidden><span id="brandFallback" class="brand-fallback"><span class="mark">√</span><span><b>수학의 정도(正道)</b><small>수학 한걸음</small></span></span></a><nav id="siteNav" class="site-nav" aria-label="주 메뉴" hidden><a href="../learning.html?v=20261226-r18">학습 도구</a><a href="../progress.html?v=9">학습 현황</a><a href="../philosophy.html?v=20261225-r11">교육 철학</a></nav></div></header><div class="tool-nav-wrap"><nav class="nav" aria-label="학습 메뉴"><button id="homeNav">학습하기</button><button id="noteNav">오답노트</button><button id="recordNav">내 기록</button><button id="helpNav">사용 안내</button></nav></div>
+</style><link rel="stylesheet" href="../typography.css?v=20261225-r6"><link rel="stylesheet" href="lesson-reading.css?v=19"></head><body>
+<header class="site-header"><div class="top"><a class="brand" id="brand" href="#app" aria-label="학습 홈"><img id="siteLogo" class="site-logo" width="2172" height="724" alt="MATHKONI 수학의 정도(正道)" hidden><span id="brandFallback" class="brand-fallback"><span class="mark">√</span><span><b>수학의 정도(正道)</b><small>수학 한걸음</small></span></span></a><nav id="siteNav" class="site-nav" aria-label="주 메뉴" hidden><a href="../learning.html?v=20261226-r19">학습 도구</a><a href="../progress.html?v=19">학습 현황</a><a href="../philosophy.html?v=20261225-r11">교육 철학</a></nav></div></header><div class="tool-nav-wrap"><nav class="nav" aria-label="학습 메뉴"><button id="homeNav">학습하기</button><button id="noteNav">오답노트</button><button id="recordNav">내 기록</button><button id="helpNav">사용 안내</button></nav></div>
 <main id="app"></main><noscript>학습을 시작하려면 브라우저에서 자바스크립트를 허용해주세요.</noscript>
 <script>
 
 'use strict';
 const KEY='math_step_grade3_4_8_v1', VERSION=7, UNIT_ID='grade3-4-8', UNIT_NUMBER='4-8';
-const TOPICS=[{"id":1,"title":"최댓값과 최솟값의 존재 여부","example":"예) y=−2(x−1)²+3"},{"id":2,"title":"기본형에서 최대·최소 구하기","example":"예) y=−2x²+3"},{"id":3,"title":"극값을 갖는 x의 값 구하기","example":"예) y=2(x−3)²−1"},{"id":4,"title":"일반형에서 최대·최소 구하기","example":"예) y=x²−4x+1"},{"id":5,"title":"그래프에서 최대·최소 읽기","example":"예) 꼭짓점의 y좌표"},{"id":6,"title":"최댓값·최솟값을 이용해 상수 구하기","example":"예) y=x²−4x+c의 최솟값"},{"id":7,"title":"개념 확인 OX","example":"예) 위로 볼록이면 최댓값이 있다"}];
+const TOPICS=[{"id":1,"title":"최댓값과 최솟값의 존재 여부","example":"예) y=−2(x−1)²+3"},{"id":2,"title":"기본형에서 최대·최소 구하기","example":"예) y=−2x²+3"},{"id":3,"title":"최댓값 또는 최솟값을 갖는 x의 값 구하기","example":"예) y=2(x−3)²−1"},{"id":4,"title":"일반형에서 최대·최소 구하기","example":"예) y=x²−4x+1"},{"id":5,"title":"그래프에서 최대·최소 읽기","example":"예) 꼭짓점의 y좌표"},{"id":6,"title":"최댓값·최솟값을 이용해 상수 구하기","example":"예) y=x²−4x+c의 최솟값"},{"id":7,"title":"개념 확인 OX","example":"예) 위로 볼록이면 최댓값이 있다"}];
 const N=TOPICS.length, EXAM_SIZE=N*2, TYPE_IDS=TOPICS.map(t=>t.id), MIX_ID=N+1, OX_ID=N;
 const CAUSES={calc:"계산 확인",concept:"개념 구별",shape:"포물선의 모양",axis:"대칭축",vertex:"꼭짓점",shift:"평행이동",graph:"좌표와 그래프",square:"완전제곱식"};
 const MESSAGES={calc:"식을 대입하고 제곱과 부호를 차례대로 확인해 보세요.",concept:"정의와 문제의 조건을 다시 확인해 보세요.",shape:"계수의 부호와 절댓값을 구별하세요.",axis:"축에 대칭인 점의 y좌표는 같아요.",vertex:"꼭짓점의 x좌표와 y좌표를 구별하세요.",shift:"x축 방향 이동은 괄호 안 부호, y축 방향 이동은 바깥의 수를 확인하세요.",graph:"x좌표와 y좌표를 차례대로 확인하세요.",square:"이차항의 계수를 묶고 완전제곱식을 만들어 보세요."};
@@ -478,7 +478,7 @@ function generate(t){
  const yes=rand(0,1)===1,mode=rand(1,3);
  if(mode===1)return oxq(t,mark(form(a,p,q))+'의 '+(yes?kind:other)+'은 '+mark(fmt(q))+'이다.',yes,'a의 부호와 꼭짓점의 y좌표를 확인하세요.',rule);
  if(mode===2)return oxq(t,mark(form(a,p,q))+'의 '+kind+'을 갖는 x의 값은 '+mark(fmt(yes?p:p+1))+'이다.',yes,hint,rule);
- return oxq(t,mark(form(a,p,q))+'의 '+kind+'은 '+mark(fmt(yes?q:q+1))+'이다.',yes,'꼭짓점의 y좌표가 극값입니다.',rule);
+ return oxq(t,mark(form(a,p,q))+'의 '+kind+'은 '+mark(fmt(yes?q:q+1))+'이다.',yes,'꼭짓점의 y좌표가 최댓값 또는 최솟값입니다.',rule);
 }
 
 function checkDefault(){return {rounds:0,best:0,last:0,streak:0,mastered:false}}
@@ -776,7 +776,7 @@ function home(){
  const s=getSession(),active=s&&!s.finished;
  let cards=TOPICS.map(t=>{let st=stat(t.id),checked=checkRecord(t.id),info=currentlyMastered(checked)?'숙달 확인':st.rounds>0&&st.best>=90?'90% 달성':checked.mastered?'복습 필요':checked.rounds?'힌트 없이 90% 이상 '+checked.streak+'/2회':st.attempt>0?'풀이 '+st.attempt+'문제 · 정확도 '+pct(st.correct,st.attempt)+'%':'';
  return '<button class="topic '+(t.id===MIX_ID?'mix':'')+'" data-topic="'+t.id+'"><span class="num">'+(t.id===MIX_ID?'종합':t.id)+'</span><span><span class="name">'+esc(t.title)+'</span><span class="example">'+esc(t.example)+'</span>'+(info?'<span class="status">'+esc(info)+'</span>':'')+'</span><span class="arrow" aria-hidden="true">→</span></button>'}).join('');
- base((siteIntegrated?'<a class="unit-back" href="../grade3.html?v=20261226-r18#unit-4">← 중학교 3학년 단원 목록</a>':'')+'<section class="hero"><div><p class="sub">중학교 3학년 · 2022 개정 교육과정<br>Ⅳ. 이차함수와 그래프 · 4-8</p><h1>이차함수의 최댓값과 최솟값</h1><p class="desc">x의 범위는 실수 전체입니다. 꼭짓점과 그래프의 모양으로 최댓값·최솟값을 확인해 보세요.</p></div><div class="heroMath" aria-hidden="true">'+formula("y=a(x−p)²+q")+'<span class="mini">'+formula("x=p, y=q")+'</span></div></section>'+
+ base((siteIntegrated?'<a class="unit-back" href="../grade3.html?v=20261226-r19#unit-4">← 중학교 3학년 단원 목록</a>':'')+'<section class="hero"><div><p class="sub">중학교 3학년 · 2022 개정 교육과정<br>Ⅳ. 이차함수와 그래프 · 4-8</p><h1>이차함수의 최댓값과 최솟값</h1><p class="desc">x의 범위는 실수 전체입니다. 꼭짓점과 그래프의 모양으로 최댓값·최솟값을 확인해 보세요.</p></div><div class="heroMath" aria-hidden="true">'+formula("y=a(x−p)²+q")+'<span class="mini">'+formula("x=p, y=q")+'</span></div></section>'+
  (migrationNote?'<div class="resume"><span>기존 학습 기록과 오답노트를 유지했습니다. 전체 유형 연습은 종합 시험으로 변경되었습니다.</span><button class="secondary small-btn" id="dismiss">확인</button></div>':'')+
  (active?'<div class="quick-card resume-card"><div><p class="sub">진행 중인 학습</p><h2>'+esc(s.notebookReview?'오답 다시 풀기':s.review?'집중 복습':topic(s.topic).title)+'</h2><p class="muted">'+s.attempt+' / '+s.limit+'문제 완료</p></div><button class="primary full" id="resume">이어서 풀기 →</button></div>':'')+
  '<div class="quick-card"><div><p class="sub">개념 정리</p><b>꼭짓점의 y좌표가 최댓값 또는 최솟값입니다.</b><p class="small muted">a가 양수이면 아래로 볼록하여 최솟값만, 음수이면 위로 볼록하여 최댓값만 존재합니다.</p></div></div>'+
@@ -1001,7 +1001,7 @@ const brandLink=document.querySelector('#brand');
 const siteIntegrated=typeof location!=='undefined'&&/(^|\/)learn\/[^/]+$/.test(location.pathname);
 if(siteIntegrated){
  document.documentElement.classList.add('site-integrated');document.querySelector('#siteNav').hidden=false;
- brandLink.href='../learning.html?v=20261226-r18';brandLink.setAttribute('aria-label','수학의 정도 홈페이지 학습 도구로 돌아가기');
+ brandLink.href='../learning.html?v=20261226-r19';brandLink.setAttribute('aria-label','수학의 정도 홈페이지 학습 도구로 돌아가기');
  const logo=document.querySelector('#siteLogo'),fallback=document.querySelector('#brandFallback');
  logo.onload=()=>{logo.hidden=false;fallback.hidden=true};logo.onerror=()=>{logo.hidden=true;fallback.hidden=false};logo.src='../logo.png';
 }
