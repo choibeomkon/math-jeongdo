@@ -33,3 +33,10 @@ GitHub Pages에서 `main` 브랜치의 루트(/)를 배포하도록 설정합니
 - 중3 이차함수의 최댓값과 최솟값은 정의역이 실수 전체인 경우에 한하여 학습 도구를 제작합니다.
 
 - 첫 학습 도구는 `g3-u1-t1`에 연결되어 있습니다. 저장 키 `math_step_sqrt_v1`은 그대로 유지하며, 학생별 기록은 각 브라우저의 로컬 저장소에서만 관리합니다. 다른 학습 도구의 저장 키는 별도로 관리합니다.
+
+
+### 공통 서체 (r5)
+- 제목·버튼: 강원교육튼튼체, 본문·소단원: 강원교육현옥샘체. `typography.css`로 통일.
+- 웹폰트는 저장소에 직접 보관하며 외부 CDN이 없어도 로드됩니다. 강원특별자치도교육청 × 헤움디자인. [공식 라이선스](https://open.gwe.go.kr/main/content.do?key=bTIzMDcyMTEyMDc3MTU%3D) — 웹 사용 허용, 서체 자체 유료 판매 금지.
+- WOFF2 출처: [튼튼체](https://github.com/fonts-archive/GangwonEduPower), [현옥샘체](https://github.com/sweetherofonts/fontshero_pack2/tree/main/gangwoneduhyeonokt_otfmediuma).
+- 향후 새 학습 도구는 기존 스타일 다음에 `../typography.css`를 연결하고 body에 `math-tool` 클래스를 추가합니다. 수식 렌더링과 저장 키는 유지합니다.
