@@ -30,7 +30,7 @@
     if(!obj(x)||!blankSession(x.session)||!safeTree(x))return false;
     switch(unit[3]){
       case 'sqrt': return [1,2,3,4,5,6,7].includes(x.version)&&obj(x.stats)&&(x.notebook===undefined||obj(x.notebook))&&blankSession(x.exam)&&(x.examRecord===undefined||(obj(x.examRecord)&&x.examRecord.unitId==='grade3-1-1'&&num(x.examRecord.attempts)&&num(x.examRecord.bestCorrect)&&x.examRecord.bestCorrect<=14&&num(x.examRecord.lastCorrect)&&x.examRecord.lastCorrect<=x.examRecord.bestCorrect));
-      case 'properties':return [1,4].includes(x.version)&&obj(x.stats)&&(x.notebook===undefined||obj(x.notebook));
+      case 'properties':return [1,4,8].includes(x.version)&&obj(x.stats)&&(x.notebook===undefined||obj(x.notebook))&&blankSession(x.exam)&&blankSession(x.lastExam)&&(x.examRecord===undefined||(obj(x.examRecord)&&x.examRecord.unitId==='grade3-1-2'&&num(x.examRecord.attempts)&&num(x.examRecord.bestCorrect)&&x.examRecord.bestCorrect<=14&&num(x.examRecord.lastCorrect)&&x.examRecord.lastCorrect<=x.examRecord.bestCorrect));
       case 'irrational':return x.version===1&&num(x.total)&&num(x.correct)&&x.correct<=x.total&&obj(x.records)&&obj(x.topicStats)&&arr(x.notes)&&arr(x.history);
       case 'multiplication':return x.v===1&&obj(x.stats)&&obj(x.typeStats)&&obj(x.notes)&&obj(x.checks);
       case 'division':return x.v===1&&obj(x.stats)&&arr(x.notes)&&arr(x.history);
@@ -64,11 +64,11 @@
     const list=$('unit-list');list.replaceChildren();let recorded=0,invalid=0;
     for(const unit of units){
       const li=document.createElement('li'),body=document.createElement('div'),name=document.createElement('span'),status=document.createElement('span'),a=document.createElement('a');
-      name.className='unit-name';name.textContent=unit[1];status.className='unit-status';a.className='progress-link';a.href='learn/'+unit[2]+'?v='+ (unit[3]==='sqrt'?'20261225-r12':'20261225-r11');
+      name.className='unit-name';name.textContent=unit[1];status.className='unit-status';a.className='progress-link';a.href='learn/'+unit[2]+'?v='+ (unit[3]==='properties'?'20261225-r13':unit[3]==='sqrt'?'20261225-r12':'20261225-r11');
       let x=null;try{x=read(unit);if(x)recorded++;let [total,correct]=count(unit,x);status.textContent=total?'누적 '+total.toLocaleString('ko-KR')+'문항 · 정답률 '+Math.round(correct/total*100)+'%':x?.session?'저장된 학습 있음':x?'기록 있음':'아직 학습 전';}catch{status.textContent='저장 기록 확인 필요';invalid++}
-      if(unit[3]==='sqrt'&&x?.exam&&!x.exam.finished){status.textContent+=' · 종합 시험 진행 중'}
-      else if(unit[3]==='sqrt'&&x?.examRecord?.attempts>0){const best=Math.round(x.examRecord.bestCorrect/14*100);status.textContent+=' · 종합 시험 최고 '+best+'점'+(best>=80?' · 🏆':'')}
-      a.textContent=x?.session||(unit[3]==='sqrt'&&x?.exam&&!x.exam.finished)?'이어서 학습':'학습하기';body.append(name,status);li.append(body,a);list.append(li);
+      if(['sqrt','properties'].includes(unit[3])&&x?.exam&&!x.exam.finished){status.textContent+=' · 종합 시험 진행 중'}
+      else if(['sqrt','properties'].includes(unit[3])&&x?.examRecord?.attempts>0){const best=Math.round(x.examRecord.bestCorrect/14*100);status.textContent+=' · 종합 시험 최고 '+best+'점'+(best>=80?' · 🏆':'')}
+      a.textContent=x?.session||(['sqrt','properties'].includes(unit[3])&&x?.exam&&!x.exam.finished)?'이어서 학습':'학습하기';body.append(name,status);li.append(body,a);list.append(li);
     }
     $('unit-count').textContent=recorded+' / '+units.length+' 소단원 저장';
     $('backup').disabled=recorded===0||invalid>0;
