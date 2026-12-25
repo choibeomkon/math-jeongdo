@@ -2,7 +2,7 @@
    Copyright: 강원특별자치도교육청 × 헤움디자인. 웹·모바일 사용 허용, 서체 자체 유료 판매 금지.
    https://open.gwe.go.kr/main/content.do?key=bTIzMDcyMTEyMDc3MTU%3D */
 @font-face{font-family:"GangwonEdu Power";src:url("GangwonEduPower.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"GangwonEdu Hyeonok";src:url("GangwonEduHyeonok.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"GangwonEdu Hyeonok";src:url("GangwonEduHyeonok.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;size-adjust:135%}
 :root{--font-reading:"GangwonEdu Hyeonok","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;--font-heading:"GangwonEdu Power","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;--font-numeric:"Cambria Math","STIX Two Math",Cambria,"Times New Roman",serif;font-family:var(--font-reading)}
 body,.site-integrated body{font-family:var(--font-reading);font-size:20px;line-height:1.7;color:#242424;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* The display face already has a heavy stroke. Avoid faux bold. */
