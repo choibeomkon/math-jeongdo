@@ -47,3 +47,9 @@ GitHub Pages에서 `main` 브랜치의 루트(/)를 배포하도록 설정합니
 - 큰 제목: 강원교육튼튼체. 소단원과 짧은 학습 소개: 강원교육현옥샘체(표시 크기 135%). 학습 안내, 긴 해설, 메뉴, 버튼: Pretendard Regular 및 강조 굵기. 수식 글꼴 유지.
 - Pretendard Regular는 [공식 GitHub](https://github.com/orioncactus/pretendard)에서 배포한 WOFF2이며 SIL Open Font License 1.1은 `Pretendard-LICENSE.txt`에 포함합니다.
 - 공통 CSS 링크 `typography.css?v=20261225-r6`로 버전을 맞춥니다. 신규 학습 도구는 body에 `math-tool` 클래스를 붙이고 링크를 `../typography.css?v=20261225-r6`로 연결합니다. 기존 학생 기록 및 학습 로직에는 변화가 없습니다.
+
+
+### 실수와 그 계산 (r7)
+- `learn/sqrt-properties.html`: 중3 1학기 — 제곱근의 성질과 대소 관계 (`g3-u1-t2`).
+- 공통 서체는 r6 그대로 사용하고 페이지 및 내부 링크는 r7로 갱신했습니다.
+- 별도 로컬 저장 키 `math_step_sqrt_properties_v1`: 제곱근의 뜻과 표현 도구와 기록이 서로 충돌하지 않습니다.
