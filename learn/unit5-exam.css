@@ -1,0 +1,21 @@
+.trig-diagram{display:block;width:min(100%,320px);height:auto;margin:12px auto}.trig-table-wrap{max-width:100%;overflow-x:auto;margin:12px 0}.trig-table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums}.trig-table th,.trig-table td{padding:6px 4px;border:1px solid #dedbd6}.trig-table th{background:#f8f7f5}@media(max-width:360px){.trig-table{font-size:13px}.trig-table th,.trig-table td{padding:5px 3px}}
+.canonical-circle svg,.question-expression svg,.explanation svg{display:block;width:min(100%,420px);height:auto;margin:12px auto}.question-expression .mathline,.question-expression .formula-line,.question-expression .eqrow{font-size:clamp(17px,4vw,26px);margin:8px 0}.choice-text,.question-expression,.explanation{min-width:0;overflow-wrap:anywhere}.question-expression .math,.choice-text .math,.choice-text .mono{font-family:Georgia,serif}.question-expression .factor,.factor-terms,.signed,.unit,.frac{display:inline-block}.question-expression .op{padding:0 .18em}.choice-text div{margin:3px 0}.question-expression .eqstack{display:grid;gap:5px}.question-expression table{max-width:100%;border-collapse:collapse}.question-expression table td,.question-expression table th{padding:3px;border:1px solid #ccc}.explanation{overflow-x:auto}
+/* Keep source-bank algebra typography faithful, scoped to question/review material. */
+:is(.question-expression,.choice-text,.explanation) :is(.frac,.fraction,.special-frac){display:inline-grid;grid-template-rows:auto auto;text-align:center;vertical-align:middle;line-height:1.13;font-size:.88em;margin:0 .08em;white-space:nowrap}
+:is(.question-expression,.choice-text,.explanation) :is(.frac,.fraction,.special-frac)>span:first-child{border-bottom:1px solid currentColor;padding:0 .12em .08em}
+:is(.question-expression,.choice-text,.explanation) :is(.frac,.fraction,.special-frac)>span:last-child{padding:.08em .12em 0}
+:is(.question-expression,.choice-text,.explanation) .rad{display:inline-flex;align-items:stretch;vertical-align:middle;white-space:nowrap;line-height:1.12}
+:is(.question-expression,.choice-text,.explanation) :is(.rad .body,.rad .r-body,.root-over){border-top:1px solid currentColor;padding:.02em .08em 0;line-height:1.12}
+:is(.question-expression,.choice-text,.explanation) .rad .r-glyph{display:inline-block;line-height:1.15;margin-right:-.04em}
+:is(.question-expression,.choice-text,.explanation) .root-inline{display:inline-flex;align-items:center;white-space:nowrap}
+:is(.question-expression,.choice-text,.explanation) :is(.mathline,.formula-line,.eqrow){display:block;line-height:1.55;max-width:100%;margin:.4em 0}
+:is(.question-expression,.choice-text,.explanation) :is(.product-grid-wrap,.cross-table){max-width:100%;overflow-x:auto}
+:is(.question-expression,.choice-text,.explanation) table{border-collapse:collapse;max-width:100%;margin:.5em auto}
+:is(.question-expression,.choice-text,.explanation) :is(th,td){border:1px solid #ddd;padding:.25em .35em}
+:is(.question-expression,.choice-text,.explanation) :is(.blank,.blank-term,.placeholder){border:1px solid #aaa;border-radius:3px;min-width:1.2em;display:inline-block;text-align:center}
+:is(.question-expression,.choice-text,.explanation) .pg-hidden{color:transparent}
+:is(.question-expression,.choice-text,.explanation) .pg-revealed{color:inherit}
+:is(.question-expression,.choice-text,.explanation) .rect-diagram{max-width:100%;text-align:center}
+:is(.question-expression,.choice-text,.explanation) .rect-body{display:flex;gap:7px;align-items:center;justify-content:center}
+:is(.question-expression,.choice-text,.explanation) .rect-shape{width:min(100%,190px);height:95px;border:1.5px solid #777;background:#f4f4f4}
+:is(.question-expression,.choice-text,.explanation) .area-figure{max-width:100%;margin:10px auto;text-align:center}

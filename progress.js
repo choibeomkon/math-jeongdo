@@ -18,13 +18,32 @@
           ['math_step_grade3_u1_6_standard_v7','1-6 제곱근의 덧셈과 뺄셈','sqrt-addition-subtraction.html','addition',{id:'grade3-1-6',size:10},'20261225-r14','mathkoni_grade3_sqrt_addsub_v1',7],
           ['math_step_grade3_u1_7_unified_v1','1-7 실수의 대소 관계','real-number-comparison.html','comparison',{id:'grade3-1-7',size:14},'20261225-r14','mathkoni.real-comparison.v1',5]
         ]},
-        {id:2,title:'Ⅱ. 다항식의 곱셈과 인수분해',units:[]},
-        {id:3,title:'Ⅲ. 이차방정식',units:[]},
+        {id:2,title:'Ⅱ. 다항식의 곱셈과 인수분해',units:[
+          ["mathkoni_poly_step_2_1_v2.trophy80.v1","2-1 다항식의 곱셈","2-1_%EB%8B%A4%ED%95%AD%EC%8B%9D%EC%9D%98_%EA%B3%B1%EC%85%88_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-2-1","size":14},"20261226-r16-u23",null,7],
+          ["mathkoni_grade3_poly_square_2_2_v1.trophy80.v1","2-2 다항식의 제곱의 전개","2-2_%EB%8B%A4%ED%95%AD%EC%8B%9D%EC%9D%98_%EC%A0%9C%EA%B3%B1%EC%9D%98_%EC%A0%84%EA%B0%9C_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-2-2","size":32},"20261226-r16-u23",null,16],
+          ["math_step_conjugate_2_3_v1.trophy80.v1","2-3 합과 차의 곱의 전개","2-3_%ED%95%A9%EA%B3%BC_%EC%B0%A8%EC%9D%98_%EA%B3%B1%EC%9D%98_%EC%A0%84%EA%B0%9C_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-2-3","size":30},"20261226-r16-u23",null,15],
+          ["mathdegree.ms3.2-4.v1.trophy80.v1","2-4 두 일차식의 곱의 전개","2-4_%EB%91%90_%EC%9D%BC%EC%B0%A8%EC%8B%9D%EC%9D%98_%EA%B3%B1%EC%9D%98_%EC%A0%84%EA%B0%9C_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-2-4","size":12},"20261226-r16-u23",null,6],
+          ["mathkoni.factor-meaning.v2.trophy80.v1","2-5 인수분해의 뜻","2-5_%EC%9D%B8%EC%88%98%EB%B6%84%ED%95%B4%EC%9D%98_%EB%9C%BB_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-2-5","size":20},"20261226-r16-u23",null,10],
+          ["mathkoni.middle3.factor-perfect-square.v1.trophy80.v1","2-6 완전제곱식의 인수분해","2-6_%EC%99%84%EC%A0%84%EC%A0%9C%EA%B3%B1%EC%8B%9D%EC%9D%98_%EC%9D%B8%EC%88%98%EB%B6%84%ED%95%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-2-6","size":30},"20261226-r16-u23",null,15],
+          ["math_step_difference_square_v2.trophy80.v1","2-7 제곱의 차의 인수분해","2-7_%EC%A0%9C%EA%B3%B1%EC%9D%98_%EC%B0%A8%EC%9D%98_%EC%9D%B8%EC%88%98%EB%B6%84%ED%95%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-2-7","size":36},"20261226-r16-u23",null,18],
+          ["mathkoni-grade3-2-8-v1.trophy80.v1","2-8 두 일차식의 곱으로 인수분해","2-8_%EB%91%90_%EC%9D%BC%EC%B0%A8%EC%8B%9D%EC%9D%98_%EA%B3%B1%EC%9C%BC%EB%A1%9C_%EC%9D%B8%EC%88%98%EB%B6%84%ED%95%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-2-8","size":30},"20261226-r16-u23",null,15]
+        ]},
+        {id:3,title:'Ⅲ. 이차방정식',units:[
+          ["math-jeongdo-middle3-3-1-v1.trophy80.v1","3-1 이차방정식과 그 해","3-1_%EC%9D%B4%EC%B0%A8%EB%B0%A9%EC%A0%95%EC%8B%9D%EA%B3%BC_%EA%B7%B8_%ED%95%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-3-1","size":18},"20261226-r16-u23",null,9],
+          ["mathkoni.quadratic-factor.3-2.v1.trophy80.v1","3-2 인수분해를 이용한 이차방정식의 풀이","3-2_%EC%9D%B8%EC%88%98%EB%B6%84%ED%95%B4%EB%A5%BC_%EC%9D%B4%EC%9A%A9%ED%95%9C_%EC%9D%B4%EC%B0%A8%EB%B0%A9%EC%A0%95%EC%8B%9D%EC%9D%98_%ED%92%80%EC%9D%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-3-2","size":32},"20261226-r16-u23",null,16],
+          ["mathkoni_grade3_quadratic_square_v1.trophy80.v1","3-3 제곱근을 이용한 이차방정식의 풀이","3-3_%EC%A0%9C%EA%B3%B1%EA%B7%BC%EC%9D%84_%EC%9D%B4%EC%9A%A9%ED%95%9C_%EC%9D%B4%EC%B0%A8%EB%B0%A9%EC%A0%95%EC%8B%9D%EC%9D%98_%ED%92%80%EC%9D%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-3-3","size":26},"20261226-r16-u23",null,13],
+          ["mathkoni.quadratic-formula.v1.trophy80.v1","3-4 근의 공식을 이용한 이차방정식의 풀이","3-4_%EA%B7%BC%EC%9D%98_%EA%B3%B5%EC%8B%9D%EC%9D%84_%EC%9D%B4%EC%9A%A9%ED%95%9C_%EC%9D%B4%EC%B0%A8%EB%B0%A9%EC%A0%95%EC%8B%9D%EC%9D%98_%ED%92%80%EC%9D%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-3-4","size":26},"20261226-r16-u23",null,13]
+        ]},
         {id:4,title:'Ⅳ. 이차함수',units:[]}
       ]},
       {semester:2,groups:[
-        {id:5,title:'Ⅴ. 삼각비',units:[]},
-        {id:6,title:'Ⅵ. 원의 성질',units:[]},
+        {id:5,title:'Ⅴ. 삼각비',units:[
+          ['math_step_grade3_5_1_v1','5-1 삼각비의 뜻','5-1_삼각비의_뜻_최종확정.html','trig',{id:'grade3-5-1',size:14},'20261226-5-final'],
+          ['math_step_grade3_5_2_v1','5-2 30°, 45°, 60°의 삼각비의 값','5-2_30도_45도_60도의_삼각비의_값_최종확정.html','trig',{id:'grade3-5-2',size:10},'20261226-5-final'],
+          ['math_step_grade3_5_3_v1','5-3 예각의 삼각비의 값','5-3_예각의_삼각비의_값_최종확정.html','trig',{id:'grade3-5-3',size:10},'20261226-5-final'],
+          ['math_step_grade3_5_4_v1','5-4 삼각비의 활용','5-4_삼각비의_활용_최종확정.html','trig',{id:'grade3-5-4',size:16},'20261226-5-final']
+        ]},
+        {id:6,title:'Ⅵ. 원의 성질',units:[["math_step_grade3_6_1_v1","6-1 원과 현","6-1_원과_현_최종확정.html","circle6",{"id":"grade3-6-1","size":12},"20261226-u6"],["math_step_grade3_6_2_v1","6-2 원과 접선","6-2_원과_접선_최종확정.html","circle6",{"id":"grade3-6-2","size":12},"20261226-u6"],["math_step_grade3_6_3_v1","6-3 원주각","6-3_원주각_최종확정.html","circle6",{"id":"grade3-6-3","size":12},"20261226-u6"],["math_step_grade3_6_4_v1","6-4 원주각의 활용","6-4_원주각의_활용_최종확정.html","circle6",{"id":"grade3-6-4","size":14},"20261226-u6"]]},
         {id:7,title:'Ⅶ. 통계',units:[]}
       ]}
     ]}
@@ -33,7 +52,9 @@
   const gradeUnits=grade=>grade.semesters.flatMap(semesterUnits);
   const units=curriculum.flatMap(gradeUnits);
   const majorExam=[Major1.KEY,'1단원 종합시험','unit1-exam.html','major1',null,'1'];
-  const backupUnits=[...units,majorExam];
+  const majorExam5=[Major5.KEY,'5단원 종합시험','unit5-exam.html','major5',null,'1'];
+  const majorExams=[{unit:majorExam,model:Major1,id:1},{unit:[Major2.KEY,"2단원 종합시험","unit2-exam.html","major2",null,"1"],model:Major2,id:2},{unit:[Major3.KEY,"3단원 종합시험","unit3-exam.html","major3",null,"1"],model:Major3,id:3},{unit:[Major5.KEY,"5단원 종합시험","unit5-exam.html","major5",null,"1"],model:Major5,id:5},{unit:[Major6.KEY,"6단원 종합시험","unit6-exam.html","major6",null,"1"],model:Major6,id:6}];
+  const backupUnits=[...units,...majorExams.map(x=>x.unit)];
   const keys=unit=>[unit[0],...(unit[6]?[unit[6]]:[])];
   const registry=new Map(backupUnits.flatMap(unit=>keys(unit).map(key=>[key,unit])));
   const $=id=>document.getElementById(id);
@@ -66,6 +87,14 @@
   }
   function valid(unit,x,key=unit[0]){
     if(unit[3]==='major1')return Major1.valid(x);
+    if(unit[3]==='major5')return Major5.valid(x);
+    if(unit[3]==='major2')return Major2.valid(x);
+    if(unit[3]==='major3')return Major3.valid(x);
+    if(unit[3]==='major6')return Major6.valid(x);
+
+    if(unit[3]==='trig')return TrigValidator.valid(unit,x);
+    if(unit[3]==='circle6')return CircleValidator.valid(unit,x);
+    if(unit[3]==='trophy80-v8')return V8Validator.valid(unit,x);
     if(!unit[6]||key===unit[6])return validLegacy(unit,x);
     if(!obj(x)||!blankSession(x.session)||!blankSession(x.exam)||!obj(x.stats)||!obj(x.notebook))return false;
     // Embedded legacy record is checked as parsed JSON, not as a potentially large escaped string.
@@ -94,7 +123,7 @@
   function count(unit,x,legacy=false){
     if(!x)return [0,0];
     let pairs=[];
-    if(unit[6]&&!legacy)pairs=Object.entries(x.stats).filter(([k])=>Number(k)>=1&&Number(k)<=unit[4].size/2).map(([,s])=>[s?.attempt,s?.correct]);
+    if(['trig','circle6','trophy80-v8'].includes(unit[3])||(unit[6]&&!legacy))pairs=Object.entries(x.stats).filter(([k])=>Number(k)>=1&&Number(k)<=unit[4].size/2).map(([,s])=>[s?.attempt,s?.correct]);
     else switch(unit[3]){
       case 'sqrt':case 'properties':pairs=Object.entries(x.stats).filter(([k])=>/^[1-7]$/.test(k)).map(([,s])=>[s?.attempt,s?.correct]);break;
       case 'irrational':return [x.total,x.correct];
@@ -167,20 +196,21 @@
     content.append(a);
     return item.details;
   }
-  function majorExamPanel(record,openState){
-    const d=record.value,got=Major1.earned(d),active=!!d?.active;
+  function majorExamPanel(record,openState,entry){
+    const M=entry.model,id=entry.id,required=M.units.length,total=M.TOTAL;
+    const d=record.value,got=M.earned(d),active=!!d?.active;
     const meta={text:record.invalid?'기록 확인 필요':got?'🏆 획득':active?'시험 진행 중':'미획득',cls:got?'summary-meta trophy-earned':'summary-meta'};
-    const item=panel('major-exam:grade3-unit1','topic-panel major-exam-panel','1단원 종합시험',meta,openState);
+    const item=panel('major-exam:grade3-unit'+id,'topic-panel major-exam-panel',id+'단원 종합시험',meta,openState);
     const content=item.body;
     if(record.invalid)content.append(el('p','record-note','시험 기록을 읽을 수 없습니다.'));
     else{
       const grid=el('div','topic-metrics');
-      grid.append(metric('최고점',d?.attempts?Major1.percent(d.bestCorrect)+'점':'—'),metric('최근 점수',d?.attempts?Major1.percent(d.lastCorrect)+'점':'—'),metric('응시 횟수',format(d?.attempts||0)+'회'));
+      grid.append(metric('최고점',d?.attempts?M.percent(d.bestCorrect)+'점':'—'),metric('최근 점수',d?.attempts?M.percent(d.lastCorrect)+'점':'—'),metric('응시 횟수',format(d?.attempts||0)+'회'));
       content.append(grid);
-      const n=Major1.prerequisites().filter(Boolean).length;
-      content.append(el('p','record-note',active?'시험 진행 중 · '+d.active.answers.filter(a=>a!==null).length+'/47문항 응답':n===7?'응시 가능 · 47문항':'소단원 트로피 '+n+'/7개 · 7개 획득 시 응시 가능'));
+      const n=M.prerequisites().filter(Boolean).length;
+      content.append(el('p','record-note',active?'시험 진행 중 · '+d.active.answers.filter(a=>a!==null).length+'/'+total+'문항 응답':n===required?'응시 가능 · '+total+'문항':'소단원 트로피 '+n+'/'+required+'개 · '+required+'개 획득 시 응시 가능'));
     }
-    const a=el('a','progress-link',active?'이어서 응시':'종합시험 보기');a.href='learn/unit1-exam.html?v=1';content.append(a);
+    const a=el('a','progress-link',active?'이어서 응시':'종합시험 보기');a.href='learn/'+entry.unit[2]+'?v=1';content.append(a);
     return item.details;
   }
   function render(){
@@ -192,9 +222,12 @@
       try{const r=read(unit);if(r.value)recorded++;records.set(unit[0],{...r,invalid:false})}
       catch{records.set(unit[0],{value:null,invalid:true});invalid++}
     }
-    let majorRecord;
-    try{majorRecord={value:readKey(majorExam,Major1.KEY),invalid:false}}catch{majorRecord={value:null,invalid:true};invalid++}
-    $('major-trophy-total').textContent=(Major1.earned(majorRecord.value)?1:0)+' / 1개';
+    const majorRecords=new Map();
+    for(const entry of majorExams){
+      try{majorRecords.set(entry.id,{value:readKey(entry.unit,entry.model.KEY),invalid:false})}
+      catch{majorRecords.set(entry.id,{value:null,invalid:true});invalid++}
+    }
+    $('major-trophy-total').textContent=majorExams.filter(entry=>entry.model.earned(majorRecords.get(entry.id).value)).length+' / '+majorExams.length+'개';
     const eligible=units.filter(u=>u[4]),got=eligible.filter(u=>earned(u,records.get(u[0]).value)).length;
     $('trophy-total').textContent=got+' / '+eligible.length+'개';
     $('unit-count').textContent=recorded+' / '+units.length+'개';
@@ -212,19 +245,21 @@
           if(!major.units.length){sm.body.append(pending(major.title));continue}
           const m=panel(id+':unit:'+major.id,'major-panel',major.title,groupInfo(major.units,records),openState);
           for(const unit of major.units)m.body.append(topicPanel(unit,records.get(unit[0]),openState));
-          if(grade.grade===3&&major.id===1)m.body.append(majorExamPanel(majorRecord,openState));
+          if(grade.grade===3){const entry=majorExams.find(e=>e.id===major.id);if(entry)m.body.append(majorExamPanel(majorRecords.get(entry.id),openState,entry));}
           sm.body.append(m.details);
         }
         g.body.append(sm.details);
       }
       list.append(g.details);
     }
-    $('backup').disabled=(recorded===0&&!majorRecord.value)||invalid>0;
+    $('backup').disabled=(recorded===0&&![...majorRecords.values()].some(r=>r.value))||invalid>0;
     if(invalid)message('일부 기록을 읽을 수 없습니다. 기존 기록을 보호하기 위해 백업을 중지했습니다.');
   }
   function snapshot(){
     const records={};
-    for(const unit of backupUnits)for(const key of keys(unit)){const value=readKey(unit,key);if(value!==null)records[key]=value}
+    for(const unit of backupUnits)for(const key of keys(unit)){const value=readKey(unit,key);if(value!==null){
+      if(unit[3]==='trig'){const recent=value.lastExam??(value.exam?.finished?value.exam:null);records[key]={...value,session:null,exam:null,lastExam:recent}}else records[key]=value
+    }}
     if(!Object.keys(records).length)throw Error('백업할 학습 기록이 없습니다.');
     return {format:FORMAT,version:VERSION,createdAt:new Date().toISOString(),records};
   }
