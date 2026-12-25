@@ -40,3 +40,10 @@ GitHub Pages에서 `main` 브랜치의 루트(/)를 배포하도록 설정합니
 - 웹폰트는 저장소에 직접 보관하며 외부 CDN이 없어도 로드됩니다. 강원특별자치도교육청 × 헤움디자인. [공식 라이선스](https://open.gwe.go.kr/main/content.do?key=bTIzMDcyMTEyMDc3MTU%3D) — 웹 사용 허용, 서체 자체 유료 판매 금지.
 - WOFF2 출처: [튼튼체](https://github.com/fonts-archive/GangwonEduPower), [현옥샘체](https://github.com/sweetherofonts/fontshero_pack2/tree/main/gangwoneduhyeonokt_otfmediuma).
 - 향후 새 학습 도구는 기존 스타일 다음에 `../typography.css`를 연결하고 body에 `math-tool` 클래스를 추가합니다. 수식 렌더링과 저장 키는 유지합니다.
+
+
+### 공통 서체 및 학습 도구 안내 (r6)
+- 학습 도구 메뉴와 학습 도구 살펴보기는 학년 선택 페이지 `learning.html`로 연결합니다. 로고는 홈페이지로, 학습 도구의 단원 목록 링크는 해당 단원으로 이동합니다.
+- 큰 제목: 강원교육튼튼체. 소단원과 짧은 학습 소개: 강원교육현옥샘체(표시 크기 135%). 학습 안내, 긴 해설, 메뉴, 버튼: Pretendard Regular 및 강조 굵기. 수식 글꼴 유지.
+- Pretendard Regular는 [공식 GitHub](https://github.com/orioncactus/pretendard)에서 배포한 WOFF2이며 SIL Open Font License 1.1은 `Pretendard-LICENSE.txt`에 포함합니다.
+- 공통 CSS 링크 `typography.css?v=20261225-r6`로 버전을 맞춥니다. 신규 학습 도구는 body에 `math-tool` 클래스를 붙이고 링크를 `../typography.css?v=20261225-r6`로 연결합니다. 기존 학생 기록 및 학습 로직에는 변화가 없습니다.
