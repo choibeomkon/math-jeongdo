@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>학습 현황 | 수학의 정도(正道)</title>
+  <link rel="stylesheet" href="style.css?v=20261225-r3">
+  <link rel="stylesheet" href="typography.css?v=20261225-r6">
+  <link rel="stylesheet" href="progress.css?v=1">
+  <script src="progress.js?v=1" defer></script>
+</head>
+<body class="overview-page">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./" aria-label="수학의 정도(正道) 홈"><img src="logo.png" width="2172" height="724" alt="MATHKONI 수학의 정도(正道) 반복의 끝에는 실력이 있다."></a>
+    <nav aria-label="주 메뉴"><a href="learning.html?v=20261225-r11">학습 도구</a><a href="progress.html?v=1" aria-current="page">학습 현황</a><a href="philosophy.html?v=20261225-r11">교육 철학</a></nav>
+  </div></header>
+  <main id="main" class="overview-main progress-main">
+    <div class="section-head"><div><h1>학습 현황</h1><p>학습 기록은 이 브라우저에 자동 저장됩니다.</p></div></div>
+    <section class="progress-box" aria-labelledby="backup-title">
+      <h2 id="backup-title">기록 백업·복원</h2>
+      <p>백업 파일 하나로 다른 기기에서도 학습을 이어갈 수 있습니다. 오답노트와 저장된 진행 중 학습도 포함됩니다.</p>
+      <div class="backup-actions">
+        <button type="button" id="backup">학습현황 백업하기</button>
+        <button type="button" id="upload" class="outline">백업 파일 업로드하기</button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+      </div>
+      <p class="storage-note">기기를 바꾸거나 브라우저 데이터를 삭제하기 전에 백업 파일을 보관하세요. 파일은 서버로 전송되지 않습니다.</p>
+      <p id="message" class="progress-message" role="status" aria-live="polite" hidden></p>
+      <div class="restore-panel" id="preview" hidden>
+        <h3>복원할 학습 기록</h3>
+        <p id="preview-info"></p>
+        <ul id="preview-list"></ul>
+        <p>파일에 들어 있는 소단원만 교체됩니다. 기존 해당 소단원 기록과 합쳐지지 않으므로, 필요한 경우 먼저 현재 기록을 백업하세요.</p>
+        <p>다른 학습 창을 닫고 복원해 주세요.</p>
+        <div class="backup-actions"><button type="button" id="restore">복원하기</button><button type="button" id="cancel" class="outline">취소</button></div>
+      </div>
+      <noscript>학습 기록을 확인하거나 백업하려면 JavaScript를 사용할 수 있어야 합니다.</noscript>
+    </section>
+    <section aria-labelledby="units-title">
+      <div class="progress-title"><h2 id="units-title">중학교 3학년 · 실수와 그 계산</h2><span id="unit-count" aria-live="polite"></span></div>
+      <ul id="unit-list" class="progress-list"></ul>
+      <p class="storage-note">자세한 성취도 및 오답노트는 각 소단원의 내 기록에서 확인하세요.</p>
+    </section>
+  </main>
+  <footer><div class="content-width footer-inner"><span>수학의 정도(正道)</span><span>© 2026 MATHKONI. All rights reserved.</span></div></footer>
+</body>
+</html>

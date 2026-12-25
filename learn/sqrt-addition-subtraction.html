@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="중학교 3학년 제곱근의 덧셈과 뺄셈 학습 도구 — 개념, 유형별 반복 연습, 실력 점검."><title>제곱근의 덧셈과 뺄셈 | 수학 한걸음 · 수학의 정도(正道)</title>
+<html lang="ko"><head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wHeMFTtG8fZz1OO/x17PrpX6frbnmmW1YlVIE0iUeuI=' 'sha256-c7NRljWsIxNjToAjqAsJU1q3vxpVJXbdOFHN0dG8agU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="중학교 3학년 제곱근의 덧셈과 뺄셈 학습 도구 — 개념, 유형별 반복 연습, 실력 점검."><title>제곱근의 덧셈과 뺄셈 | 수학 한걸음 · 수학의 정도(正道)</title>
 <style>
 
 /* Embedded Mathkoni UI: a glyph subset of Pretendard Variable, preserving the original outlines and weight axis. Renamed in accordance with the SIL OFL reserved name terms.
@@ -153,7 +154,7 @@ main{width:min(760px,calc(100% - 48px));margin:auto;padding:24px 0 48px}.unit-ba
 </style>
 <link rel="stylesheet" href="../typography.css?v=20261225-r6"></head>
 <body class="math-tool">
-<header class="site-header"><div class="top"><a class="brand" id="brand" href="#app" aria-label="학습 홈"><img id="siteLogo" class="site-logo" width="2172" height="724" alt="MATHKONI 수학의 정도(正道)" hidden><span id="brandFallback" class="brand-fallback"><span class="mark">√</span><span><b>수학의 정도(正道)</b><small>수학 한걸음</small></span></span></a><nav class="site-nav" id="siteNav" aria-label="홈페이지 메뉴" hidden><a href="../learning.html?v=20261225-r10">학습 도구</a><a href="../philosophy.html?v=20261225-r10">교육 철학</a></nav></div></header>
+<header class="site-header"><div class="top"><a class="brand" id="brand" href="#app" aria-label="학습 홈"><img id="siteLogo" class="site-logo" width="2172" height="724" alt="MATHKONI 수학의 정도(正道)" hidden><span id="brandFallback" class="brand-fallback"><span class="mark">√</span><span><b>수학의 정도(正道)</b><small>수학 한걸음</small></span></span></a><nav class="site-nav" id="siteNav" aria-label="홈페이지 메뉴" hidden><a href="../learning.html?v=20261225-r11">학습 도구</a><a href="../progress.html?v=1">학습 현황</a><a href="../philosophy.html?v=20261225-r11">교육 철학</a></nav></div></header>
 <div class="tool-nav-wrap"><nav class="nav" aria-label="학습 메뉴"><button data-nav="home" class="active">학습하기</button><button data-nav="notes">오답노트</button><button data-nav="records">내 기록</button><button data-nav="help">사용 안내</button></nav></div>
 <main id="app"></main><noscript>학습을 시작하려면 브라우저에서 자바스크립트를 허용해 주세요.</noscript>
 <script>
@@ -397,7 +398,7 @@ try{const stored=localStorage.getItem(KEY);if(stored)data=cleanStored(JSON.parse
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data));saveFailed=false}catch(e){saveFailed=true}}
 let view='home', conceptRef=null, revealCount=0, notePage=0, noteFilter='all', resultData=null, activeField=0;
 const siteIntegrated=/(^|\/)learn\/[^/]+$/.test(location.pathname);
-if(siteIntegrated){document.documentElement.classList.add('site-integrated');$('#siteNav').hidden=false;$('#brand').href='../?v=20261225-r10';$('#brand').setAttribute('aria-label','수학의 정도 홈페이지로 돌아가기');const logo=$('#siteLogo');logo.onload=()=>{logo.hidden=false;$('#brandFallback').hidden=true};logo.onerror=()=>{logo.hidden=true;$('#brandFallback').hidden=false};logo.src='../logo.png'}else $('#brand').addEventListener('click',e=>{e.preventDefault();navigate('home')});
+if(siteIntegrated){document.documentElement.classList.add('site-integrated');$('#siteNav').hidden=false;$('#brand').href='../?v=20261225-r11';$('#brand').setAttribute('aria-label','수학의 정도 홈페이지로 돌아가기');const logo=$('#siteLogo');logo.onload=()=>{logo.hidden=false;$('#brandFallback').hidden=true};logo.onerror=()=>{logo.hidden=true;$('#brandFallback').hidden=false};logo.src='../logo.png'}else $('#brand').addEventListener('click',e=>{e.preventDefault();navigate('home')});
 function pageTop(){window.scrollTo({top:0,behavior:'instant'})}
 function render(){document.querySelectorAll('[data-nav]').forEach(b=>{let current=(['practice','concept','result'].includes(view)?'home':view)===b.dataset.nav;b.classList.toggle('active',current);b.setAttribute('aria-current',current?'page':'false')});activeField=0;const html=({home:homeView,practice:practiceView,concept:conceptView,result:resultView,notes:notesView,records:recordsView,help:helpView}[view]||homeView)();app.innerHTML=(saveFailed?'<div class="save-warning" role="status">이 브라우저에서는 기록을 저장할 수 없습니다. 페이지를 닫으면 학습 기록이 사라질 수 있어요.</div>':'')+html}
 function navigate(p){view=p;render();pageTop()}
@@ -413,7 +414,7 @@ function homeView(){
  const sizes=(m==='check'?[10,20]:[5,10,20,0]).map(n=>'<button data-count="'+n+'" class="'+((m==='check'?data.checkCount:data.count)===n?'active':'')+'" aria-pressed="'+((m==='check'?data.checkCount:data.count)===n)+'">'+(n?n+'문제':'무한')+'</button>').join('');
  let cards=['기초','기본','발전'].map(l=>'<h3 class="group-label">'+l+'</h3><div class="topic-grid">'+TOPICS.filter(t=>t.level===l).map(t=>{let x=statOf(t.id);return '<button class="topic" data-topic="'+t.id+'"><span class="num">'+t.id+'</span><span><b>'+esc(t.title)+'</b><span class="example">'+esc(t.example)+'</span>'+(!activeCheck()&&x.total?'<span class="status">'+(mastered(t.id)?'숙달 · ':'')+'정답률 '+ratio(x.correct,x.total)+'%</span>':'')+'</span><span class="arrow" aria-hidden="true">→</span></button>'}).join('')+'</div>').join('');
  let modeDescription=m==='concept'?'유형을 선택하면 핵심 원리와 단계별 풀이를 볼 수 있어요.':m==='check'?'힌트 없이 최종 답을 입력하거나 선택하고 마지막에 점수와 해설을 확인하세요.':'유형을 골라 반복해서 연습해 보세요. 바로 채점하고 풀이를 확인합니다.';
- return (siteIntegrated?'<a class="unit-back" href="../grade3.html?v=20261225-r10#unit-1">← 중학교 3학년 단원 목록</a>':'')+'<section class="hero"><div><p class="sub">중학교 3학년 · 2022 개정 교육과정 (2027학년도 적용)<br>Ⅰ. 실수와 그 계산</p><h1>제곱근의 덧셈과 뺄셈</h1><p class="desc">근호를 정리하고 같은 제곱근끼리 모아 계산해 보세요.</p></div><div class="heroMath" aria-hidden="true">'+line(raw([[3,2],[2,2]]))+'<span class="mini">'+line(unit('='),literal(5,2))+'</span></div></section>'+
+ return (siteIntegrated?'<a class="unit-back" href="../grade3.html?v=20261225-r11#unit-1">← 중학교 3학년 단원 목록</a>':'')+'<section class="hero"><div><p class="sub">중학교 3학년 · 2022 개정 교육과정 (2027학년도 적용)<br>Ⅰ. 실수와 그 계산</p><h1>제곱근의 덧셈과 뺄셈</h1><p class="desc">근호를 정리하고 같은 제곱근끼리 모아 계산해 보세요.</p></div><div class="heroMath" aria-hidden="true">'+line(raw([[3,2],[2,2]]))+'<span class="mini">'+line(unit('='),literal(5,2))+'</span></div></section>'+
  (active?'<div class="card resume"><div><p class="sub">'+(activeCheck()?'진행 중인 실력 점검':'진행 중인 학습')+'</p><h3>'+esc(sessName(s))+'</h3><p class="muted small">'+s.results.length+fmtCount(s)+'</p></div><button class="primary" data-action="resume">이어서 풀기 →</button></div>':'')+
  '<div class="mode" role="group" aria-label="학습 방식">'+modeButtons+'</div><p class="small muted" style="margin-bottom:14px">'+modeDescription+'</p>'+
  (m==='concept'?'':'<div class="settings"><span class="small muted">문제 수</span><div class="seg" role="group" aria-label="문제 수">'+sizes+'</div></div>')+
@@ -569,4 +570,10 @@ app.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(view!=='practice'||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('button,input,select,textarea,a'))return;const s=data.session;if(!s||s.phase==='done')return;if(s.phase==='question'&&question(s.ref).kind==='choice'&&/^[1-4]$/.test(e.key)){app.querySelector('[data-choice="'+(+e.key-1)+'"]')?.click();e.preventDefault()}else if(e.key==='Enter'){e.preventDefault();if(s.phase==='feedback')nextQuestion(s);else submitAnswer()}});
 render();
-</script></body></html>
+</script><script>
+window.addEventListener('storage',function(e){
+ if(e.key!=='mathkoni.progress.restore.v1'||!e.newValue)return;
+ try{if(JSON.parse(e.newValue).keys.includes('mathkoni_grade3_sqrt_addsub_v1'))location.reload()}catch{}
+});
+</script>
+</body></html>

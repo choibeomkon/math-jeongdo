@@ -1,0 +1,24 @@
+.progress-main h2{font-size:23px;margin:0;line-height:1.5}
+.progress-main h3{font-size:20px;margin:0}
+.progress-main p{margin:8px 0 0;color:#424242}
+.progress-box{margin:24px 0 32px;padding:24px;border:1px solid var(--line);border-radius:10px;background:#faf9f7}
+.backup-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.backup-actions button,.progress-link{font:700 16px/1.45 var(--font-reading);min-height:48px;border:1px solid #272727;border-radius:7px;background:#272727;color:white;padding:10px 14px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.backup-actions .outline,.progress-link{background:#fff;color:#272727}
+.backup-actions button:hover,.progress-link:hover{filter:brightness(.94)}
+.backup-actions button:focus-visible{outline:3px solid #737373;outline-offset:3px}
+.backup-actions button:disabled{opacity:.48;cursor:default}
+.progress-main .storage-note{font-size:15px;color:#575757;line-height:1.65;margin-top:12px}
+.progress-main .progress-message{border-left:3px solid #575757;background:white;padding:10px 12px;margin-top:18px;font-size:16px}
+.restore-panel{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.restore-panel p,.restore-panel li{font-size:17px;line-height:1.6}
+.restore-panel ul{padding-left:22px}
+.progress-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#unit-count{font-size:15px;color:#555}
+.progress-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.progress-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:16px 0}
+.progress-list .unit-name{font:700 18px/1.55 var(--font-reading)}
+.progress-list .unit-status{display:block;color:#515151;font-size:15px;margin-top:5px}
+.progress-link{min-width:100px;min-height:44px;font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:600px){.progress-box{padding:18px 15px;margin:18px 0 26px}.backup-actions{grid-template-columns:1fr}.progress-title h2{font-size:21px}.progress-list .unit-name{font-size:17px}.progress-list li{gap:8px}.progress-link{min-width:82px;padding:9px;font-size:14px}.progress-main .storage-note{font-size:15px}}

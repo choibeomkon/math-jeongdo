@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko" class="site-integrated">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rIktNCosRNmvWObPPhluix3PEBBAxI3CEOQaoBVHrZ0=' 'sha256-l9vWJCL1YPiy1nGdf9WBKeEoxbmYdoWWJD4/bMOfKXY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -162,7 +163,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </script>
 </head>
 <body class="math-tool">
-<header class="site-header"><div class="top"><a class="brand" id="brand" href="#app" aria-label="학습 홈"><img id="siteLogo" class="site-logo" width="2172" height="724" alt="MATHKONI 수학의 정도(正道)" hidden><span id="brandFallback" class="brand-fallback"><span class="mark">√</span><span><b>수학의 정도(正道)</b><small>수학 한걸음</small></span></span></a><nav id="siteNav" class="site-nav" aria-label="주 메뉴" hidden><a href="../learning.html?v=20261225-r10">학습 도구</a><a href="../philosophy.html?v=20261225-r10">교육 철학</a></nav></div></header>
+<header class="site-header"><div class="top"><a class="brand" id="brand" href="#app" aria-label="학습 홈"><img id="siteLogo" class="site-logo" width="2172" height="724" alt="MATHKONI 수학의 정도(正道)" hidden><span id="brandFallback" class="brand-fallback"><span class="mark">√</span><span><b>수학의 정도(正道)</b><small>수학 한걸음</small></span></span></a><nav id="siteNav" class="site-nav" aria-label="주 메뉴" hidden><a href="../learning.html?v=20261225-r11">학습 도구</a><a href="../progress.html?v=1">학습 현황</a><a href="../philosophy.html?v=20261225-r11">교육 철학</a></nav></div></header>
 <div class="tool-nav-wrap"><nav class="nav" aria-label="학습 메뉴"><button data-nav="home">학습하기</button><button data-nav="notes">오답노트</button><button data-nav="records">내 기록</button><button data-nav="help">사용 안내</button></nav></div>
 <main id="app"></main><noscript>학습을 시작하려면 브라우저에서 자바스크립트를 허용해 주세요.</noscript>
 <script>
@@ -363,7 +364,7 @@ function levelProgress(l){let h=state.history.find(x=>x.level===l.id&&x.mode==='
 function renderHome(){
  let s=state.session,hero='<section class="hero"><div><p class="sub">중학교 3학년 · 2022 개정 교육과정 (2027학년도 적용)<br>Ⅰ. 실수와 그 계산</p><h1>제곱근의 나눗셈</h1><p class="desc">개념을 이해하고 분모의 유리화까지 충분히 연습한 뒤, 스스로 풀 수 있는지 확인해 보세요.</p></div><div class="hero-math" aria-hidden="true">'+math(frac(root('a'),root('b')),'=',root(frac('a','b')))+'</div></section>';
  let resume=s?'<div class="resume"><div><b>이어서 학습하기</b><p class="small muted">'+esc(s.label)+' · '+(s.index+1)+' / '+s.qs.length+'문항</p></div><button class="primary mini-btn" data-act="resume">계속하기</button></div>':'';
- mount((siteIntegrated?'<a class="unit-back" href="../grade3.html?v=20261225-r10#unit-1">← 중학교 3학년 단원 목록</a>':'')+hero+resume+conceptHtml()+'<div class="section-row"><h2>단계별 학습</h2><span class="small muted">총 35문항</span></div><div class="level-cards">'+levels.map(l=>'<section class="level-card"><div class="level-top"><b>'+l.title+'</b><span class="pill">'+l.count+'문항</span></div><p>'+esc(l.desc)+'</p><div class="level-buttons"><button class="primary" data-act="level" data-level="'+l.id+'" data-mode="practice">연습하기</button><button class="secondary" data-act="level" data-level="'+l.id+'" data-mode="test">성취 확인</button></div>'+levelProgress(l)+'</section>').join('')+'</div><details class="fold"><summary>유형별 집중 연습 <span class="tiny muted">13개 유형</span></summary><div class="fold-body"><div class="topic-grid">'+topics.slice(1).map((t,i)=>'<button class="topic" data-act="topic" data-t="'+(i+1)+'"><span><b>'+esc(t[0])+'</b><small>'+esc(t[1])+'</small></span><i aria-hidden="true">›</i></button>').join('')+'</div></div></details>'+(state.notes.length?'<div class="section-row"><h2>오답 복습</h2><span class="small muted">'+state.notes.length+'개</span></div><button class="secondary full" data-nav="notes">오답노트 열기</button>':'')+footer())
+ mount((siteIntegrated?'<a class="unit-back" href="../grade3.html?v=20261225-r11#unit-1">← 중학교 3학년 단원 목록</a>':'')+hero+resume+conceptHtml()+'<div class="section-row"><h2>단계별 학습</h2><span class="small muted">총 35문항</span></div><div class="level-cards">'+levels.map(l=>'<section class="level-card"><div class="level-top"><b>'+l.title+'</b><span class="pill">'+l.count+'문항</span></div><p>'+esc(l.desc)+'</p><div class="level-buttons"><button class="primary" data-act="level" data-level="'+l.id+'" data-mode="practice">연습하기</button><button class="secondary" data-act="level" data-level="'+l.id+'" data-mode="test">성취 확인</button></div>'+levelProgress(l)+'</section>').join('')+'</div><details class="fold"><summary>유형별 집중 연습 <span class="tiny muted">13개 유형</span></summary><div class="fold-body"><div class="topic-grid">'+topics.slice(1).map((t,i)=>'<button class="topic" data-act="topic" data-t="'+(i+1)+'"><span><b>'+esc(t[0])+'</b><small>'+esc(t[1])+'</small></span><i aria-hidden="true">›</i></button>').join('')+'</div></div></details>'+(state.notes.length?'<div class="section-row"><h2>오답 복습</h2><span class="small muted">'+state.notes.length+'개</span></div><button class="secondary full" data-nav="notes">오답노트 열기</button>':'')+footer())
 }
 function questionBody(q){return '<p class="prompt">'+esc(q.prompt)+'</p>'+q.fig+(q.e?'<div class="equation-box">'+q.e+'</div>':'')}
 function field(label,i,val,hint,disabled){return '<div class="field"><label for="ans'+i+'">'+esc(label)+'</label><input id="ans'+i+'" data-input="'+i+'" aria-label="'+esc(label)+'" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" maxlength="6" placeholder="'+esc(hint)+'" value="'+esc(val)+'" '+(disabled?'disabled':'')+'></div>'}
@@ -421,8 +422,14 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('input',e=>{let i=e.target.dataset.input;if(i===undefined||!state.session||state.session.attempts[state.session.index])return;let input=e.target;input.value=input.value.replace(/[^0-9]/g,'').slice(0,6);state.session.draft[Number(i)]=input.value;save();let p=$('#preview');if(p){p.innerHTML=previewHtml(state.session.draft);requestAnimationFrame(fitMath)}if($('#inputError'))$('#inputError').hidden=true});
 $('#brand').addEventListener('click',e=>{if(!siteIntegrated){e.preventDefault();go('home')}});
-if(siteIntegrated){document.documentElement.classList.add('site-integrated');$('#siteNav').hidden=false;$('#brand').href='../?v=20261225-r10';$('#brand').setAttribute('aria-label','수학의 정도 홈페이지로 돌아가기');let logo=$('#siteLogo');logo.onload=()=>{logo.hidden=false;$('#brandFallback').hidden=true};logo.onerror=()=>{logo.hidden=true;$('#brandFallback').hidden=false};logo.src='../logo.png'}
+if(siteIntegrated){document.documentElement.classList.add('site-integrated');$('#siteNav').hidden=false;$('#brand').href='../?v=20261225-r11';$('#brand').setAttribute('aria-label','수학의 정도 홈페이지로 돌아가기');let logo=$('#siteLogo');logo.onload=()=>{logo.hidden=false;$('#brandFallback').hidden=true};logo.onerror=()=>{logo.hidden=true;$('#brandFallback').hidden=false};logo.src='../logo.png'}
 try{let probe=document.createElement('div');probe.style.cssText='position:absolute;visibility:hidden;left:-9999px';probe.innerHTML='<math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mi>x</mi><mi>y</mi></mfrac></math>';document.body.append(probe);if(probe.querySelector('math').getBoundingClientRect().height>probe.querySelector('mi').getBoundingClientRect().height+3)document.documentElement.classList.add('has-mathml');probe.remove()}catch(e){}
 go(!state.session&&lastResult&&state.lastView==='result'?'result':'home',false);
+</script>
+<script>
+window.addEventListener('storage',function(e){
+ if(e.key!=='mathkoni.progress.restore.v1'||!e.newValue)return;
+ try{if(JSON.parse(e.newValue).keys.includes('mathkoni.sqrt-division.v1'))location.reload()}catch{}
+});
 </script>
 </body></html>
