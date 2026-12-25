@@ -32,8 +32,10 @@
   const semesterUnits=semester=>semester.groups.flatMap(group=>group.units);
   const gradeUnits=grade=>grade.semesters.flatMap(semesterUnits);
   const units=curriculum.flatMap(gradeUnits);
+  const majorExam=[Major1.KEY,'1단원 종합시험','unit1-exam.html','major1',null,'1'];
+  const backupUnits=[...units,majorExam];
   const keys=unit=>[unit[0],...(unit[6]?[unit[6]]:[])];
-  const registry=new Map(units.flatMap(unit=>keys(unit).map(key=>[key,unit])));
+  const registry=new Map(backupUnits.flatMap(unit=>keys(unit).map(key=>[key,unit])));
   const $=id=>document.getElementById(id);
   const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
   const num=x=>Number.isSafeInteger(x)&&x>=0;
@@ -63,6 +65,7 @@
     }
   }
   function valid(unit,x,key=unit[0]){
+    if(unit[3]==='major1')return Major1.valid(x);
     if(!unit[6]||key===unit[6])return validLegacy(unit,x);
     if(!obj(x)||!blankSession(x.session)||!blankSession(x.exam)||!obj(x.stats)||!obj(x.notebook))return false;
     // Embedded legacy record is checked as parsed JSON, not as a potentially large escaped string.
@@ -164,6 +167,22 @@
     content.append(a);
     return item.details;
   }
+  function majorExamPanel(record,openState){
+    const d=record.value,got=Major1.earned(d),active=!!d?.active;
+    const meta={text:record.invalid?'기록 확인 필요':got?'🏆 획득':active?'시험 진행 중':'미획득',cls:got?'summary-meta trophy-earned':'summary-meta'};
+    const item=panel('major-exam:grade3-unit1','topic-panel major-exam-panel','1단원 종합시험',meta,openState);
+    const content=item.body;
+    if(record.invalid)content.append(el('p','record-note','시험 기록을 읽을 수 없습니다.'));
+    else{
+      const grid=el('div','topic-metrics');
+      grid.append(metric('최고점',d?.attempts?Major1.percent(d.bestCorrect)+'점':'—'),metric('최근 점수',d?.attempts?Major1.percent(d.lastCorrect)+'점':'—'),metric('응시 횟수',format(d?.attempts||0)+'회'));
+      content.append(grid);
+      const n=Major1.prerequisites().filter(Boolean).length;
+      content.append(el('p','record-note',active?'시험 진행 중 · '+d.active.answers.filter(a=>a!==null).length+'/47문항 응답':n===7?'응시 가능 · 47문항':'소단원 트로피 '+n+'/7개 · 7개 획득 시 응시 가능'));
+    }
+    const a=el('a','progress-link',active?'이어서 응시':'종합시험 보기');a.href='learn/unit1-exam.html?v=1';content.append(a);
+    return item.details;
+  }
   function render(){
     const list=$('unit-list');
     const openState=new Map(Array.from(list.querySelectorAll('details[data-panel-id]'),node=>[node.dataset.panelId,node.open]));
@@ -173,6 +192,9 @@
       try{const r=read(unit);if(r.value)recorded++;records.set(unit[0],{...r,invalid:false})}
       catch{records.set(unit[0],{value:null,invalid:true});invalid++}
     }
+    let majorRecord;
+    try{majorRecord={value:readKey(majorExam,Major1.KEY),invalid:false}}catch{majorRecord={value:null,invalid:true};invalid++}
+    $('major-trophy-total').textContent=(Major1.earned(majorRecord.value)?1:0)+' / 1개';
     const eligible=units.filter(u=>u[4]),got=eligible.filter(u=>earned(u,records.get(u[0]).value)).length;
     $('trophy-total').textContent=got+' / '+eligible.length+'개';
     $('unit-count').textContent=recorded+' / '+units.length+'개';
@@ -190,18 +212,19 @@
           if(!major.units.length){sm.body.append(pending(major.title));continue}
           const m=panel(id+':unit:'+major.id,'major-panel',major.title,groupInfo(major.units,records),openState);
           for(const unit of major.units)m.body.append(topicPanel(unit,records.get(unit[0]),openState));
+          if(grade.grade===3&&major.id===1)m.body.append(majorExamPanel(majorRecord,openState));
           sm.body.append(m.details);
         }
         g.body.append(sm.details);
       }
       list.append(g.details);
     }
-    $('backup').disabled=recorded===0||invalid>0;
+    $('backup').disabled=(recorded===0&&!majorRecord.value)||invalid>0;
     if(invalid)message('일부 기록을 읽을 수 없습니다. 기존 기록을 보호하기 위해 백업을 중지했습니다.');
   }
   function snapshot(){
     const records={};
-    for(const unit of units)for(const key of keys(unit)){const value=readKey(unit,key);if(value!==null)records[key]=value}
+    for(const unit of backupUnits)for(const key of keys(unit)){const value=readKey(unit,key);if(value!==null)records[key]=value}
     if(!Object.keys(records).length)throw Error('백업할 학습 기록이 없습니다.');
     return {format:FORMAT,version:VERSION,createdAt:new Date().toISOString(),records};
   }
@@ -218,7 +241,7 @@
   function validate(file){
     if(!obj(file)||file.format!==FORMAT||file.version!==VERSION||!obj(file.records)||typeof file.createdAt!=='string'||!Number.isFinite(Date.parse(file.createdAt)))throw Error('수학의 정도에서 만든 전체 학습현황 백업 파일을 선택해 주세요.');
     const entries=Object.entries(file.records);
-    if(!entries.length||entries.length>registry.size)throw Error('백업에 복원할 소단원 기록이 없습니다.');
+    if(!entries.length||entries.length>registry.size)throw Error('백업에 복원할 학습 기록이 없습니다.');
     for(const [key,value] of entries){const unit=registry.get(key);if(!unit||!valid(unit,value,key))throw Error('백업 파일의 기록 형식이 잘못되었거나 지원하지 않습니다.')}
     return entries;
   }
@@ -231,7 +254,7 @@
       if(f.size>LIMIT)throw Error('백업 파일이 너무 큽니다.');
       const payload=JSON.parse(await f.text()),entries=validate(payload);staged=entries;
       const affected=restoreUnits(entries);
-      $('preview-info').textContent=affected.length+'개 소단원 · 백업 날짜 '+new Date(payload.createdAt).toLocaleString('ko-KR');
+      $('preview-info').textContent=affected.length+'개 학습 기록 · 백업 날짜 '+new Date(payload.createdAt).toLocaleString('ko-KR');
       for(const unit of affected){const li=document.createElement('li');li.textContent=unit[1]+(keys(unit).some(key=>localStorage.getItem(key)!==null)?' (현재 기록 교체)':' (새 기록)');$('preview-list').append(li)}
       $('preview').hidden=false;message('복원할 기록을 확인해 주세요. 아직 현재 기록은 변경되지 않았습니다.');
       $('restore').focus();
@@ -250,7 +273,7 @@
       let rollback=true;for(const key of changed){try{const previous=old.get(key);if(previous===null)localStorage.removeItem(key);else localStorage.setItem(key,previous)}catch{rollback=false}}
       message(rollback?'저장 공간 부족 또는 브라우저 제한으로 복원하지 못했습니다. 기존 기록은 유지했습니다.':'복원이 중단되었습니다. 백업 파일을 보관하고 저장 공간을 확인한 뒤 다시 시도하세요.');return;
     }
-    const n=affected.length;clearPreview();render();message(n+'개 소단원의 기록을 복원했습니다. 학습하기를 눌러 이어서 공부하세요.');
+    const n=affected.length;clearPreview();render();message(n+'개 학습 기록을 복원했습니다. 학습하기 또는 종합시험을 눌러 이어서 공부하세요.');
   }
   $('backup').addEventListener('click',download);
   $('upload').addEventListener('click',()=>$('file').click());

@@ -69,3 +69,7 @@
 }
 /* Keep the keyboard skip link hidden until focused, including when scrolling. */
 .overview-page .skip-link:not(:focus){width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.record-overview #major-trophy-total{color:#86560b}
+.major-exam-panel>.tree-summary .summary-name{font-weight:700}
+.major-exam-panel>.tree-body{padding-bottom:12px}
