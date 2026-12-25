@@ -14,3 +14,6 @@
 @media(max-width:800px){.content-width,.header-inner{width:calc(100% - 40px)}.site-header nav{gap:20px}.intro{gap:28px;padding:48px 0}.intro-visual{min-height:260px;padding:17px}.grade-list{grid-template-columns:1fr}.grade-card{align-items:center}.philosophy-grid{grid-template-columns:1fr 1fr}.desktop-break{display:none}}
 @media(max-width:560px){:root{scroll-padding-top:110px}.content-width,.header-inner{width:calc(100% - 32px)}.header-inner{padding:10px 0;min-height:0;flex-wrap:wrap;gap:8px}.brand{width:205px}.site-header nav{width:100%;gap:22px}.site-header nav a{padding:4px 0}.intro{grid-template-columns:1fr;padding:36px 0 37px;gap:26px}.intro h1{font-size:35px;margin-bottom:17px}.intro p{font-size:15px;line-height:1.8;margin-bottom:19px}.intro-visual{min-height:240px}.learning{padding:32px 0 37px}.philosophy{padding:32px 0}.philosophy-grid{gap:24px 16px}.footer-inner{align-items:start;flex-direction:column;gap:5px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+/* 학년별 단원 페이지로 이동하는 링크 */
+.grade-card-link{align-items:center;transition:border-color .15s,background .15s}.grade-card-link:hover{border-color:#999;background:#fafaf9}.grade-action{font-size:13px;font-weight:700;white-space:nowrap;color:#303030}
