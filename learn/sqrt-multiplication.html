@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko"><head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0vxO2BjCpRWYDHTIJLgvwWFLasa6VDr9vr4xUEHeHoY=' 'sha256-XPRgh35kKL6ETku7XBLa8erjVLzA4ROVIy/QubomiPc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="중학교 3학년 제곱근의 곱셈을 기초부터 반복 연습하고 숙달을 확인하는 수학의 정도(正道) 학습 도구."><title>제곱근의 곱셈 | 수학 한걸음 · 수학의 정도(正道)</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IGcDalm/+5OX7ulb+Nqv7glmChxW4zo6sdlJExIPhfI=' 'sha256-Egp75HCaRKBltM0qxYnNx+xbrexeimLqm7gSVxXrVH4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="중학교 3학년 제곱근의 곱셈을 기초부터 반복 연습하고 숙달을 확인하는 수학의 정도(正道) 학습 도구."><title>제곱근의 곱셈 | 수학 한걸음 · 수학의 정도(正道)</title>
 <style>
 :root{--ink:#182f39;--muted:#64747c;--line:#dce5e4;--surface:#fff;--bg:#f4f7f6;--teal:#176b66;--teal2:#23887d;--pale:#e7f5f1;--gold:#946116;--amber:#fff5df;--shadow:0 12px 40px #133b3310;--radius:24px}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","맑은 고딕",Malgun Gothic,sans-serif;line-height:1.5}button{font:inherit;cursor:pointer;border:0;color:inherit}button:focus-visible{outline:3px solid #e4a93a;outline-offset:3px}button:disabled{cursor:default}a{color:inherit}header{background:#fff;border-bottom:1px solid var(--line)}.top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 24px}.brand{display:flex;align-items:center;gap:11px;background:none;padding:0;text-align:left;white-space:nowrap}.mark{display:grid;place-items:center;width:38px;height:38px;background:var(--teal);border-radius:12px;color:white;font-size:22px;font-weight:850}.brand b{font-size:20px;letter-spacing:-1px}.nav{display:flex;gap:7px}.nav button{background:none;border-radius:10px;padding:10px 15px;color:var(--muted);font-size:14px;font-weight:700}.nav button:hover,.nav button.active{background:var(--pale);color:var(--teal)}main{max-width:1000px;margin:0 auto;padding:34px 24px 60px}.sub{color:var(--muted);font-size:14px;font-weight:700;margin:0 0 8px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,37px);line-height:1.3;letter-spacing:-1.4px}h2{font-size:23px;letter-spacing:-.6px}h3{font-size:19px;letter-spacing:-.5px}p{line-height:1.6}.muted{color:var(--muted)}.small{font-size:13px}.hero{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius);padding:28px 30px;margin:0 0 23px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}.hero h1{margin:6px 0 12px}.hero .desc{color:var(--muted);font-size:15px}.heroMath{font-family:Cambria,"Times New Roman",serif;min-width:234px;background:#e9f3ef;border-radius:18px;padding:20px;text-align:center;font-size:34px;color:var(--teal);font-weight:700;letter-spacing:1px}.heroMath .mini{font-size:23px;display:block;margin-top:5px}.section-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 13px}.settings{display:flex;gap:5px;background:#e5ecea;border-radius:12px;padding:4px}.settings button{padding:7px 12px;background:none;border-radius:9px;font-weight:700;color:var(--muted);font-size:13px;white-space:nowrap}.settings button.selected{background:#fff;color:var(--teal);box-shadow:0 2px 5px #2145390c}.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.topic{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px 17px;text-align:left;display:grid;grid-template-columns:44px 1fr auto;gap:13px;align-items:center;transition:transform .15s,border .15s}.topic:hover{border-color:var(--teal2);transform:translateY(-2px)}.topic .num{border-radius:12px;background:#edf3f0;color:var(--teal);height:44px;display:grid;place-items:center;font-weight:800;font-size:17px}.topic .name{font-weight:800;letter-spacing:-.5px;font-size:17px;display:block}.topic .example{font-size:13px;color:var(--muted);display:block;margin-top:4px}.topic .arrow{font-size:22px;color:var(--teal)}.topic .status{display:block;font-size:12px;color:var(--teal);font-weight:700;margin-top:5px}.topic.mix{background:#eff8f5;border-color:#c6e5da}.resume{display:flex;align-items:center;gap:12px;justify-content:space-between;background:#e6f4ed;border:1px solid #c9e5d8;padding:14px 18px;border-radius:14px;margin-bottom:17px}.primary,.secondary,.quiet{border-radius:13px;font-weight:800;padding:14px 20px;min-height:48px;transition:background .15s}.primary{background:var(--teal);color:#fff}.primary:hover{background:#125852}.secondary{background:#fff;border:1px solid #b7ceca;color:var(--teal)}.secondary:hover{background:#e9f5f1}.quiet{background:#e8efed;color:var(--ink)}.quiet:hover{background:#dae8e3}.small-btn{font-size:14px;padding:10px 14px;min-height:0}.full{width:100%}.practice{max-width:740px;margin:auto}.back{background:none;color:var(--teal);padding:4px 0;font-size:14px;font-weight:800}.progress-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 7px;font-weight:750;font-size:14px;color:var(--muted)}.progress{width:100%;height:9px;background:#dde8e5;border-radius:8px;overflow:hidden}.progress>div{height:100%;background:var(--teal2);border-radius:8px;transition:width .25s}.practice-title{margin:27px 0 18px;font-size:clamp(23px,4vw,30px);letter-spacing:-.8px}.quiz-card{background:#fff;border:1px solid var(--line);border-radius:25px;padding:28px;box-shadow:var(--shadow)}.prompt{text-align:center;font-size:clamp(17px,3vw,21px);font-weight:700;word-break:keep-all}.equation-box{margin:18px auto 25px;min-height:125px;width:100%;background:#f0f5f3;display:grid;place-items:center;padding:24px 14px;border-radius:19px;text-align:center;font-weight:700;font-size:clamp(23px,4.8vw,43px);line-height:1.4;letter-spacing:.3px;overflow-wrap:anywhere}.equation-box.statement{font-family:inherit;font-size:clamp(19px,3.8vw,28px);word-break:keep-all}.math{font-family:Cambria,"Times New Roman","맑은 고딕",Malgun Gothic,serif}.rad{display:inline-flex;align-items:flex-start;vertical-align:middle;white-space:nowrap;line-height:1.1;font-family:Cambria,"Times New Roman",serif}.rad .sign{font-size:1.15em;line-height:1.06;margin-right:-.03em}.rad .body{border-top:.075em solid currentColor;padding:.03em .08em 0;line-height:1.08}.answers{display:grid;grid-template-columns:1fr 1fr;gap:13px}.choice{border:2px solid #dce5e4;background:#fff;border-radius:16px;min-height:88px;padding:14px 10px;position:relative;font-size:clamp(23px,4vw,34px);font-weight:750;color:var(--ink);display:grid;place-items:center}.choice .key{position:absolute;top:8px;left:9px;font-size:11px;line-height:1;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#edf1f0;color:#72817e}.choice:not(:disabled):hover{border-color:#67b7a3;background:#f1faf6}.choice.good{border-color:#42967d;background:#e2f5e9;color:#166b4f}.choice.wrong{border-color:#d8ad6c;background:#fff1d9;color:#995a16}.choice:disabled:not(.good):not(.wrong){opacity:.55}.choice .tag{position:absolute;right:8px;top:7px;font-family:system-ui;font-size:11px;font-weight:800}.toolsrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:17px 0 0}.hint{padding:15px 17px;background:#fff6e3;border:1px solid #f1d7a6;color:#785627;border-radius:13px;margin-top:15px;font-size:15px;font-weight:600}.feedback{margin-top:20px;border-radius:16px;padding:18px 19px;background:var(--pale);border:1px solid #c4e5d8}.feedback.no{background:var(--amber);border-color:#f0dbb0}.feedback h3{color:#146b4a;margin-bottom:9px;font-size:22px}.feedback.no h3{color:#8b5b19}.feedback .explain{font-size:16px;line-height:1.8;word-break:keep-all}.feedback .explain .math{font-size:1.1em;font-weight:700}.answer-line{font-weight:800;margin-top:8px}.next{margin:14px 0 0;font-size:18px;min-height:60px}.keyboard{text-align:center;font-size:12px;color:var(--muted);margin-top:15px}.results,.record{max-width:740px;margin:auto}.result-card{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:27px;box-shadow:var(--shadow)}.score-head{text-align:center}.result-score{font-size:65px;line-height:1.15;font-weight:850;color:var(--teal);margin:7px 0;letter-spacing:-2px}.result-score small{font-size:25px;letter-spacing:0}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:25px 0}.stats.assessment-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border:1px solid var(--line);background:#f7faf8;border-radius:14px;padding:15px;text-align:center}.stat strong{font-size:24px;display:block;color:var(--teal)}.stat span{font-size:13px;color:var(--muted)}.actions{display:grid;gap:10px;margin-top:24px}.review-list{display:grid;gap:7px;margin:14px 0 0}.review-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:#f6f8f7;border-radius:12px;font-size:14px}.review-item strong{font-size:14px}.record-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid #e5eeea;padding:13px 0}.record-row:last-child{border-bottom:0}.record-row b{font-size:16px}.bar{height:6px;border-radius:4px;background:#e0e8e4;margin-top:8px;overflow:hidden}.bar>div{height:100%;background:var(--teal2)}.record-row .right{text-align:right;font-size:13px;color:var(--muted)}.footer-note{margin:22px 0;color:var(--muted);font-size:13px;text-align:center}.empty{background:#f7f9f8;padding:16px;border-radius:12px;color:var(--muted)}.danger{border:1px solid #d8c8c4;color:#92584d;background:#fff}.alert{color:#8b5b19;background:#fff3df;border:1px solid #f3d9a0;padding:10px;border-radius:12px;margin:10px auto;max-width:740px;font-size:13px}.hidden{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","맑은 고딕",Malgun Gothic,sans-serif;line-height:1.5}button{font:inherit;cursor:pointer;border:0;color:inherit}button:focus-visible{outline:3px solid #e4a93a;outline-offset:3px}button:disabled{cursor:default}a{color:inherit}header{background:#fff;border-bottom:1px solid var(--line)}.top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 24px}.brand{display:flex;align-items:center;gap:11px;background:none;padding:0;text-align:left;white-space:nowrap}.mark{display:grid;place-items:center;width:38px;height:38px;background:var(--teal);border-radius:12px;color:white;font-size:22px;font-weight:850}.brand b{font-size:20px;letter-spacing:-1px}.nav{display:flex;gap:7px}.nav button{background:none;border-radius:10px;padding:10px 15px;color:var(--muted);font-size:14px;font-weight:700}.nav button:hover,.nav button.active{background:var(--pale);color:var(--teal)}main{max-width:1000px;margin:0 auto;padding:34px 24px 60px}.sub{color:var(--muted);font-size:14px;font-weight:700;margin:0 0 8px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,37px);line-height:1.3;letter-spacing:-1.4px}h2{font-size:23px;letter-spacing:-.6px}h3{font-size:19px;letter-spacing:-.5px}p{line-height:1.6}.muted{color:var(--muted)}.small{font-size:13px}.hero{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius);padding:28px 30px;margin:0 0 23px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}.hero h1{margin:6px 0 12px}.hero .desc{color:var(--muted);font-size:15px}.heroMath{font-family:Cambria,"Times New Roman",serif;min-width:234px;background:#e9f3ef;border-radius:18px;padding:20px;text-align:center;font-size:34px;color:var(--teal);font-weight:700;letter-spacing:1px}.heroMath .mini{font-size:23px;display:block;margin-top:5px}.section-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 13px}.settings{display:flex;gap:5px;background:#e5ecea;border-radius:12px;padding:4px}.settings button{padding:7px 12px;background:none;border-radius:9px;font-weight:700;color:var(--muted);font-size:13px;white-space:nowrap}.settings button.selected{background:#fff;color:var(--teal);box-shadow:0 2px 5px #2145390c}.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.topic{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px 17px;text-align:left;display:grid;grid-template-columns:44px 1fr auto;gap:13px;align-items:center;transition:transform .15s,border .15s}.topic:hover{border-color:var(--teal2);transform:translateY(-2px)}.topic .num{border-radius:12px;background:#edf3f0;color:var(--teal);height:44px;display:grid;place-items:center;font-weight:800;font-size:17px}.topic .name{font-weight:800;letter-spacing:-.5px;font-size:17px;display:block}.topic .example{font-size:13px;color:var(--muted);display:block;margin-top:4px}.topic .arrow{font-size:22px;color:var(--teal)}.topic .status{display:block;font-size:12px;color:var(--teal);font-weight:700;margin-top:5px}.topic.mix{background:#eff8f5;border-color:#c6e5da}.resume{display:flex;align-items:center;gap:12px;justify-content:space-between;background:#e6f4ed;border:1px solid #c9e5d8;padding:14px 18px;border-radius:14px;margin-bottom:17px}.primary,.secondary,.quiet{border-radius:13px;font-weight:800;padding:14px 20px;min-height:48px;transition:background .15s}.primary{background:var(--teal);color:#fff}.primary:hover{background:#125852}.secondary{background:#fff;border:1px solid #b7ceca;color:var(--teal)}.secondary:hover{background:#e9f5f1}.quiet{background:#e8efed;color:var(--ink)}.quiet:hover{background:#dae8e3}.small-btn{font-size:14px;padding:10px 14px;min-height:0}.full{width:100%}.practice{max-width:740px;margin:auto}.back{background:none;color:var(--teal);padding:4px 0;font-size:14px;font-weight:800}.progress-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 7px;font-weight:750;font-size:14px;color:var(--muted)}.progress{width:100%;height:9px;background:#dde8e5;border-radius:8px;overflow:hidden}.progress>div{height:100%;background:var(--teal2);border-radius:8px;transition:width .25s}.practice-title{margin:27px 0 18px;font-size:clamp(23px,4vw,30px);letter-spacing:-.8px}.quiz-card{background:#fff;border:1px solid var(--line);border-radius:25px;padding:28px;box-shadow:var(--shadow)}.prompt{text-align:center;font-size:clamp(17px,3vw,21px);font-weight:700;word-break:keep-all}.equation-box{margin:18px auto 25px;min-height:125px;width:100%;background:#f0f5f3;display:grid;place-items:center;padding:24px 14px;border-radius:19px;text-align:center;font-weight:700;font-size:clamp(23px,4.8vw,43px);line-height:1.4;letter-spacing:.3px;overflow-wrap:anywhere}.equation-box.statement{font-family:inherit;font-size:clamp(19px,3.8vw,28px);word-break:keep-all}.math{font-family:Cambria,"Times New Roman","맑은 고딕",Malgun Gothic,serif}.rad{display:inline-flex;align-items:flex-start;vertical-align:middle;white-space:nowrap;line-height:1.1;font-family:Cambria,"Times New Roman",serif}.rad .sign{font-size:1.15em;line-height:1.06;margin-right:-.03em}.rad .body{border-top:.075em solid currentColor;padding:.03em .08em 0;line-height:1.08}.answers{display:grid;grid-template-columns:1fr 1fr;gap:13px}.choice{border:2px solid #dce5e4;background:#fff;border-radius:16px;min-height:88px;padding:14px 10px;position:relative;font-size:clamp(23px,4vw,34px);font-weight:750;color:var(--ink);display:grid;place-items:center}.choice .key{position:absolute;top:8px;left:9px;font-size:11px;line-height:1;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#edf1f0;color:#72817e}.choice:not(:disabled):hover{border-color:#67b7a3;background:#f1faf6}.choice.good{border-color:#42967d;background:#e2f5e9;color:#166b4f}.choice.wrong{border-color:#d8ad6c;background:#fff1d9;color:#995a16}.choice:disabled:not(.good):not(.wrong){opacity:.55}.choice .tag{position:absolute;right:8px;top:7px;font-family:system-ui;font-size:11px;font-weight:800}.toolsrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:17px 0 0}.hint{padding:15px 17px;background:#fff6e3;border:1px solid #f1d7a6;color:#785627;border-radius:13px;margin-top:15px;font-size:15px;font-weight:600}.feedback{margin-top:20px;border-radius:16px;padding:18px 19px;background:var(--pale);border:1px solid #c4e5d8}.feedback.no{background:var(--amber);border-color:#f0dbb0}.feedback h3{color:#146b4a;margin-bottom:9px;font-size:22px}.feedback.no h3{color:#8b5b19}.feedback .explain{font-size:16px;line-height:1.8;word-break:keep-all}.feedback .explain .math{font-size:1.1em;font-weight:700}.answer-line{font-weight:800;margin-top:8px}.next{margin:14px 0 0;font-size:18px;min-height:60px}.keyboard{text-align:center;font-size:12px;color:var(--muted);margin-top:15px}.results,.record{max-width:740px;margin:auto}.result-card{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:27px;box-shadow:var(--shadow)}.score-head{text-align:center}.result-score{font-size:65px;line-height:1.15;font-weight:850;color:var(--teal);margin:7px 0;letter-spacing:-2px}.result-score small{font-size:25px;letter-spacing:0}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:25px 0}.stat{border:1px solid var(--line);background:#f7faf8;border-radius:14px;padding:15px;text-align:center}.stat strong{font-size:24px;display:block;color:var(--teal)}.stat span{font-size:13px;color:var(--muted)}.actions{display:grid;gap:10px;margin-top:24px}.review-list{display:grid;gap:7px;margin:14px 0 0}.review-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:#f6f8f7;border-radius:12px;font-size:14px}.review-item strong{font-size:14px}.record-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid #e5eeea;padding:13px 0}.record-row:last-child{border-bottom:0}.record-row b{font-size:16px}.bar{height:6px;border-radius:4px;background:#e0e8e4;margin-top:8px;overflow:hidden}.bar>div{height:100%;background:var(--teal2)}.record-row .right{text-align:right;font-size:13px;color:var(--muted)}.footer-note{margin:22px 0;color:var(--muted);font-size:13px;text-align:center}.empty{background:#f7f9f8;padding:16px;border-radius:12px;color:var(--muted)}.danger{border:1px solid #d8c8c4;color:#92584d;background:#fff}.alert{color:#8b5b19;background:#fff3df;border:1px solid #f3d9a0;padding:10px;border-radius:12px;margin:10px auto;max-width:740px;font-size:13px}.hidden{display:none!important}
 @media(max-width:620px){.top{padding:12px 14px}.brand b{font-size:17px}.mark{width:33px;height:33px;font-size:19px}.nav button{padding:8px 9px;font-size:12px}main{padding:23px 13px 36px}.hero{display:block;padding:23px 18px}.heroMath{display:none}.topic-grid{grid-template-columns:1fr}.topic{padding:14px;gap:12px}.section-row{align-items:flex-start;flex-wrap:wrap}.quiz-card{padding:18px 13px;border-radius:20px}.equation-box{min-height:105px;margin:14px auto 18px}.choice{min-height:74px}.answers{gap:9px}.choice .key{font-size:10px;width:16px;height:16px;top:5px;left:5px}.choice .tag{font-size:10px;right:5px;top:5px}.result-card{padding:17px}.stat{padding:11px 4px}.stat strong{font-size:23px}.keyboard{display:none}.resume{flex-wrap:wrap}.feedback{padding:16px 12px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* Formula and responsive layout improvements */
@@ -215,211 +215,164 @@ h3{font-weight:700;letter-spacing:-.025em}
  .practice .toolsrow{margin-top:12px}
 }
 
-/* Multiplication tool: same Mathkoni visual language, with mobile-first answer entry. */
-.quick-card{border:1px solid var(--line);background:#fff}
-.quick-info{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.quick-info>div:first-child{min-width:0}
-.quick-card>.primary{margin-top:14px}
-.topic{min-width:0;min-height:92px;grid-template-columns:36px minmax(0,1fr) auto;gap:10px}
-.topic .num{height:36px}
-.topic .name{line-height:1.35}
-.level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.level-card{background:#fff;border:1px solid var(--line);border-radius:10px;display:grid;text-align:left;gap:4px;padding:15px;min-width:0}
-.level-card:hover{background:var(--soft);border-color:#999}
-.level-card b{font-size:18px}
-.level-card span{font-size:14px;color:var(--muted)}
-.level-card span:last-child{color:var(--ink);font-weight:700}
-.concept{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:14px}
-.concept h2{margin-bottom:10px}
-.concept ul,.concept ol{margin:13px 0 0;padding-left:22px;display:grid;gap:8px}
-.concept p,.concept li{word-break:keep-all;overflow-wrap:anywhere}
-.concept-main{background:var(--pale);padding:15px;border-radius:8px;font-size:clamp(24px,4.8vw,36px)}
-.type-chips{display:flex;flex-wrap:wrap;gap:7px}
-.type-chip{font-size:14px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
-.learn-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.center{text-align:center}
-.equation-box{flex-direction:column;gap:5px;overflow:visible}
-.fit-row{width:100%;min-width:0;display:flex;justify-content:center;align-items:center;overflow:auto;scrollbar-width:thin;text-align:center;line-height:1.4;padding:2px}
-.fit-formula{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;max-width:none;white-space:nowrap}
-.fit-formula .formula{max-width:none}
-.equation-box .fit-row{padding:5px 2px}
-.solution-lines{display:grid;gap:7px;margin:10px 0;font-size:clamp(22px,4vw,29px)}
-.solution-line{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:8px;background:#fafaf9;border:1px solid var(--line);border-radius:7px;padding:8px;min-width:0}
-.solution-line>.small{font-size:12px;text-align:center}
-.feedback .solution-lines{font-size:clamp(20px,4vw,26px)}
-.feedback .solution-line{background:#ffffffa6}
-.feedback .answer-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.feedback .solution-line .formula,.feedback .formula{font-size:1em}
-.input-panel{max-width:490px;margin:0 auto;min-width:0}
-.root-answer,.inside-answer{display:grid;align-items:end;gap:6px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);max-width:390px;margin:auto}
-.inside-answer{grid-template-columns:auto auto minmax(0,1fr);max-width:300px}
-.numeric-answer{max-width:270px;margin:auto}
-.answer-field{display:flex;flex-direction:column;gap:4px;min-width:0}
-.answer-field>span{font-size:14px;color:var(--muted);font-weight:700;text-align:center}
-.answer-field input{width:100%;min-width:0;height:55px;border:2px solid #dcd9d3;border-radius:8px;background:#fff;text-align:center;color:var(--ink);font:700 23px/1.4 system-ui,sans-serif;padding:7px 4px;outline:none}
-.answer-field input.active-input,.answer-field input:focus{border-color:#292929;box-shadow:0 0 0 2px #29292918}
-.answer-field input::placeholder{font-size:14px;font-weight:400;color:#a09d98}
-.answer-field input:disabled{background:var(--soft);opacity:1;-webkit-text-fill-color:var(--ink)}
-.entry-rad{font-family:"Cambria Math","Times New Roman",serif;font-size:46px;line-height:55px;display:block}
-.inside-answer .sign-toggle{font-size:23px;min-height:55px;padding:6px 15px}
-.keynote{text-align:center;font-size:13px;color:var(--muted);margin:8px 0 13px;word-break:keep-all}
-.keypad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.keypad button{min-height:46px;padding:4px 1px;border-radius:7px;font-size:19px;font-weight:700;background:var(--soft);border:1px solid #dfdcd7;touch-action:manipulation}
-.keypad button[data-key="다음 칸"],.keypad button[data-key="지움"]{font-size:13px}
-.keypad button:disabled{opacity:.45;cursor:default}
-.keypad button:not(:disabled):hover{background:#eae8e3}
-.keypad button:not(:disabled):active{background:#ddd9d3}
-.invalid{color:#a02525;font-size:14px;background:#fff2ef;border:1px solid #ebd4d0;border-radius:6px;padding:10px;margin-top:10px}
-.invalid[hidden]{display:none}
-.toolsrow{gap:10px}
-.toolsrow .small-btn{min-height:44px}
-.toolsrow button:disabled{opacity:.6}
-.practice-title{word-break:keep-all}
-.choice-grid .choice{min-width:0}
-.choice-grid .fit-row{width:100%;padding-top:12px}
-.review-item>div{min-width:0}
-.review-item .small{overflow-wrap:anywhere;word-break:keep-all}
-.review-item button{flex:none}
-.mini-note{padding:14px;margin:10px 0;border:1px solid var(--line);border-radius:10px}
-.note-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-.note-formula{padding:10px;font-size:24px}
-.note-detail{padding:7px 0 0}
-.note-detail summary{min-height:44px;padding:9px 0;cursor:pointer;font-weight:700}
-.note-controls{margin:12px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
-.note-select{display:flex;align-items:center;gap:8px;font-size:14px}
-.note-select select{font:inherit;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 10px}
-.pager{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0}
-.pager button:disabled{opacity:.4}
+/* Long algebra, root comparisons and multi-part options in this unit. */
+.topic-grid .topic{grid-template-columns:44px minmax(0,1fr) auto;min-width:0}
+.topic .example{overflow-wrap:anywhere;line-height:1.65}
+.topic .example .formula{font-size:1em;max-width:100%;overflow-x:visible;vertical-align:middle}
+.topic .name{word-break:keep-all;overflow-wrap:anywhere}
+.settings{max-width:100%;flex-wrap:wrap}
+.resume>div{min-width:0;overflow-wrap:anywhere}
+.answers:has(.choice:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.choice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:20px minmax(0,1fr);gap:3px;min-width:0;align-items:center;justify-items:center;padding:8px 10px 12px}
+.choice .key{position:static;grid-row:1;grid-column:1;justify-self:start}
+.choice .tag{position:static;grid-row:1;grid-column:2;justify-self:end;white-space:nowrap;line-height:1.3}
+.choice .choice-content{grid-row:2;grid-column:1/-1;min-width:0;max-width:100%;width:100%;padding:0;justify-content:safe center;overflow-x:visible;}
+.choice .formula{max-width:none}
+.equation-box{min-width:0;overflow:hidden}
+.equation-box .formula-content{max-width:100%;min-width:0;white-space:pre-line;overflow-x:visible;}
+.single-formula{display:flex;justify-content:safe center;align-items:center}
+.single-formula>.formula{flex-shrink:0;max-width:none}
+.formula-content:not(.single-formula) .formula,.feedback .formula,.hint .formula,.note-formula .formula,.note-detail-body .formula,.review-formula .formula,.mistake-body .formula{max-width:100%;overflow-x:visible;justify-content:safe center;;vertical-align:middle}
+.note-formula,.review-formula{overflow-wrap:anywhere;white-space:pre-line;overflow-x:visible}
+
+.progress-header>span{min-width:0;overflow-wrap:anywhere}
+.stat strong{overflow-wrap:anywhere}
 @media(max-width:620px){
- .top{min-height:64px}
- .tool-nav-wrap{margin-top:10px}
- .hero h1{font-size:30px}
- .topic-grid{gap:9px}
- .topic{min-height:78px;padding:12px}
- .topic .name{font-size:17px}
- .topic .example{font-size:13px}
- .level-grid{gap:6px}
- .level-card{padding:11px 8px}
- .level-card b{font-size:17px}
- .level-card span{font-size:12px}
- .concept{padding:15px 12px}
- .learn-actions{grid-template-columns:1fr}
- .practice .equation-box{font-size:clamp(23px,6.7vw,31px);min-height:90px}
- .fit-row{padding:2px 0}
- .answer-field input{font-size:23px;height:52px}
- .keypad{gap:6px}
- .keypad button{font-size:19px;min-height:46px}
- .keynote{font-size:13px;line-height:1.45;margin:7px 0 10px}
- .entry-rad{font-size:42px;line-height:52px}
- .inside-answer .sign-toggle{min-height:52px}
- .solution-line{grid-template-columns:36px minmax(0,1fr);gap:5px;padding:6px 4px}
- .progress-header{font-size:13px}
- .note-controls .settings button{min-height:44px}
- .note-head .small-btn{min-height:44px}
- .stats .stat span{font-size:12px}
+ .choice{min-height:76px;padding:7px 6px 11px;grid-template-rows:17px minmax(0,1fr)}
+ .choice .tag{font-size:10px}
+ .choice .choice-content{padding:0}
+ .quiz-card .toolsrow{flex-wrap:wrap}
+ .topic-grid .topic{grid-template-columns:40px minmax(0,1fr) auto}
+ .practice-heading h1{min-width:0;overflow-wrap:anywhere}
+ .equation-box.math{font-size:clamp(19px,4.4vw,29px)}
+ .equation-box.statement{font-size:clamp(16px,4.2vw,22px)}
+ .record-row .right{max-width:145px;overflow-wrap:anywhere}
+}
+@media(max-width:350px){.choice .tag{font-size:9px}.choice .choice-content{font-size:21px}}
+
+
+/* Shared responsive layout: one page scroll, no nested scrolling for ordinary formulas. */
+main,#app,.practice,.results,.record,.help-view,.quiz-card,.note-list,.note-card,.note-detail-body,.mistake-body{min-width:0;max-width:100%}
+.hero>div,.quick-info>div,.resume>div,.record-row>div,.review-item>*,.note-head>div,.notebook-shortcut>div,.guide-steps li>div,.topic>span,.topic>div{min-width:0}
+.answers{grid-template-columns:repeat(2,minmax(0,1fr))}
+.answers:has(.choice:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.answers.wide-options{grid-template-columns:minmax(0,1fr)!important}
+.answers.wide-options .choice{min-height:64px}
+.choice .choice-content,.equation-box .formula-content,.note-formula,.review-formula,.visual-scroll{overflow:visible;min-width:0;max-width:100%}
+.equation-box{overflow:visible}
+.formula:not(.fit-scroll){max-width:none!important;overflow:visible!important;flex:0 0 auto;white-space:nowrap}
+.formula.fit-scroll{max-width:100%;overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start;flex:0 1 auto;white-space:nowrap;vertical-align:middle;padding-block:3px;scrollbar-width:thin}
+.formula.fit-scroll>.native-math,.formula.fit-scroll>.math-fallback{flex:none}
+.formula-content{overflow-wrap:anywhere;word-break:keep-all}
+.single-formula,.choice .choice-content{justify-content:safe center}
+.choice .tag{white-space:normal;overflow-wrap:anywhere;text-align:right}
+.prompt,.explain,.hint,.note-prompt,.note-detail-body,.mistake-body,.record-row,.review-item,.quick-card,.guide-card,.notebook-shortcut{overflow-wrap:anywhere}
+.note-head,.quick-info,.notebook-shortcut,.review-item,.resume{flex-wrap:wrap}
+.note-select{max-width:100%}
+.note-select select{min-width:0;max-width:min(190px,100%)}
+.sqrt-table{max-width:100%;width:100%;table-layout:fixed}
+.sqrt-table th,.sqrt-table td{overflow-wrap:anywhere}
+.lesson-diagram{max-width:100%;height:auto}
+@media(max-width:620px){
+ .practice .progress-header{margin:9px 0 5px}
+ .practice-heading{margin:11px 0 9px}
+ .practice .equation-box{min-height:90px;padding:12px 8px;margin:10px auto 13px}
+ .practice .answers{gap:8px}
+ .practice .choice{min-height:68px;padding:7px 6px 9px}
+ .practice .toolsrow{margin-top:10px}
+ .practice .keyboard{display:none}
+ .site-nav{min-width:0;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;row-gap:0}
+ .top .brand{min-width:0;max-width:100%;flex:0 1 auto}
+ .site-logo{max-width:100%;height:auto}
+ .nav button{white-space:normal;overflow-wrap:anywhere}
+ .sqrt-table th,.sqrt-table td{padding:6px 1px}
 }
 @media(max-width:350px){
- .nav button{font-size:12px}
- .level-card span{font-size:11px}
- .topic .name{font-size:16px}
- .root-answer,.inside-answer{gap:4px}
- .answer-field>span{font-size:12px}
- .answer-field input::placeholder{font-size:12px}
- .practice .equation-box{font-size:23px}
- .keypad button{min-height:44px}
- .toolsrow .small{font-size:12px}
- .review-item{flex-wrap:wrap}
+ .site-nav{gap:3px 6px}
+ .top .brand{flex-shrink:1}
+ .brand-fallback{gap:4px}
+ .brand-fallback .mark{flex-shrink:0}
+ .brand-fallback b{white-space:normal;font-size:14px}
+ .brand-fallback small{white-space:normal}
+ .note-select{width:100%}
+ .note-select select{max-width:calc(100% - 40px)}
+ .note-pager{gap:8px}
 }
 
-/* Final review refinements: same visual system, compact practice, delayed assessment feedback. */
-.submitted-notice{border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:13px 15px;margin-top:12px;line-height:1.6}
-.submitted-notice b{font-size:16px}
-.advanced-example,.review-question{border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:8px;overflow:hidden}
-.advanced-example>summary,.review-question>summary{min-height:46px;padding:12px 14px;font-weight:700;cursor:pointer;background:var(--soft)}
-.advanced-example>summary:focus-visible,.review-question>summary:focus-visible{outline-offset:-4px}
-.example-body,.review-body{padding:12px}
-.example-body>.solution-lines,.review-body>.solution-lines{margin-bottom:0}
-.review-question>summary{display:flex;gap:10px;align-items:center;justify-content:space-between;list-style:none}
-.review-question>summary::-webkit-details-marker{display:none}
-.review-question>summary:before{content:"›";display:inline-block;color:var(--muted);font-size:20px;line-height:1;margin-right:1px}
-.review-question[open]>summary:before{transform:rotate(90deg)}
-.review-question>summary>span:first-of-type{flex:1;min-width:0;word-break:keep-all}
-.review-verdict{font-size:13px;flex-shrink:0;border-radius:5px;padding:2px 8px}
-.review-verdict.is-correct{background:#edf4ea;color:#285335}
-.review-verdict.is-wrong{background:#fff1d9;color:#995a16}
-.review-body .answer-line{margin:7px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.review-body .note-formula{margin-top:8px}
-@media(max-width:620px){
- body:has(.practice) .top{min-height:54px;padding:5px 0}
- body:has(.practice) .tool-nav-wrap{margin-top:6px}
- main:has(.practice){padding-top:8px}
- .practice .back{padding:2px 0;min-height:28px}
- .practice .progress-header{margin:5px 0 4px;font-size:13px}
- .practice .progress{height:7px}
- .practice .practice-heading{margin:9px 0 7px}
- .practice .practice-title{font-size:clamp(21px,5.6vw,25px);line-height:1.3}
- .practice .quiz-card{padding:10px 9px}
- .practice .prompt{font-size:17px;line-height:1.45}
- .practice .equation-box{min-height:72px;margin:8px auto 9px;padding:8px 6px;gap:2px}
- .practice .equation-box .fit-row{padding:3px 0}
- .practice .answer-field input{height:48px}
- .practice .entry-rad{line-height:48px;font-size:40px}
- .practice .inside-answer .sign-toggle{min-height:48px}
- .practice .keynote{font-size:12px;line-height:1.4;margin:5px 0 8px}
- .practice .keypad{gap:5px}
- .practice .keypad button{min-height:44px}
- .practice .toolsrow{margin-top:7px}
- .practice .toolsrow .small-btn{min-height:44px;padding:7px 10px}
- .practice .next{min-height:49px;margin-top:8px;font-size:17px}
- .practice .feedback{margin-top:12px}
- .practice .hint{margin-top:9px;padding:12px}
- .advanced-example>summary,.review-question>summary{min-height:44px;padding:11px 10px;font-size:15px}
- .example-body,.review-body{padding:9px}
-}
-@media(max-width:350px){
- .practice .quiz-card{padding:9px 7px}
- .practice .practice-title{font-size:20px}
- .practice .keypad{gap:4px}
- .practice .keypad button{min-height:44px}
- .practice .equation-box{font-size:23px}
-}
-
-
-/* 수학의 정도 사이트 공통 헤더·가독성. 학습 로직과 별도. */
-.site-integrated .top{min-height:94px}
-.site-integrated .site-nav a{display:flex;align-items:center;min-height:44px;padding:10px 0}
-.site-integrated .unit-back{display:inline-flex;align-items:center;min-height:44px;color:#303030;text-decoration:none;margin:0 0 8px}
-.site-integrated .unit-back:hover{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:640px){
- .site-integrated .top{width:calc(100% - 32px);min-height:0;padding:10px 0;flex-wrap:wrap;gap:6px 10px}
- .site-integrated .site-logo{width:clamp(155px,47vw,205px)}
- .site-integrated .site-nav{gap:14px;margin-left:auto;flex-shrink:0}
- .site-integrated .site-nav a{min-height:44px;padding:6px 0}
-}
-@media(max-width:360px){.site-integrated .top{gap:4px}.site-integrated .site-logo{width:155px}.site-integrated .site-nav{margin-left:0;gap:12px}}
-</style>
-<link rel="stylesheet" href="../typography.css?v=20261225-r6"></head>
-<body class="math-tool">
-<header class="site-header"><div class="top"><a class="brand" id="brand" href="#app" aria-label="학습 홈"><img id="siteLogo" class="site-logo" width="2172" height="724" alt="MATHKONI 수학의 정도(正道)" hidden><span id="brandFallback" class="brand-fallback"><span class="mark">√</span><span><b>수학의 정도(正道)</b><small>수학 한걸음</small></span></span></a><nav id="siteNav" class="site-nav" aria-label="주 메뉴" hidden><a href="../learning.html?v=20261225-r11">학습 도구</a><a href="../progress.html?v=1">학습 현황</a><a href="../philosophy.html?v=20261225-r11">교육 철학</a></nav></div></header><div class="tool-nav-wrap"><nav class="nav" aria-label="학습 메뉴"><button id="homeNav">학습하기</button><button id="noteNav">오답노트</button><button id="recordNav">내 기록</button><button id="helpNav">사용 안내</button></nav></div>
+/* 종합 시험: 기존 학습 도구의 카드·답안 버튼 디자인 재사용 */
+.exam-entry{margin-top:12px}.exam-topic{width:100%;grid-template-columns:44px minmax(0,1fr) auto}.exam-topic:disabled{opacity:.75;cursor:default;transform:none}.exam-topic:disabled:hover{border-color:var(--line);background:#faf9f7}.exam-last{margin-top:8px}.exam-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.exam-nav button:disabled{opacity:.45}.trophy-result{text-align:center}.trophy-result b{font-size:19px}@media(max-width:620px){.exam-topic{grid-template-columns:40px minmax(0,1fr) auto}.exam-nav .secondary{padding:12px 6px;font-size:14px}}
+/* 80점 이상 달성 시 표시하는 단원 트로피 */
+.trophy-icon{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;font-size:26px;line-height:1;background:radial-gradient(circle,#fff8d6,#f8e5a2);border:1px solid #d7aa49;border-radius:10px;color:#86560b;box-shadow:0 0 9px #edc65966}
+.trophy-icon::before,.trophy-icon::after{position:absolute;content:"✦";color:#a96a08;text-shadow:0 0 5px #ffd455;pointer-events:none;line-height:1;animation:trophy-twinkle 2.8s ease-in-out infinite}
+.trophy-icon::before{top:1px;right:1px;font-size:11px}
+.trophy-icon::after{bottom:2px;left:2px;font-size:9px;animation-delay:1.4s}
+@keyframes trophy-twinkle{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.13)}}
+.exam-topic .num.trophy-icon{background:radial-gradient(circle,#fff8d6,#f8e5a2);border:1px solid #d7aa49;color:#86560b;font-size:25px}
+.exam-topic .trophy-status{color:#86560b;font-weight:700}
+.trophy-celebration{display:flex;align-items:center;gap:13px;padding:14px;margin:14px 0;border:1px solid #d9b967;border-radius:10px;background:linear-gradient(120deg,#fffbec,#fff0bf);color:#795110;text-align:left;overflow:hidden}
+.trophy-celebration .trophy-icon{width:54px;height:54px;font-size:34px}
+.trophy-celebration b{display:block;font-size:17px;line-height:1.35}
+.trophy-celebration p{margin:4px 0 0;font-size:13px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.trophy-icon::before,.trophy-icon::after{animation:none;opacity:1}}
+/* 시험 중 학습 메뉴 잠금: 평상시 디자인은 변경하지 않음 */
+.nav button:disabled,.nav button:disabled:hover{background:#f5f4f1;color:#777;cursor:not-allowed}
+.brand[aria-disabled="true"],.site-nav[aria-disabled="true"]{pointer-events:none;cursor:default}
+.exam-lock-notice{margin:8px 0 12px;color:var(--muted);font-size:13px}
+</style><link rel="stylesheet" href="../typography.css?v=20261225-r6"></head><body class="math-tool">
+<header class="site-header"><div class="top"><a class="brand" id="brand" href="#app" aria-label="학습 홈"><img id="siteLogo" class="site-logo" width="2172" height="724" alt="MATHKONI 수학의 정도(正道)" hidden><span id="brandFallback" class="brand-fallback"><span class="mark">√</span><span><b>수학의 정도(正道)</b><small>수학 한걸음</small></span></span></a><nav id="siteNav" class="site-nav" aria-label="주 메뉴" hidden><a href="../learning.html?v=20261225-r11">학습 도구</a><a href="../progress.html?v=5">학습 현황</a><a href="../philosophy.html?v=20261225-r11">교육 철학</a></nav></div></header><div class="tool-nav-wrap"><nav class="nav" aria-label="학습 메뉴"><button id="homeNav">학습하기</button><button id="noteNav">오답노트</button><button id="recordNav">내 기록</button><button id="helpNav">사용 안내</button></nav></div>
 <main id="app"></main><noscript>학습을 시작하려면 브라우저에서 자바스크립트를 허용해주세요.</noscript>
 <script>
-function accessible(s){return String(s).replace(/F\{(\d+)\/(\d+)\}/g,'$2분의 $1').replace(/√\{/g,'제곱근 ').replace(/\}/g,' ').replace(/²/g,'의 제곱').replace(/±/g,'플러스 마이너스 ').replace(/−/g,'마이너스 ')}
+
+'use strict';
+const WEBSITE_LEGACY_KEY='mathkoni-sqrt-multiplication-v1';
+const KEY='math_step_grade3_u1_4_standard_v7', LEGACY_KEY='math_step_grade3_u1_4_unified_v1', VERSION=7, UNIT_ID='grade3-1-4', BACKUP_ID='math-step-grade3-1-4';
+const TOPICS=[
+{id:1,title:'제곱근의 곱셈 원리',example:'예) √3 × √12'},
+{id:2,title:'계수가 있는 제곱근의 곱',example:'예) 2√3 × 3√5'},
+{id:3,title:'제곱인수를 근호 밖으로',example:'예) √72'},
+{id:4,title:'계수를 근호 안으로',example:'예) 3√5'},
+{id:5,title:'분수·소수와 곱셈',example:'예) √0.25 × √8'},
+{id:6,title:'미지수와 근호의 성질',example:'예) √2 × √x = √10'},
+{id:7,title:'도형의 넓이 활용',example:'예) 가로 √3 cm, 세로 √12 cm'},
+{id:8,title:'종합 시험',exam:true}];
+const TYPE_COUNT=TOPICS.filter(t=>!t.exam).length, EXAM_SIZE=TYPE_COUNT*2;
+const CAUSES={sign:'부호 구별',root:'근호의 성질',calc:'계산 확인',condition:'조건 해석',compare:'대소 관계',fraction:'분수·소수 계산',concept:'개념 구별',table:'제곱근표 활용',geometry:'도형과 수직선'};
+const MESSAGES={sign:'음수 부호와 근호 안의 수를 구별해 보세요.',root:'근호 안의 제곱인수를 찾아 간단히 나타내세요.',calc:'주어진 식을 한 단계씩 계산하고 마지막 결과를 확인해요.',condition:'문제의 조건과 구해야 하는 값을 다시 확인해요.',compare:'부호를 먼저 판단하고 같은 부호의 수는 제곱 또는 차를 이용하세요.',fraction:'분자와 분모를 구별하고 약분해요.',concept:'정의에 맞는지 예와 반례로 확인해 보세요.',table:'행과 열의 교점을 읽고 소수점 위치를 확인하세요.',geometry:'길이와 넓이의 관계, 수직선에서 이동 방향을 확인해요.'};
+let randomSource=Math.random;
+const app=document.querySelector('#app'), rand=(a,b)=>a+Math.floor(randomSource()*(b-a+1)), pick=a=>a[rand(0,a.length-1)];
+const shuffle=a=>{let b=[...a];for(let i=b.length-1;i>0;i--){let j=rand(0,i);[b[i],b[j]]=[b[j],b[i]]}return b};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rad=x=>'√{'+x+'}',frac=(n,d)=>'F{'+n+'/'+d+'}',neg=x=>x==='0'?'0':'−'+x,pm=x=>x==='0'?'0':'±'+x,mark=x=>'⟦'+x+'⟧';
+const topic=id=>TOPICS.find(t=>t.id===id)||TOPICS[7],pct=(a,b)=>b?Math.round(a/b*100):0;
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),gcd=(a,b)=>b?gcd(b,a%b):a;
+function accessible(s){
+ const ops={'−':'마이너스','+':'더하기','±':'플러스 마이너스','×':'곱하기','÷':'나누기','=':'같다','<':'작다','>':'크다','≤':'이하','≥':'이상','□':'빈칸',',':'쉼표'};
+ function read(nodes){return nodes.map(n=>{
+  if(n.k==='root')return '제곱근 시작 '+read(n.children)+' 제곱근 끝';
+  if(n.k==='frac')return read(n.d)+'분의 '+read(n.n);
+  if(n.k==='group')return '괄호 열기 '+read(n.children)+' 괄호 닫기';
+  if(n.k==='sq')return read([n.base])+'의 제곱';
+  return ops[n.v]||n.v||'';
+ }).join(' ').replace(/\s+/g,' ').trim()}
+ return read(parseFormula(s))
+}
 // A small, offline formula renderer: native MathML and a complete CSS fallback.
 function parseFormula(source){
  const s=String(source);let i=0;
  function token(){let ch=s[i];if(ch==='√'&&s[i+1]==='{'){i+=2;let children=seq('}');if(s[i]==='}')i++;return {k:'root',children}}
- if(ch==='F'&&s[i+1]==='{'){i+=2;let end=s.indexOf('}',i);if(end===-1)end=s.length;let [n,d]=s.slice(i,end).split('/');i=end+1;return {k:'frac',n:n||'0',d:d||'1'}}
+ if(ch==='F'&&s[i+1]==='{'){i+=2;let start=i,depth=0,split=-1;while(i<s.length){let c=s[i];if(c==='{'||c==='(')depth++;else if(c==='}'||c===')'){if(c==='}'&&depth===0)break;depth--}else if(c==='/'&&depth===0&&split<0)split=i;i++}let n=split<0?s.slice(start,i):s.slice(start,split),d=split<0?'1':s.slice(split+1,i);if(s[i]==='}')i++;return {k:'frac',n:parseFormula(n||'0'),d:parseFormula(d||'1')}}
  if(ch==='('){i++;let children=seq(')');if(s[i]===')')i++;return {k:'group',children}}
  let m=s.slice(i).match(/^\d+(?:\.\d+)?/);if(m){i+=m[0].length;return {k:'num',v:m[0]}}
- i++;return {k:/^[+−±=×÷□]$/.test(ch)?'op':'text',v:ch}}
+ i++;return {k:/^[+−±=×÷□<>≤≥,]$/.test(ch)?'op':/^[a-zA-Z]$/.test(ch)?'var':'text',v:ch}}
  function seq(stop){let a=[];while(i<s.length&&s[i]!==stop){if(s[i]===' '){i++;continue}if(s[i]==='²'&&a.length){i++;a[a.length-1]={k:'sq',base:a[a.length-1]}}else a.push(token())}return a}
  return seq('');
 }
 function renderNodes(nodes,native){
  const each=(n)=>{if(n.k==='num')return native?'<mn>'+esc(n.v)+'</mn>':esc(n.v);
+ if(n.k==='var')return native?'<mi>'+esc(n.v)+'</mi>':'<i>'+esc(n.v)+'</i>';
  if(n.k==='op'||n.k==='text')return native?'<'+(n.k==='op'?'mo':'mtext')+'>'+esc(n.v)+'</'+(n.k==='op'?'mo':'mtext')+'>':'<span>'+esc(n.v)+'</span>';
  if(n.k==='root')return native?'<msqrt><mrow>'+renderNodes(n.children,true)+'</mrow></msqrt>':'<span class="r-fallback"><span class="r-glyph">√</span><span class="r-body">'+renderNodes(n.children,false)+'</span></span>';
- if(n.k==='frac')return native?'<mfrac><mn>'+esc(n.n)+'</mn><mn>'+esc(n.d)+'</mn></mfrac>':'<span class="fraction"><span>'+esc(n.n)+'</span><span>'+esc(n.d)+'</span></span>';
+ if(n.k==='frac')return native?'<mfrac><mrow>'+renderNodes(n.n,true)+'</mrow><mrow>'+renderNodes(n.d,true)+'</mrow></mfrac>':'<span class="fraction"><span>'+renderNodes(n.n,false)+'</span><span>'+renderNodes(n.d,false)+'</span></span>';
  if(n.k==='group')return native?'<mrow><mo>(</mo>'+renderNodes(n.children,true)+'<mo>)</mo></mrow>':'<span class="mgroup">('+renderNodes(n.children,false)+')</span>';
  if(n.k==='sq')return native?'<msup>'+each(n.base)+'<mn>2</mn></msup>':'<span class="power">'+each(n.base)+'<sup>2</sup></span>';
  return ''};
@@ -429,416 +382,723 @@ function formula(s){let n=parseFormula(s);return '<span class="formula" role="ma
 function prose(s){return String(s).split(/(⟦[^⟧]*⟧)/g).map(x=>x.startsWith('⟦')&&x.endsWith('⟧')?formula(x.slice(1,-1)):esc(x)).join('')}
 try{if(typeof CSS!=='undefined'&&CSS.supports('math-style','normal'))document.documentElement.classList.add('has-mathml')}catch(e){}
 
-'use strict';
-const KEY='mathkoni-sqrt-multiplication-v1';
-const LEVELS=['','기초','기본','발전'];
-const STAGES=[
- {id:1,title:'제곱근의 곱셈 원리',desc:'근호 안의 수끼리 곱하기',types:[1,2],example:'√{2}×√{7}=√{14}',points:['a≥0, b≥0이면 ⟦√{a}×√{b}=√{ab}⟧입니다.','근호 안의 수를 먼저 곱한 뒤, 더 간단히 나타낼 수 있는지 확인해요.'],steps:['√{6}×√{3}','=√{18}','=√{3²×2}','=3√{2}']},
- {id:2,title:'근호 밖의 수를 포함한 곱셈',desc:'계수와 근호 안의 수를 따로 계산하기',types:[3,7,8],example:'2√{3}×4√{5}=8√{15}',points:['근호 밖의 수는 밖의 수끼리, 근호 안의 수는 안의 수끼리 곱해요.','음수가 있으면 부호를 먼저 결정하고, 분수 계수는 약분해요.'],steps:['(−2√{3})×3√{6}','=−6√{18}','=−6×3√{2}','=−18√{2}']},
- {id:3,title:'근호 안의 수를 밖으로 꺼내기',desc:'가장 큰 제곱인수를 찾아 간단히 하기',types:[4,5],example:'√{45}=3√{5}',points:['근호 안에서 제곱인수를 찾아 ⟦√{a²×b}=a√{b}⟧ (a≥0, b≥0)로 나타내요.','근호 안에 1보다 큰 제곱인수가 남지 않도록 간단히 해요.'],steps:['√{72}','=√{36×2}','=√{6²×2}','=6√{2}']},
- {id:4,title:'근호 밖의 수를 안으로 넣기',desc:'계수를 제곱해 근호 안에 넣기',types:[6],example:'4√{3}=√{48}',points:['양수 a에 대하여 ⟦a√{b}=√{a²b}⟧입니다.','음수 계수의 마이너스 부호는 근호 밖에 남겨요.'],steps:['−5√{2}','=−√{5²×2}','=−√{50}']},
- {id:5,title:'분수·소수와 부호가 있는 곱셈',desc:'분수와 소수를 정확히 계산하기',types:[9,10,11],example:'√{F{3/4}}×√{12}=3',points:['분수의 근호를 곱할 때 분자와 분모를 따로 계산한 다음 약분해요.','소수는 분수로 바꾸면 정확하게 곱할 수 있어요. 음수 부호도 확인하세요.'],steps:['√{F{2/25}}×√{18}','=√{F{36/25}}','=F{6/5}']},
- {id:6,title:'미지수와 복합 연산',desc:'근호의 성질을 활용하여 조건 해결하기',types:[12,13,14,15,16,17],example:'√{4x}=6',points:['제곱근 식을 간단히 하면서 미지수를 포함한 항을 정리해요.','양의 미지수가 포함된 경우 주어진 양수 조건을 확인해요. 두 변이 음이 아니면 제곱할 수 있어요.'],steps:['√{5x}=10','5x=100','x=20']}
-];
-const TYPES=[
- {id:1,stage:1,level:1,name:'두 제곱근의 곱'},
- {id:2,stage:1,level:1,name:'세 제곱근의 곱'},
- {id:3,stage:2,level:1,name:'계수가 있는 곱'},
- {id:4,stage:3,level:1,name:'제곱인수 빈칸'},
- {id:5,stage:3,level:1,name:'가장 간단한 근호'},
- {id:6,stage:4,level:1,name:'근호 안으로 넣기'},
- {id:7,stage:2,level:2,name:'음수 부호와 곱'},
- {id:8,stage:2,level:2,name:'분수 계수의 곱'},
- {id:9,stage:5,level:2,name:'분수 제곱근의 곱'},
- {id:10,stage:5,level:2,name:'소수 제곱근의 곱'},
- {id:11,stage:5,level:2,name:'복합 곱셈'},
- {id:12,stage:6,level:2,name:'계수의 값 구하기'},
- {id:13,stage:6,level:3,name:'미지수가 포함된 곱'},
- {id:14,stage:6,level:3,name:'근호를 문자로 표현'},
- {id:15,stage:6,level:3,name:'제곱근 등식'},
- {id:16,stage:6,level:3,name:'여러 조건의 활용'},
- {id:17,stage:6,level:3,name:'근호의 배수 관계'}
-];
-const ty=id=>TYPES[id-1], st=id=>STAGES[id-1];
-const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rand(0,a.length-1)];
-function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=rand(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rad=x=>'√{'+x+'}',frac=(n,d)=>'F{'+n+'/'+d+'}',mark=x=>'⟦'+x+'⟧';
-const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a)||1;
-function rat(n,d=1){if(d<0){n=-n;d=-d}let g=gcd(n,d);return {n:n/g,d:d/g}}
-const mul=(a,b)=>rat(a.n*b.n,a.d*b.d);
-const rf=r=>(r.n<0?'−':'')+(r.d===1?Math.abs(r.n):frac(Math.abs(r.n),r.d));
-const eqrat=(a,b)=>a&&b&&a.n===b.n&&a.d===b.d;
-function sf(n){let k=1;for(let x=Math.floor(Math.sqrt(n));x>=2;x--){if(n%(x*x)===0){k=x;break}}return [k,n/(k*k)]}
-function simplify(c,n,d=1){ // c sqrt(n/d), rationalize denominator using sqrt(nd)/d
- if(n===0||c.n===0)return {c:rat(0),b:1};
- let g=gcd(n,d);n/=g;d/=g;let [k,b]=sf(n*d);return {c:mul(c,rat(k,d)),b}
+const SF=[2,3,5,6,7,10,11,13,14,15,17,19,21,22,23];
+const N=n=>String(n).replace(/-/g,'−');
+const R=n=>rad(String(n));
+const M=mark;
+const f=(n,d)=>{if(d<0){n=-n;d=-d}let g=gcd(Math.abs(n),d)||1;n/=g;d/=g;return d===1?N(n):(n<0?'−':'')+frac(Math.abs(n),d)};
+const SQ=n=>Number.isInteger(Math.sqrt(n));
+const nonSquare=(a,b)=>pick(range(a,b).filter(n=>!SQ(n)));
+const nz=(a,b)=>pick(range(a,b).filter(x=>x!==0));
+const signed=(l)=>l>=2?pick([1,-1]):1;
+function reduced(c,n=1,d=1){if(!c||!n)return [0,1,1];if(d<0){c=-c;d=-d}for(let k=Math.floor(Math.sqrt(n));k>=2;k--)if(n%(k*k)===0){c*=k;n/=k*k;break}let g=gcd(Math.abs(c),d)||1;return [c/g,n,d/g]}
+function rv(c,n=1,d=1){let [a,b,z]=reduced(c,n,d),abs=Math.abs(a);if(!a)return '0';const s=b===1?String(abs):(abs===1?'':String(abs))+R(b);return (a<0?'−':'')+(z===1?s:frac(s,z))}
+function rawTerm(c,r=1,d=1){let abs=Math.abs(c),s=r===1?String(abs):(abs===1?'':String(abs))+R(r);return (c<0?'−':'')+(d===1?s:frac(s,d))}
+function sums(terms){const grouped=new Map();for(let [c,r,d=1] of terms){let [a,b,z]=reduced(c,r,d),[u,v]=grouped.get(b)||[0,1];let [p,,q]=reduced(a*v+u*z,1,v*z);grouped.set(b,[p,q])}return [...grouped.entries()].filter(x=>x[1][0]).sort((a,b)=>a[0]-b[0]).map(([r,[c,d]])=>[c,r,d])}
+function sumText(terms,combine=true){let t=combine?sums(terms):terms.filter(x=>x[0]);return t.map(([c,r,d=1],i)=>(i&&c>0?'+':'')+(combine?rv(c,r,d):rawTerm(c,r,d))).join('')||'0'}
+const exprText=(...t)=>sumText(t,false);
+const val=(c,r,d=1)=>c*Math.sqrt(r)/d;
+function Qx(type,level,prompt,expr,correct,other,hint,explain,{textExpr=false,cause='calc',visual=null}={}){
+ correct=String(correct);let choices=[correct,...new Set(other.map(String).filter(x=>x!==correct))].slice(0,4);
+ if(choices.length<2)throw Error('too few answers');
+ if(choices.length===3&&/^−?\d+$/.test(correct)){let n=Number(correct.replace('−','-'));while(choices.length<4){n++;if(!choices.includes(N(n)))choices.push(N(n))}}
+ const reasons=Object.fromEntries(choices.filter(x=>x!==correct).map(x=>[x,cause]));
+ return {type,level,prompt,expr,correct,choices:correct==='O'||correct==='X'?['O','X']:shuffle(choices),reasons,hint,explain,textExpr,visual,key:JSON.stringify([type,prompt,expr,visual])}
 }
-function rootText(v){if(v.b===1||v.c.n===0)return rf(v.c);return (v.c.n===v.c.d?'':v.c.n===-v.c.d?'−':rf(v.c))+rad(v.b)}
-function coeffTerm(c,n){return rootText({c,b:n})}
-function intTerm(n){return String(n).replace('-','−')}
-function decimal(n,digits){let s=String(n).padStart(digits+1,'0');return (s.slice(0,-digits)+'.'+s.slice(-digits)).replace(/0+$/,'').replace(/\.$/,'')}
-const pos=[2,3,5,6,7,10,11,13,14,15];
-function rootExpected(v){return {kind:'root',c:v.c,b:v.b,display:rootText(v)}}
-function numExpected(v){return {kind:'num',v,display:rf(v)}}
-function insideExpected(sign,n){return {kind:'inside',sign,n,display:(sign<0?'−':'')+rad(n)}}
-function choiceExpected(v,others){let all=Array.from(new Set([v,...others]));if(all.length<4)throw Error('choices');return {kind:'choice',display:v,options:shuffle(all.slice(0,4))}}
-function Q(id,prompt,expr,expected,hint,steps,reason){
- let t=ty(id);return {id,stage:t.stage,level:t.level,prompt,expr:Array.isArray(expr)?expr:[expr],expected,hint,steps,reason,key:id+'|'+(Array.isArray(expr)?expr.join('|'):expr)}
+function numQ(t,l,p,e,n,d,h,ex,cause='calc',opts=[],visual=null,textExpr=false){
+ let answer=f(n,d),wrong=[...opts.map(x=>Array.isArray(x)?f(...x):N(x)),f(n+d,d),f(n-d,d),f(-n,d),f(n+2*d,d),f(n-2*d,d)];
+ return Qx(t,l,p,e,answer,wrong,h,ex+' 따라서 '+M(answer)+'입니다.',{textExpr,cause,visual})
 }
-function productQ(id,terms,coef,n,d,hint,reason,combined){
- let v=simplify(coef,n,d),target=rootText(v),product=terms.join('×'),reducedR=rat(n,d);
- // Work the product through rational square root, then simplify.
- let first=coeffTerm(coef,reducedR.d===1?reducedR.n:frac(reducedR.n,reducedR.d));
- let lines=[combined||first,target].filter((x,i,a)=>i===0||x!==a[i-1]);
- return Q(id,'다음 식을 가장 간단히 나타내세요.',product,rootExpected(v),hint,[product,...lines],reason)
+function radQ(t,l,p,e,c,r,d,h,ex,cause='root',opts=[],visual=null,textExpr=false){
+ let [a,b,z]=reduced(c,r,d),answer=rv(a,b,z);let distinct=[...opts.map(x=>Array.isArray(x)?rv(...x):x),rv(-a,b,z),rv(a+z,b,z),rv(a-z,b,z),rv(a+2*z,b,z),rv(a-2*z,b,z)];
+ return Qx(t,l,p,e,answer,distinct,h,ex+' 따라서 '+M(answer)+'입니다.',{textExpr,cause,visual})
 }
-function generate(id){
- let a,b,c,k,m,n,p,q,x,v,coef,sign,u,w,expr;
- switch(id){
- case 1:
-  a=pick(pos);b=pick(pos);return productQ(id,[rad(a),rad(b)],rat(1),a*b,1,'근호 안의 두 수를 곱한 다음 제곱인수를 찾아요.','근호 안의 곱과 제곱인수 확인');
- case 2:
-  a=pick([2,3,5,6]);b=pick([2,3,5,7]);c=pick([2,3,5,11]);return productQ(id,[rad(a),rad(b),rad(c)],rat(1),a*b*c,1,'세 근호 안의 수를 차례대로 곱해요.','세 수의 곱과 제곱인수 확인');
- case 3:
-  a=rand(2,5);b=rand(2,5);m=pick(pos);n=pick(pos);return productQ(id,[coeffTerm(rat(a),m),coeffTerm(rat(b),n)],rat(a*b),m*n,1,'계수끼리, 근호 안의 수끼리 따로 곱해요.','근호 밖의 계수와 근호 안의 수 구분');
- case 4:
-  k=rand(2,9);b=pick(pos);n=k*k*b;
-  if(rand(0,1)===0)return Q(id,'두 빈칸에 공통으로 들어갈 양의 정수를 구하세요.',[rad(n)+'='+rad('□²×'+b),'=□'+rad(b)],numExpected(rat(k)),'근호 안의 수를 '+b+'로 나누어 제곱수를 찾아요.',[rad(n)+'='+rad(k+'²×'+b),String(k)+rad(b),'□='+k],'제곱인수의 제곱근');
-  return Q(id,'두 빈칸에 공통으로 들어갈 자연수를 구하세요.',[rad(n)+'='+rad(k+'²×□'),'='+k+rad('□')],numExpected(rat(b)),'근호 안의 수를 '+k+'²으로 나누어요.',[rad(n)+'='+rad(k+'²×'+b),String(k)+rad(b),'□='+b],'제곱인수로 나누기');
- case 5:
-  k=rand(2,9);b=pick(pos);a=rand(1,5);n=k*k*b;v=simplify(rat(a),n);
-  expr=coeffTerm(rat(a),n);return Q(id,'다음을 a√b 꼴로 가장 간단히 나타내세요. (b는 가장 작은 자연수)',expr,rootExpected(v),'근호 안의 가장 큰 제곱인수는 '+k+'²입니다.',[expr,coeffTerm(rat(a),k+'²×'+b),coeffTerm(rat(a),b)+'×'+k,rootText(v)],'제곱인수를 밖으로 꺼내기');
- case 6:
-  k=rand(2,9);b=pick(pos);sign=pick([1,1,-1]);expr=coeffTerm(rat(sign*k),b);v=insideExpected(sign,k*k*b);
-  return Q(id,'계수의 절댓값을 근호 안으로 넣어 나타내세요. (음수 부호는 밖에 남깁니다.)',expr,v,'계수를 그대로 넣지 말고 제곱해서 넣어요.',[expr,(sign<0?'−':'')+rad(k+'²×'+b),v.display],'계수를 제곱하여 근호 안에 넣기');
- case 7:
-  a=rand(2,5);b=rand(1,4);m=pick(pos);n=pick(pos);sign=pick([-1,1]);return productQ(id,['('+coeffTerm(rat(-a),m)+')','('+coeffTerm(rat(sign*b),n)+')'],rat(-a*sign*b),m*n,1,'먼저 부호를 정한 후 절댓값을 곱해요.','음수 곱셈 부호');
- case 8:
-  a=rand(1,4);b=pick([2,3,4,5].filter(v=>a%v!==0));k=rand(2,5);m=pick(pos);n=pick(pos);coef=rat(a,b);sign=pick([-1,1]);return productQ(id,[coeffTerm(rat(sign*k),m),'('+coeffTerm(coef,n)+')'],mul(rat(sign*k),coef),m*n,1,'계수는 분수로 곱하고 약분해요. 근호 안도 따로 곱해요.','분수 계수 곱셈');
- case 9:
-  a=pick([2,3,5,6,7]);b=pick([2,3,4,5,7]);k=rand(2,6);m=rat(a,b*b);n=k*k*a;
-  return productQ(id,[rad(frac(m.n,m.d)),rad(n)],rat(1),m.n*n,m.d,'분수의 분자끼리, 분모끼리 곱하고 제곱근을 구해요.','근호 안 분수 계산');
- case 10:
-  a=pick([2,3,5,6,7]);k=rand(2,5);m=a*k*k;n=pick([2,3,5]);p=pick([2,4]);q=pick([2,4]); // positive terminating decimals
-  return productQ(id,[rad(decimal(m,p)),rad(decimal(n,q))],rat(1),m*n,10**(p+q),'소수를 분수로 바꾸어 곱한 뒤 제곱근을 간단히 해요.','소수와 분수의 변환');
- case 11:
-  k=rand(2,5);a=pick([2,3,5,7]);b=pick([2,3,5,7]);sign=pick([-1,1]);coef=rat(sign*k);expr=[coeffTerm(coef,a),rad(b),rad(b)].join('×');v=simplify(coef,a*b*b);
-  // Distinct distractors, all in canonical form.
-  return Q(id,'계산 결과로 옳은 것을 고르세요.',expr,choiceExpected(rootText(v),[rootText(simplify(rat(-v.c.n,v.c.d),v.b)),rootText(simplify(coef,a*b)),rootText(simplify(rat(v.c.n+v.c.d,v.c.d),v.b))]),'계수와 근호 안의 세 수를 따로 곱해요.',[expr,coeffTerm(coef,a*b*b),rootText(v)],'세 근호의 곱과 약분');
- case 12:
-  k=rand(2,9);b=pick(pos);a=rand(1,4);return Q(id,'양의 정수 x의 값을 구하세요.',coeffTerm(rat(a),k*k*b)+'=x'+rad(b),numExpected(rat(a*k)),'근호 안의 제곱인수를 먼저 밖으로 꺼내요.',[coeffTerm(rat(a),k*k*b)+'='+coeffTerm(rat(a),k+'²×'+b),coeffTerm(rat(a*k),b)+'=x'+rad(b),'x='+a*k],'근호의 간단한 꼴에서 계수 찾기');
- case 13:
-  a=pick([2,3,5,7]);k=rand(2,6);x=rand(2,9);n=k*k*a;
-  return Q(id,'양의 정수 x의 값을 구하세요.',rad(a+'x')+'×'+rad(n+'x')+'='+a*k*x,numExpected(rat(x)),'근호 안에서 x²과 완전제곱수를 각각 찾아요.',[rad(a*a*k*k+'x²')+'='+a*k*x,a*k+'x='+a*k*x,'x='+x],'미지수의 제곱 및 양수 조건');
- case 14:
-  a=pick([2,3,5]);b=pick([7,11,13]);k=rand(2,4);n=a*a*b*k*k;expr=rad(n);
-  return Q(id,'주어진 a, b를 이용해 다음 근호를 나타내세요.', ['a='+rad(a)+', b='+rad(b),expr],choiceExpected(k+'a²b',[k+'ab²',k+'ab',k+'a²b²']),'제곱인수를 분리해서 √a형과 √b형으로 바꾸어요.',[expr,rad(k+'²×'+a+'²×'+b),k+'×('+rad(a)+')²×'+rad(b),k+'a²b'],'문자로 치환하여 표현');
- case 15:
-  a=pick([2,3,5,6,7]);k=rand(2,8);x=rand(2,12);m=rand(2,9);n=k*k*a+m*x;
-  return Q(id,'등식을 만족시키는 실수 x의 값을 구하세요.',rad(n+'−'+m+'x')+'='+k+rad(a),numExpected(rat(x)),'양변이 음이 아니므로 양변을 제곱해요.',[n+'−'+m+'x='+k+'²×'+a,n+'−'+m+'x='+k*k*a,m+'x='+m*x,'x='+x],'제곱근 등식과 양변 제곱');
- case 16:
-  a=pick([2,3,5,6,7]);c=pick([2,3,5,6,7]);b=pick([2,3,5,6,7].filter(x=>a*c%x===0));k=rand(2,5);m=rand(2,5);n=rand(2,5);v=simplify(rat(1),a*c,b);
-  return Q(id,'양의 유리수 a, b, c가 다음 조건을 만족할 때 √(ac/b)의 값을 가장 간단히 나타내세요.',[rad(k*k*a)+'='+k+rad('a'),rad(m*m*b)+'='+m+rad('b'),rad(n*n*c)+'='+n+rad('c'),rad('ac÷b')],rootExpected(v),'각 등식을 간단히 하여 a, b, c를 먼저 구해요.',['a='+a+', b='+b+', c='+c,rad(frac(a*c,b)),rootText(v)],'세 조건에서 값을 찾아 대입하기');
- case 17:
-  a=pick(pos);b=pick(pos);k=rand(2,6);m=rand(2,6);p=pick([2,3,4,5]);q=pick([2,3,4,5]);u=rat(k,p);w=rat(m,q);v=mul(u,w);
-  return Q(id,'다음 등식이 성립할 때 ab의 값을 구하세요.',[rad(frac(k*k*a,p*p))+'=a'+rad(a),rad(frac(m*m*b,q*q))+'=b'+rad(b),'ab=□'],numExpected(v),'근호 안에서 제곱인수를 분리하여 각각 a와 b를 찾아요.',['a='+rf(u)+', b='+rf(w),'ab='+rf(u)+'×'+rf(w),'ab='+rf(v)],'근호의 배수 관계와 분수의 곱');
- default:throw Error('unknown type '+id)
+function sumQ(t,l,p,e,terms,h,ex,cause='calc',visual=null,textExpr=false){
+ let normalized=sums(terms),r=normalized.find(x=>x[1]>1)?.[1]||1,answer=sumText(terms),wrong=[];
+ for(let change of [-1,1,-2,2])wrong.push(sumText([...terms,[change,r,1]]));
+ if(normalized.length>1)wrong.unshift(sumText(normalized.slice(0,-1)),sumText(normalized.map(([a,b,d],i)=>[i===0?-a:a,b,d])));
+ else if(normalized.length===1){let [a,b,d]=normalized[0];if(a!==0)wrong.unshift(sumText([[-a,b,d]]))}
+ return Qx(t,l,p,e,answer,wrong,h,ex+' 따라서 '+M(answer)+'입니다.',{textExpr,cause,visual})
+}
+function compareQ(t,l,a,b,x,y,h,ex){let rel=Math.abs(x-y)<1e-10?'=':x<y?'<':'>';return Qx(t,l,'□에 알맞은 기호를 고르세요.',a+' □ '+b,rel,['<','=','>'],h,ex+' 따라서 '+M(a+rel+b)+'입니다.',{cause:'compare'})}
+function countQ(t,l,p,e,n,h,ex,cause='concept'){return Qx(t,l,p,e,String(n),range(0,9).filter(x=>x!==n).sort((a,b)=>Math.abs(a-n)-Math.abs(b-n)).map(String),h,ex+' 따라서 '+n+'개입니다.',{textExpr:true,cause})}
+function oxQ(t,l,e,yes,h,ex){return Qx(t,l,'다음 설명이 옳을까요?',e,yes?'O':'X',[yes?'X':'O'],h,ex,{textExpr:true,cause:'concept'})}
+function listQ(t,l,p,items,want,h,ex,cause='concept'){
+ const entries=shuffle(items),labels=entries.map((_,i)=>'①②③④⑤⑥'[i]),correct=labels.filter((_,i)=>entries[i][1]===want).join(', '),ids=labels.map((_,i)=>i),k=entries.filter(x=>x[1]===want).length;
+ const opts=[];function combinations(start,arr){if(arr.length===k){opts.push(arr.map(i=>labels[i]).join(', '));return}for(let i=start;i<ids.length;i++)combinations(i+1,[...arr,i])}combinations(0,[]);
+ return Qx(t,l,p,entries.map((x,i)=>labels[i]+' '+M(x[0])).join('\n'),correct,shuffle(opts),h,ex+' '+entries.map((x,i)=>labels[i]+' '+(x[1]===want?'해당':'해당 없음')).join(' · '),{textExpr:true,cause})
+}
+function orderQ(t,l,items,ascending=true){
+ const arr=shuffle(items),labels=arr.map((_,i)=>'ABCD'[i]),correct=[...arr.keys()].sort((i,j)=>(ascending?1:-1)*(arr[i][1]-arr[j][1])),string=a=>a.map(i=>labels[i]).join(ascending?'<':'>'),answer=string(correct),opts=[];
+ for(let i=0;i<correct.length-1;i++){let copy=[...correct];[copy[i],copy[i+1]]=[copy[i+1],copy[i]];opts.push(string(copy))}opts.push(string([...correct].reverse()));
+ let rel=ascending?'<':'>';
+ return Qx(t,l,'다음 수를 '+(ascending?'작은':'큰')+' 것부터 나열한 것을 고르세요.',arr.map((a,i)=>M(labels[i]+'='+a[0])).join('\n'),answer,opts,'음수, 0, 양수로 구분한 뒤 같은 부호의 수끼리 비교해요.','순서대로 '+M(correct.map(i=>arr[i][0]).join(rel))+'입니다.',{textExpr:true,cause:'compare'})
+}
+function tableQ(t,l,scaled=false,calculator=false){
+ let major=l===1?rand(2,9):rand(10,85),step=major<10?0.01:0.1,rowStep=10*step,dp=major<10?2:1,rowDP=dp-1;
+ const first=major+rand(0,major<10?5:2)*rowStep;
+ const row=rand(0,3),col=rand(0,3);
+ let index=first+row*rowStep+col*step,base=index.toFixed(dp),actual=Number(base),power=scaled?pick([-2,2,...(l===3?[-4,4]:[])]):0,
+ target=(actual*Math.pow(10,power)).toFixed(Math.max(0,dp-power)),tableValue=Number(Math.sqrt(actual).toFixed(3)),answerDp=calculator?3:Math.max(0,3-power/2),answer=(calculator?Math.sqrt(actual):tableValue*Math.pow(10,power/2)).toFixed(answerDp);
+ let delta=Math.pow(10,-answerDp),wrong=[...[-1,1,-2,2].map(j=>(Number(answer)+j*delta).toFixed(answerDp)),(Number(answer)*10).toFixed(answerDp),(Number(answer)/10).toFixed(answerDp)];
+ const visual=calculator?{kind:'calculator'}:{kind:'table',rows:range(0,3).map(i=>({label:(first+i*rowStep).toFixed(rowDP),values:range(0,3).map(j=>Math.sqrt(Number((first+i*rowStep+j*step).toFixed(dp))).toFixed(3))}))};
+ const prompt=calculator?'계산기를 이용해 소수점 아래 셋째 자리까지 반올림한 값을 구하세요.':scaled?'제곱근표와 제곱근의 성질을 이용해 근삿값을 구하세요.':'제곱근표에서 알맞은 근삿값을 찾으세요.';
+ const explain=calculator?'계산기에 '+M(base)+'을 입력하고 √를 눌러 나온 수를 반올림하면 '+M(answer)+'입니다.':'표에서 '+M(base)+'의 양의 제곱근은 약 '+M(tableValue.toFixed(3))+'입니다.'+(scaled?' 소수점 이동으로 '+M(R(target)+'≈'+answer)+'입니다.':' 따라서 '+M(R(base)+'≈'+answer)+'입니다.');
+ return Qx(t,l,prompt,R(target),answer,scaled?shuffle(wrong):wrong,calculator?'아래 계산기에 수를 직접 입력하고 제곱근을 계산해 보세요.':scaled?'표에 있는 수에 100 또는 0.01 등을 곱한 형태로 바꾸고 제곱근을 구해요.':'가로 행과 세로 열이 만나는 칸을 읽어요.',explain,{cause:'table',visual})
+}
+function unit4(t,l){
+ let r=pick(SF.slice(0,l===1?7:SF.length)),s=pick(SF),a=rand(2,l===1?5:9),b=rand(2,l===1?5:8),sg=signed(l),sg2=signed(l),p='다음 식을 가장 간단한 꼴로 나타내세요.';
+ if(t===1){let x=l===1?rand(2,12):rand(2,30),y=l===1?rand(2,12):rand(2,30),z=l===3?rand(2,9):1,e=R(x)+'×'+R(y)+(z===1?'':'×'+R(z));return radQ(t,l,p,e,1,x*y*z,1,'근호 안의 수끼리 곱한 뒤 제곱인수를 꺼내세요.',M(e+'='+R(x*y*z))+'입니다.','root',[[1,x+y+z-1,1],[x*y*z,1,1]])}
+ if(t===2){let c=l===3?rand(2,4):1,e='('+rawTerm(sg*a,r,c)+')×('+rawTerm(sg2*b,s)+')';return radQ(t,l,p,e,sg*sg2*a*b,r*s,c,'계수는 계수끼리, 근호 안의 수는 근호 안의 수끼리 곱해요.',M(e+'='+rv(sg*sg2*a*b,1,c)+'×'+R(r*s))+'입니다.','calc',[[sg*sg2*(a+b),r*s,c],[-sg*sg2*a*b,r*s,c]])}
+ if(t===3){let n=a*a*r,e=(sg<0?'−':'')+R(n);if(l>=2&&rand(0,1))return numQ(t,l,'□에 알맞은 양수를 구하세요.',R(n)+'=□'+R(r),a,1,'제곱인수를 찾으세요.',M(n+'='+a+'²×'+r)+'입니다.','root',[a*a,r]);return radQ(t,l,p,e,sg*a,r,1,'근호 안에서 가장 큰 제곱인수를 찾아요.',M(n+'='+a+'²×'+r)+'이므로 '+M(R(n)+'='+rv(a,r))+'입니다.','root',[[sg*a*a,r,1],[sg,a*a*r,1],[sg,r,1]].filter(x=>rv(...x)!==rv(sg*a,r)))}
+ if(t===4){if(l>=2&&rand(0,1)){let d=pick([2,3,5,7].filter(x=>x!==a)),x=sg*a,e=rawTerm(x,r,d),n=a*a*r,answer=(x<0?'−':'')+R(f(n,d*d));return Qx(t,l,'근호 밖의 수를 근호 안으로 넣으세요.',e,answer,[(x<0?'−':'')+R(frac(n,d)),(x<0?'−':'')+R(frac(a*r,d*d)),(x>0?'−':'')+R(frac(n,d*d))],'계수의 절댓값을 제곱하고 음수 부호는 근호 밖에 남겨요.',M(e+'='+answer)+'입니다.',{cause:'root'})}let x=sg*a,n=a*a*r,e=rawTerm(x,r),answer=(x<0?'−':'')+R(n);return Qx(t,l,'계수를 근호 안으로 넣어 나타내세요.',e,answer,[(x<0?'−':'')+R(a*r),(x<0?'−':'')+R(a+a+r),(x>0?'−':'')+R(n),(x<0?'−':'')+R(a*a+r)].filter(v=>v!==answer),'양의 계수를 제곱해 근호 안에 넣고 음수 부호는 밖에 남겨요.',M(e+'='+answer)+'입니다.',{cause:'root'})}
+ if(t===5){let d=pick([2,4,5,10]),e=l===1?R(frac(a*a*r,d*d))+'×'+R(r):l===2?R((a*a*r/100).toFixed(2))+'×'+R(s):R(frac(a*a*r,d*d))+'×'+(sg<0?'(−'+R(s)+')':R(s))+'×'+R(b);let c=l===1?a*r:l===2?a:sg*a,radicand=l===1?1:l===2?r*s:r*s*b,den=l===1?d:l===2?10:d;return radQ(t,l,p,e,c,radicand,den,'소수는 분수로 바꾸고 제곱근의 곱셈을 적용해요.',M(e+'='+rv(c,radicand,den))+'로 정리됩니다.','fraction',[[c,radicand,den*den],[c,1,den]])}
+ if(t===6){if(l===3&&rand(1,4)===1){let e=M('x='+R(r))+', '+M('y='+R(s))+'일 때 '+M(R(a*a*r*s)),ans=a+'xy';return Qx(t,l,'주어진 식을 x, y로 나타낸 것을 고르세요.',e,ans,[(a*a)+'xy',a+'x+y',a+'x²y',a+'xy²'],'제곱인수와 나머지 제곱근의 곱으로 나누세요.',M(R(a*a*r*s)+'='+a+R(r)+'×'+R(s)+'='+ans)+'입니다.',{textExpr:true,cause:'condition'})}if(l>=2&&rand(1,3)===1){let e=M(rawTerm(a,r)+'='+R('x'))+', '+M(R(b*b*s)+'=y'+R(s))+'일 때';return numQ(t,l,'두 양수 x, y에 대하여 x−y의 값을 구하세요.',e,a*a*r-b,1,'첫 번째 등식에서는 계수를 근호 안으로, 두 번째는 제곱인수를 밖으로 꺼내세요.',M('x='+a*a*r+', y='+b)+'입니다.','condition',[a*r-b,a*a*r-b*b],null,true)}if(l===1||rand(0,1)){let x=rand(2,14),e=R(a*a)+'×'+R(x+'□')+'='+rawTerm(a,x*r); // replace with natural unknown with unique solution
+ e=R(a*a)+'×'+R('x')+'='+rawTerm(a,r);return numQ(t,l,'등식이 성립할 때 양수 x의 값을 구하세요.',e,r,1,'양변을 '+a+'로 나눈 후 제곱해요.',M(R('x')+'='+R(r))+'이므로 '+M('x='+r)+'입니다.','condition',[a*r,r*r,a])}
+ let e=R(a*a+'x')+'×'+R(b*b+'y'),c=a*b,answer=c+R('xy');return Qx(t,l,'두 양수 x, y에 대해 다음 식을 간단히 하세요.',e,answer,[(a+b)+R('xy'),c+'xy',c+R('x+y'),(c+1)+R('xy')],'제곱인수를 꺼내고 두 근호를 곱해요.',M(R(a*a+'x')+'='+a+R('x'))+', '+M(R(b*b+'y')+'='+b+R('y'))+'이므로 '+M(answer)+'입니다.',{cause:'condition'})}
+ let u=a*a*r,v=b*b*(l===1?r:s),e='두 정사각형의 넓이가 각각 '+M(u+'cm²')+', '+M(v+'cm²')+'입니다. 두 정사각형의 한 변을 각각 가로, 세로로 하는 직사각형을 만들었습니다.';return radQ(t,l,'직사각형의 넓이를 구하세요. (cm²)',e,1,u*v,1,'각 정사각형의 한 변은 넓이의 양의 제곱근이고 직사각형의 넓이는 가로×세로입니다.',M(R(u)+'×'+R(v)+'='+R(u*v))+'입니다.','geometry',[[1,u+v,1],[u*v,1,1]],{kind:'rectangle',u,v},true)
+}
+
+
+function seeded(seed){let x=seed>>>0;return ()=>{x=(x+0x6D2B79F5)>>>0;let t=x;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
+function legacyFromSeed(type,level,seed){
+ const old=randomSource;randomSource=seeded(seed);try{return {...unit4(type,level),seed}}finally{randomSource=old}
+}
+
+// Numeric equality for radical/fraction options, including equivalent forms.
+function valueKey(s){
+ try{
+  function value(nodes){
+   let result=1,sign=1,seen=false;
+   for(const n of nodes){
+    if(n.k==='op'&&n.v==='−'&&!seen){sign=-1;continue}
+    let x;
+    if(n.k==='num')x=Number(n.v);
+    else if(n.k==='root')x=Math.sqrt(value(n.children));
+    else if(n.k==='frac')x=value(n.n)/value(n.d);
+    else if(n.k==='group')x=value(n.children);
+    else if(n.k==='sq')x=value([n.base])**2;
+    else throw Error();
+    if(!Number.isFinite(x))throw Error();
+    result*=x;seen=true;
+   }
+   if(!seen)throw Error();
+   return sign*result;
+  }
+  const v=value(parseFormula(s)); return 'n:'+String(Math.round(v*1e9)/1e9);
+ }catch(e){return 'text:'+s}
+}
+function choicesFor(correct,items){
+ let seen=new Set([valueKey(correct)]),selected=[correct],reasons={};
+ for(const [x,c] of [...items,...shuffle(range(1,20)).map(v=>[String(v),'calc'])]){
+  let v=String(x),k=valueKey(v);
+  if(seen.has(k))continue;
+  seen.add(k);selected.push(v);reasons[v]=c;
+  if(selected.length===4)break;
+ }
+ return {choices:shuffle(selected),reasons};
+}
+function Q(type,prompt,expr,correct,items,hint,explain,textExpr=false){
+ correct=String(correct);
+ return {type,level:1,prompt,expr,correct,...choicesFor(correct,items),hint,explain,textExpr,ox:false,key:type+'|'+prompt+'|'+expr};
+}
+const pair=(v,c)=>[String(v),c];
+const simpleSF=[2,3,5,6,7];
+const signedInt=(n)=>Math.random()<.25?-n:n;
+function shortQ(t,p,e,c,r,d,h,ex,cause,others=[],textExpr=false){
+ const ans=rv(c,r,d);
+ return Q(t,p,e,ans,[...others.map(x=>pair(x,cause)),pair(rv(-c,r,d),'sign'),pair(rv(c+d,r,d),'calc'),pair(rv(c-d,r,d),'calc'),pair(rv(c+2*d,r,d),'calc')],h,ex+' 따라서 '+M(ans)+'입니다.',textExpr);
+}
+function generate(t){
+ const p='다음 식을 가장 간단한 꼴로 나타내세요.',a=rand(2,5),b=rand(2,5),r=pick(simpleSF),z=pick(simpleSF),sg=rand(1,4)===1?-1:1;
+ if(t===1){
+  const x=rand(2,12),y=rand(x,12),e=R(x)+'×'+R(y);
+  return shortQ(t,p,e,1,x*y,1,'근호 안의 수를 곱한 뒤 제곱인수를 근호 밖으로 꺼내세요.',M(e+'='+R(x*y))+'입니다.','root',[R(x+y),String(x*y)]);
+ }
+ if(t===2){
+  const x=sg*a,y=b,e=(x<0?'('+rawTerm(x,r)+')':rawTerm(x,r))+'×'+rawTerm(y,z);
+  return shortQ(t,p,e,x*y,r*z,1,'계수끼리 곱하고, 근호 안의 수끼리 곱하세요.',M(e+'='+N(x*y)+R(r*z))+'입니다.','calc',[rv(x+y,r*z),rv(x*y,r+z)]);
+ }
+ if(t===3){
+  const k=rand(2,6),n=k*k*r,e=(sg<0?'−':'')+R(n);
+  return shortQ(t,p,e,sg*k,r,1,'근호 안의 수를 제곱수와 나머지 수의 곱으로 나타내세요.',M(n+'='+k+'²×'+r)+'이므로 '+M(e+'='+(sg<0?'−':'')+k+R(r))+'입니다.','root',[rv(sg*k*k,r),rv(sg,r)]);
+ }
+ if(t===4){
+  const x=sg*a,n=a*a*r,e=rawTerm(x,r),ans=(x<0?'−':'')+R(n);
+  return Q(t,'계수를 근호 안으로 넣어 나타내세요.',e,ans,[pair((x<0?'−':'')+R(a*r),'root'),pair((x<0?'':'−')+R(n),'sign'),pair((x<0?'−':'')+R(a*a+r),'root'),pair((x<0?'−':'')+R(n+r),'calc')],'계수의 절댓값을 제곱해 근호 안에 넣어요. 음수 부호는 밖에 남겨요.',M(e+'='+(x<0?'−':'')+R(a+'²×'+r)+'='+ans)+'입니다.');
+ }
+ if(t===5){
+  const d=pick([2,3,4,5]),x=rand(1,3),y=rand(2,5);
+  if(rand(0,1)===0){
+   const e=R(frac(x*x,d*d))+'×'+R(y);
+   return shortQ(t,p,e,x,y,d,'완전제곱수인 분자와 분모의 제곱근을 먼저 구하세요.',M(R(frac(x*x,d*d))+'='+f(x,d))+'이므로 '+M(e+'='+f(x,d)+'×'+R(y))+'입니다.','fraction',[rv(x,y,d*d),rv(x,y*d)]);
+  }
+  const k=rand(1,9),dec=(k*k/100).toFixed(2),e=R(dec)+'×'+R(y);
+  return shortQ(t,p,e,k,y,10,'소수의 제곱근을 먼저 구한 뒤 곱하세요.',M(R(dec)+'='+(k/10).toFixed(1))+'이므로 '+M(e+'='+(k/10).toFixed(1)+'×'+R(y))+'입니다.','fraction',[rv(k,y,100),rv(k*k,y,10)]);
+ }
+ if(t===6){
+  const m=rand(2,9),x=rand(2,9),e=R(m)+'×'+R('x')+'='+R(m*x);
+  return Q(t,'등식이 성립할 때 양수 x의 값을 구하세요.',e,String(x),[pair(m*x,'condition'),pair(x+m,'calc'),pair(x*x,'root'),pair(x+1,'calc')],'근호 안의 수끼리 곱하면 '+M(R(m+'x'))+'가 돼요.',M(R(m)+'×'+R('x')+'='+R(m+'x'))+'이므로 '+M(m+'x='+m*x+', x='+x)+'입니다.');
+ }
+ if(t===7){
+  const x=rand(2,10),y=rand(x,12),e='가로 '+M(R(x)+' cm')+', 세로 '+M(R(y)+' cm')+'인 직사각형';
+  return shortQ(t,'직사각형의 넓이를 구하세요. (cm²)',e,1,x*y,1,'직사각형의 넓이는 가로와 세로의 곱이에요.',M(R(x)+'×'+R(y)+'='+R(x*y))+'입니다.','geometry',[R(x+y),String(x+y)],true);
+ }
+ throw Error('Unknown type');
+}
+function checkDefault(){return {rounds:0,best:0,last:0,streak:0,mastered:false}}
+function cleanChecks(obj){let out={};for(let level of [1,2,3]){let x=obj?.[level];if(!x||typeof x!=='object')continue;let c=checkDefault();c.rounds=countInt(x.rounds);c.best=Math.min(100,countInt(x.best));c.last=Math.min(100,countInt(x.last));c.streak=Math.min(2,c.rounds,countInt(x.streak));c.mastered=!!(x.mastered&&c.rounds>=2&&c.best>=90);if(c.streak===2)c.mastered=true;out[level]=c}return out}
+function statDefault(){return {attempt:0,correct:0,best:0,rounds:0,rounds10:0,best10:0,level:1,run:0,errors:{},checks:{},checkAttempt:0,checkCorrect:0}}
+const countInt=(n,max=100000000)=>Number.isInteger(n)&&n>=0&&n<=max?n:0;
+function cleanErrors(e){let out={};for(let k of Object.keys(CAUSES)){let n=countInt(e?.[k]);if(n)out[k]=n}return out}
+function cleanStats(obj){let out={};for(let t of TOPICS){let x=obj?.[t.id];if(!x||typeof x!=='object')continue;let s=statDefault();s.attempt=countInt(x.attempt);s.correct=Math.min(s.attempt,countInt(x.correct));s.checkAttempt=Math.min(s.attempt,countInt(x.checkAttempt));s.checkCorrect=Math.min(s.correct,s.checkAttempt,countInt(x.checkCorrect));s.best=Math.min(100,countInt(x.best));s.rounds=countInt(x.rounds);s.rounds10=Math.min(s.rounds,countInt(x.rounds10));s.best10=s.rounds10?Math.min(100,countInt(x.best10)):0;s.level=[1,2,3].includes(x.level)?x.level:1;s.run=Number.isInteger(x.run)&&x.run>=-2&&x.run<=3?x.run:0;s.errors=cleanErrors(x.errors);s.checks=cleanChecks(x.checks);if(!feasibleTenRounds(s,s.rounds10,s.best10)){s.rounds10=0;s.best10=0;s.checks={}}out[t.id]=s}return out}
+function blankExamRecord(){return {unitId:UNIT_ID,attempts:0,bestCorrect:0,lastCorrect:0}}
+function cleanExamRecord(x){
+ let r=blankExamRecord();if(!x||x.unitId!==UNIT_ID)return r;
+ r.attempts=countInt(x.attempts);if(!r.attempts)return r;
+ r.bestCorrect=Math.min(EXAM_SIZE,countInt(x.bestCorrect));r.lastCorrect=Math.min(r.bestCorrect,countInt(x.lastCorrect));
+ return r;
+}
+const blank=()=>({version:VERSION,mode:10,difficulty:1,learning:'practice',stats:{},notebook:{},session:null,exam:null,examRecord:blankExamRecord(),legacyWebsiteHandled:false,legacyWebsite:null});
+function questionSnapshot(q){
+ if(!q||!range(1,TYPE_COUNT).includes(q.type)||![1,2,3].includes(q.level)||typeof q.prompt!=='string'||typeof q.expr!=='string'||typeof q.correct!=='string'||typeof q.hint!=='string'||typeof q.explain!=='string'||!Array.isArray(q.choices)||q.choices.length<2||q.choices.length>4||!q.choices.every(v=>typeof v==='string'&&v.length<=300)||new Set(q.choices.map(valueKey)).size!==q.choices.length||!q.choices.includes(q.correct))return null;
+ if(q.prompt.length>300||q.expr.length>1600||q.hint.length>1800||q.explain.length>3000)return null;
+ for(let x of [q.expr,q.correct,q.hint,q.explain,...q.choices]){if((x.match(/[{}()]/g)||[]).length>100)return null}
+ // Original version-4 question snapshots are accepted only when their seed reproduces the mathematical content.
+ if(Number.isInteger(q.seed)){
+  try{const e=legacyFromSeed(q.type,q.level,q.seed);
+   if(!['prompt','expr','correct','hint','explain','textExpr'].every(k=>q[k]===e[k])||JSON.stringify([...q.choices].sort())!==JSON.stringify([...e.choices].sort()))return null;
+  }catch(e){return null}
+ }
+ const reasons={};for(let v of q.choices){if(v!==q.correct&&Object.hasOwn(CAUSES,q.reasons?.[v]))reasons[v]=q.reasons[v]}
+ return {type:q.type,level:q.level,prompt:q.prompt,expr:q.expr,correct:q.correct,choices:[...q.choices],reasons,hint:q.hint,explain:q.explain,textExpr:!!q.textExpr,ox:false,key:q.type+'|'+q.prompt+'|'+q.expr};
+}
+function examDistributionOK(qs){return qs.length===EXAM_SIZE&&range(1,TYPE_COUNT).every(t=>qs.filter(q=>q.type===t).length===2)}
+function cleanLocalExam(raw){
+ if(!raw||typeof raw.id!=='string'||!raw.id||raw.id.length>180||!Array.isArray(raw.questions)||raw.questions.length!==EXAM_SIZE||!Array.isArray(raw.answers)||raw.answers.length!==EXAM_SIZE)return null;
+ let ids=new Set(),keys=new Set(),qs=[];
+ for(let q of raw.questions){
+  let snap=questionSnapshot(q);if(!snap||snap.level!==1||typeof q.id!=='string'||!q.id||q.id.length>180||ids.has(q.id)||keys.has(snap.key))return null;
+  ids.add(q.id);keys.add(snap.key);qs.push({...snap,id:q.id});
+ }
+ if(!examDistributionOK(qs)||!raw.answers.every((v,i)=>v===null||qs[i].choices.includes(v)))return null;
+ if(raw.finished&&raw.answers.some(v=>v===null))return null;
+ let n=raw.finished?qs.filter((q,i)=>q.correct===raw.answers[i]).length:0;
+ return {id:raw.id,questions:qs,answers:[...raw.answers],index:Math.min(EXAM_SIZE-1,countInt(raw.index)),finished:!!raw.finished,scoreCount:n,startedAt:Number.isFinite(raw.startedAt)?raw.startedAt:0,finishedAt:Number.isFinite(raw.finishedAt)?raw.finishedAt:null};
+}
+function noteKey(q){return JSON.stringify([q.type,q.prompt,q.expr,q.correct])}
+function cleanNotebook(obj){
+ let out={};if(!obj||typeof obj!=='object')return out;
+ for(let raw of Object.values(obj)){let q=questionSnapshot(raw?.q);if(!q||!q.choices.includes(raw.lastSelected)||raw.lastSelected===q.correct)continue;
+ let key=noteKey(q),wrongCount=Math.max(1,countInt(raw.wrongCount)),reviewStreak=Math.min(2,countInt(raw.reviewStreak)),updated=Number.isFinite(raw.updated)&&raw.updated>=0?raw.updated:0;
+ out[key]={q,lastSelected:raw.lastSelected,wrongCount,reviewStreak,updated,lastSource:raw.lastSource==='check'?'check':raw.lastSource==='exam'?'exam':raw.lastSource==='notebook'?'notebook':'practice'};}
+ return out;
+}
+function recordWrong(q,selected,source='practice'){
+ let snap=questionSnapshot(q);if(!snap||!snap.choices.includes(selected)||selected===snap.correct)return null;
+ let key=noteKey(snap),prior=data.notebook[key];
+ data.notebook[key]={q:snap,lastSelected:selected,wrongCount:(prior?.wrongCount||0)+1,reviewStreak:0,updated:Date.now(),lastSource:source};return key;
+}
+function noteResolved(n){return n.reviewStreak>=2}
+function noteCount(){return Object.values(data.notebook).filter(n=>!noteResolved(n)).length}
+function captureAssessmentNotes(s){
+ if(!s?.assessment||s.notesCaptured)return;
+ for(let m of s.mistakes||[])recordWrong(m.q,m.selected,'check');
+ s.notesCaptured=true;
+}
+
+function validWebsiteArchive(a){
+ if(a===null||a===undefined)return true;
+ if(!a||typeof a!=='object'||a.sourceKey!==WEBSITE_LEGACY_KEY||typeof a.raw!=='string'||a.raw.length>1500000||!Number.isSafeInteger(a.importedAttempts)||a.importedAttempts<0||a.importedAttempts>100000000)return false;
+ try{const x=JSON.parse(a.raw);return !!(x&&typeof x==='object'&&!Array.isArray(x)&&x.v===1)}catch(e){return false}
+}
+function loadWebsiteFields(o){
+ data.legacyWebsiteHandled=o.legacyWebsiteHandled===true;
+ if(o.legacyWebsite&&validWebsiteArchive(o.legacyWebsite)){data.legacyWebsite=o.legacyWebsite;data.legacyWebsiteHandled=true}
+}
+let websiteArchivePending=null,websiteArchiveWarning='';
+function migrateWebsiteRecords(){
+ if(data.legacyWebsiteHandled||storageBlocked)return;
+ try{
+  const raw=localStorage.getItem(WEBSITE_LEGACY_KEY);if(raw===null)return;
+  const a={sourceKey:WEBSITE_LEGACY_KEY,raw,importedAttempts:0};
+  if(!validWebsiteArchive(a)){websiteArchivePending=raw;websiteArchiveWarning='이전 홈페이지 기록의 형식 또는 용량이 달라 자동 이전하지 않았어요. 원본은 그대로 남아 있으며 별도로 다운로드할 수 있어요.';return}
+  const x=JSON.parse(raw),merged={};
+  const add=(t,n,c)=>{if(!Number.isSafeInteger(n)||!Number.isSafeInteger(c)||n<0||n>100000000||c<0||c>n)return;const z=merged[t]||{attempt:0,correct:0};if(z.attempt+n<=100000000){z.attempt+=n;z.correct+=c;merged[t]=z}};
+  const m={1:1,2:1,3:2,7:2,8:2,4:3,5:3,6:4,9:5,10:5,12:6,13:6,15:6};for(const [k,t] of Object.entries(m)){const y=x.typeStats?.[k];if(y)add(t,y.attempt,y.correct)}
+  // Do not count the same history twice if this type already has a new record.
+  const prior=JSON.stringify(data.stats);
+  for(const [id,z] of Object.entries(merged)){if(!z.attempt||data.stats[id]?.attempt>0||a.importedAttempts+z.attempt>100000000)continue;const st=mutableStat(id);st.attempt=z.attempt;st.correct=z.correct;a.importedAttempts+=z.attempt}
+  data.legacyWebsite=a;data.legacyWebsiteHandled=true;
+  if(!save()){data.stats=JSON.parse(prior);data.legacyWebsite=null;data.legacyWebsiteHandled=false;websiteArchivePending=raw;websiteArchiveWarning='저장 공간 또는 저장 권한 때문에 이전 기록을 합치지 못했어요. 기존 기록은 남아 있으니 원본을 다운로드하세요.'}
+ }catch(e){websiteArchiveWarning='이전 홈페이지 저장소를 읽지 못했어요. 기존 기록에는 변경을 가하지 않았어요.'}
+}
+function websiteArchiveMarkup(){
+ const a=data.legacyWebsite;
+ if(!a&&!websiteArchivePending&&!websiteArchiveWarning)return '';
+ return '<p class="small muted">'+(a?'이전 홈페이지 기록 보관 완료 · 호환되는 누적 풀이 '+a.importedAttempts+'문제 반영. 이전 시험·숙달·오답·기존 유형 기록은 원본에 보관하며 새 시험 응시 자격에는 반영하지 않아요. 이미 새 기록이 있는 유형은 중복 합산하지 않았어요.':esc(websiteArchiveWarning))+'</p>'+((a||websiteArchivePending)?'<button class="secondary full" id="oldRecordExport">이전 홈페이지 기록 원본 다운로드</button>':'')
+}
+function bindWebsiteArchive(){
+ const b=document.querySelector('#oldRecordExport');if(b)b.onclick=()=>{if(examNavigationLocked())return;const raw=data.legacyWebsite?.raw??websiteArchivePending;if(typeof raw!=='string')return;const url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='수학의정도_'+UNIT_ID+'_이전홈페이지_기록.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+}
+function restoreWebsiteFields(o){data.legacyWebsiteHandled=true;data.legacyWebsite=o.legacyWebsite??null;websiteArchivePending=null;websiteArchiveWarning=''}
+function feasibleTenRounds(s,r,b){
+ if(!Number.isSafeInteger(r)||r<0||!Number.isSafeInteger(b)||b<0||b>100)return false;
+ if(r===0)return b===0;
+ if(b%10!==0||r>Math.floor(s.attempt/10))return false;
+ const best=b/10;
+ return s.correct>=best&&s.attempt-s.correct>=r*(10-best);
+}
+
+let data=blank(),storageOK=true,migrationNote=false,lastStorage=null,storageKnown=false,storageBlocked='';
+function validSession(s){return !!(s&&[1,2,3,4,5,6,7,8].includes(s.topic)&&([0,10,20].includes(s.limit)||s.notebookReview&&Number.isInteger(s.limit)&&s.limit>=1&&s.limit<=10)&&[0,1,2,3].includes(s.difficulty)&&Number.isInteger(s.attempt)&&s.attempt>=0&&Number.isInteger(s.correct)&&s.correct>=0&&s.correct<=s.attempt&&s.counts&&s.errors&&s.wrong&&Array.isArray(s.seen)&&Array.isArray(s.reviewTypes)&&s.q&&[1,2,3,4,5,6,7].includes(s.q.type)&&[1,2,3].includes(s.q.level)&&Array.isArray(s.q.choices)&&s.q.choices.includes(s.q.correct)&&(s.selected===null||s.q.choices.includes(s.selected))&&(!s.assessment||s.draft==null||s.q.choices.includes(s.draft)))}
+function resumablePractice(s){
+ if(!validSession(s)||s.assessment||s.difficulty!==1||s.attempt>s.limit)return false;
+ if(s.finished&&s.attempt!==s.limit)return false;
+ if(s.notebookReview)return Array.isArray(s.noteIds)&&s.noteIds.length===s.limit&&s.noteIds.every(k=>Object.hasOwn(data.notebook,k));
+ return s.limit===10&&s.topic>=1&&s.topic<=TYPE_COUNT;
+}
+try{
+ lastStorage=localStorage.getItem(KEY);storageKnown=true;
+ const legacyRaw=lastStorage===null?localStorage.getItem(LEGACY_KEY):null;
+ const raw=lastStorage??legacyRaw,loaded=JSON.parse(raw||'null');
+ if(raw!==null&&(!loaded||![4,VERSION].includes(loaded.version)||!loaded.stats||typeof loaded.stats!=='object'||Array.isArray(loaded.stats))){storageBlocked='invalid';storageOK=false}
+ else if(loaded){
+  data.stats=cleanStats(loaded.stats);loadWebsiteFields(loaded);data.notebook=cleanNotebook(loaded.notebook);data.examRecord=cleanExamRecord(loaded.examRecord);
+  if(lastStorage!==null&&loaded.version===VERSION){
+   data.exam=cleanLocalExam(loaded.exam);
+   if(resumablePractice(loaded.session)&&questionSnapshot(loaded.session.q))data.session=loaded.session;
+   if(Object.keys(data.notebook).length!==Object.keys(loaded.notebook||{}).length){storageBlocked='invalid';storageOK=false;}
+  }else migrationNote=true;
+ }
+}catch(e){storageOK=false;if(storageKnown)storageBlocked='invalid'}
+function save(force=false){
+ try{const current=localStorage.getItem(KEY);
+  if(!force&&(storageBlocked||(!storageKnown&&current!==null)||(storageKnown&&current!==lastStorage))){if(!storageBlocked)storageBlocked='external';storageOK=false;return false}
+  let raw=JSON.stringify(data);localStorage.setItem(KEY,raw);lastStorage=raw;storageKnown=true;storageOK=true;storageBlocked='';return true
+ }catch(e){storageOK=false;return false}
+}
+if(migrationNote)save();
+function stat(id){return data.stats[id]||statDefault()}
+function mutableStat(id){if(!data.stats[id])data.stats[id]=statDefault();return data.stats[id]}
+function checkRecord(id){return stat(id).checks?.[1]||checkDefault()}
+function currentlyMastered(c){return !!(c.mastered&&c.streak>=2&&c.last>=90)}
+function isMastered(id){return currentlyMastered(checkRecord(id))}
+function masteryText(id){let c=checkRecord(id);return currentlyMastered(c)?'숙달 확인':c.mastered?'이전 숙달 · 재확인 '+c.streak+'/2회':c.rounds?'90점 이상 연속 '+c.streak+'/2회':'아직 확인 전'}
+function logAssessmentAttempts(s){
+ if(!s?.assessment)return;captureAssessmentNotes(s);if(s.assessmentStatsLogged)return;
+ for(let a of s.assessed||[]){if(![1,2,3,4,5,6,7].includes(a.type))continue;let st=mutableStat(a.type);st.attempt++;st.checkAttempt++;if(a.right){st.correct++;st.checkCorrect++}else{let cause=CAUSES[a.cause]?a.cause:'calc';st.errors[cause]=(st.errors[cause]||0)+1}
+ if(s.topic===8){let mix=mutableStat(8);mix.attempt++;mix.checkAttempt++;if(a.right){mix.correct++;mix.checkCorrect++}}}
+ s.assessmentStatsLogged=true;
+}
+function logCheck(s){
+ if(!s.assessment||s.attempt!==s.limit||s.logged||s.limit!==10)return;
+ let st=mutableStat(s.topic),c=st.checks[s.difficulty]||checkDefault(),score=pct(s.correct,s.attempt);
+ c.rounds++;c.last=score;c.best=Math.max(c.best,score);c.streak=score>=90?Math.min(2,c.streak+1):0;if(c.streak>=2)c.mastered=true;st.checks[s.difficulty]=c;s.logged=true;
+}
+let page='home';
+const getSession=()=>data.session;
+function setNav(){
+ const locked=examNavigationLocked();
+ const states={homeNav:page!=='record'&&page!=='notebook'&&page!=='help',recordNav:page==='record',noteNav:page==='notebook',helpNav:page==='help'};
+ for(const [id,active] of Object.entries(states)){
+  const el=document.querySelector('#'+id);el.disabled=locked;el.classList.toggle('active',!locked&&active);
+ }
+ for(const id of ['brand','siteNav']){
+  const el=document.querySelector('#'+id);el.inert=locked;
+  if(locked)el.setAttribute('aria-disabled','true');else el.removeAttribute('aria-disabled');
  }
 }
-// Exact rational answer parsing. Only ordinary integers, fractions and terminating decimals are accepted.
-function parseRat(raw){
- let s=String(raw??'').trim().replace(/−/g,'-').replace(/\s+/g,'');
- if(!s||s.length>15)return null;
- let m=s.match(/^([+-]?\d{1,7})\/(\d{1,7})$/);
- if(m){let d=+m[2];return d?rat(+m[1],d):null}
- m=s.match(/^([+-]?)(\d{0,7})\.(\d{1,6})$/);
- if(m){let d=10**m[3].length,n=(+(m[2]||0)*d+ +m[3])*(m[1]==='-'?-1:1);return Number.isSafeInteger(n)&&Math.abs(n)<1e10?rat(n,d):null}
- return /^[+-]?\d{1,7}$/.test(s)?rat(+s):null;
-}
-function parseRootDraft(d){
- const a=String(d.a??'').trim().replace(/−/g,'-'),rawB=String(d.b??'').trim();
- let b=1;
- if(rawB!==''){let r=parseRat(rawB);if(!r||r.d!==1||r.n<1)return null;b=r.n}
- // As in ordinary math notation, √b means 1√b and −√b means −1√b.
- let c=rawB!==''&&(a===''||a==='+'||a==='-')?rat(a==='-'?-1:1):parseRat(a);
- return c?{c,b}:null;
-}
-function autoGrade(q,d){
- const e=q.expected;
- if(e.kind==='choice')return d.choice?{valid:e.options.includes(d.choice),ok:d.choice===e.display}:{valid:false};
- if(e.kind==='num'){
-  let a=parseRat(d.a);return a?{valid:true,ok:eqrat(a,e.v)}:{valid:false};
+// Fit complete mathematical expressions before using an exceptional local overflow area.
+// The same routine covers home, practice, feedback, results and notebook details.
+let fitFrame=0;
+function fitFormulaLayout(){
+ if(typeof window.getComputedStyle!=='function')return;
+ const groups=[...app.querySelectorAll('.answers')],forms=[...app.querySelectorAll('.formula')];
+ // Clear previous fitting before measuring the current viewport and font.
+ for(const g of groups)g.classList.remove('wide-options');
+ for(const el of forms){el.style.fontSize='';el.style.maxWidth='';el.classList.remove('fit-scroll');if(el.dataset.fitScroll){el.removeAttribute('tabindex');el.removeAttribute('title');delete el.dataset.fitScroll}}
+ function available(el){
+  for(let p=el.parentElement;p&&p!==app.parentElement;p=p.parentElement){
+   const st=window.getComputedStyle(p);
+   if(st.display==='none')return 0;
+   if(st.display==='inline'||st.display==='contents')continue;
+   if(p.clientWidth>0)return Math.max(0,p.clientWidth-(parseFloat(st.paddingLeft)||0)-(parseFloat(st.paddingRight)||0)-2);
+  }
+  return 0;
  }
- if(e.kind==='inside'){
-  let a=parseRat(d.b);return a&&a.n>=0&&a.d===1?{valid:true,ok:a.n===e.n&&d.sign===e.sign}:{valid:false}
+ function width(el){return Math.max(el.getBoundingClientRect().width,el.scrollWidth||0)}
+ // Keep short answers in their original grid. Use one column only if the
+ // current columns would require an unreadably small mathematical expression.
+ for(const g of groups){
+  for(const el of g.querySelectorAll('.choice-content .formula')){
+   let room=available(el),w=width(el),size=parseFloat(window.getComputedStyle(el).fontSize)||16;
+   if(room>0&&w>room+1&&size*room/w<Math.min(size,16)){g.classList.add('wide-options');break}
+  }
  }
- const value=parseRootDraft(d);
- if(!value)return {valid:false};
- const {c,b}=value;
- let ok=eqrat(c,e.c)&&b===e.b;
- // Compare squared magnitudes exactly using BigInt; compare signs separately.
- let equivalent=false;
- if(!ok&&Math.sign(c.n)===Math.sign(e.c.n)){
-  equivalent=BigInt(c.n)**2n*BigInt(b)*BigInt(e.c.d)**2n===BigInt(e.c.n)**2n*BigInt(e.b)*BigInt(c.d)**2n;
+ for(const el of forms){
+  if(!el.getClientRects().length)continue;
+  const room=available(el),base=parseFloat(window.getComputedStyle(el).fontSize)||16;
+  if(room<=0)continue;
+  let w=width(el);
+  if(w>room+1){
+   let floor=Math.min(base,14);
+   let size=Math.max(floor,Math.min(base,Math.floor(base*(room-1)/w*10)/10));
+   el.style.fontSize=size+'px';
+   w=width(el);
+   if(w>room+1&&size>floor){size=Math.max(floor,size*(room-1)/w);el.style.fontSize=size+'px';w=width(el)}
+   // Do not truncate a very long expression or make it too small to read.
+   // Only this exceptional element may scroll; never its entire parent.
+   if(w>room+2){
+    el.style.maxWidth=room+'px';el.classList.add('fit-scroll');el.dataset.fitScroll='1';
+    if(!el.closest('button'))el.setAttribute('tabindex','0');
+    el.title='긴 수식은 필요한 경우 좌우로 이동하여 확인하세요.';
+   }
+  }
  }
- return {valid:true,ok,equivalent};
 }
-function answerText(q,d){let e=q.expected;if(e.kind==='choice')return d.choice||'';if(e.kind==='inside')return (d.sign<0?'−':'')+rad(String(d.b).trim()||'□');if(e.kind==='num'){let a=parseRat(d.a);return a?rf(a):String(d.a||'')}const value=parseRootDraft(d);return value?rootText(value):''}
-const app=document.querySelector('#app');
-const emptyDraft=()=>({a:'',b:'',sign:1,choice:''});
-const fresh=()=>({v:1,stats:{},typeStats:{},notes:{},checks:{},session:null,lastPage:'home'});
-let data=fresh(),storageIssue=false;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(data));storageIssue=false}catch(e){storageIssue=true;showStorage()}}
-function read(){try{const raw=localStorage.getItem(KEY);if(raw){let x=JSON.parse(raw);if(x&&x.v===1&&x.stats&&x.notes&&x.checks&&x.typeStats){data=x;if(data.session&&(!Array.isArray(data.session.questions)||!data.session.questions.length||data.session.questions.some(q=>!ty(q.id)||!q.expected)||!Array.isArray(data.session.results)))data.session=null;
- if(data.session&&data.session.mode==='check'&&!Number.isInteger(data.session.accountedCount)){
-  // Older versions recorded each submitted check answer immediately. Do not count it twice.
-  data.session.accountedCount=data.session.results.length;
- }}}}catch(e){storageIssue=true}}
-read();
-let page='home',stageId=1,activeField='a',noteFilter='open',noteType=0,notePage=0;
-const getStats=(obj,id)=>obj[id]||(obj[id]={attempt:0,correct:0,practice:0,check:0});
-const mastered=id=>data.checks[id]?.last>=4;
-const levelName=q=>LEVELS[q.level], pct=(c,a)=>a?Math.round(c/a*100):0;
-const $=s=>document.querySelector(s), set=(id,fn)=>{let el=document.getElementById(id);if(el)el.onclick=fn};
-function showStorage(){let w=$('#saveWarning');if(w)w.hidden=!storageIssue}
-function base(html,which,scroll=true){
- app.innerHTML='<div id="saveWarning" class="alert" '+(storageIssue?'':'hidden')+'>이 브라우저에 기록을 저장할 수 없습니다. 창을 닫기 전에 학습을 마쳐 주세요.</div>'+html;
- const current=which||((page==='note'||page==='record'||page==='help')?page:'home');
- for(let n of ['home','note','record','help']){
-  let b=$('#'+n+'Nav');b.classList.toggle('active',current===n);if(current===n)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')
+function queueFormulaFit(){
+ if(typeof window.getComputedStyle!=='function')return;
+ fitFormulaLayout();
+ if(typeof requestAnimationFrame==='function'&&typeof cancelAnimationFrame==='function'){
+  if(fitFrame)cancelAnimationFrame(fitFrame);
+  fitFrame=requestAnimationFrame(()=>{fitFrame=0;fitFormulaLayout()});
  }
- if(scroll)window.scrollTo(0,0);
- requestAnimationFrame(fitMath);
- // Collapsed examples and assessment solutions cannot be measured until opened.
- app.querySelectorAll('details').forEach(el=>el.addEventListener('toggle',()=>{if(el.open)requestAnimationFrame(fitMath)}));
 }
-function fitMath(){
- // For unusually long expressions, reduce font size only until the complete equation is visible.
- document.querySelectorAll('.fit-formula').forEach(el=>{
-  el.style.fontSize='';let p=el.parentElement,avail=p.clientWidth-4;
-  if(!avail)return;
-  let natural=el.getBoundingClientRect().width;
-  if(natural>avail){let fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.max(16,fs*avail/natural*.97)+'px'}
- });
+if(typeof window.addEventListener==='function'){
+ window.addEventListener('resize',queueFormulaFit);
+ if(typeof app.addEventListener==='function')app.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS'&&e.target.open)queueFormulaFit()},true);
+ if(document.fonts?.ready)document.fonts.ready.then(queueFormulaFit);
 }
-window.addEventListener('resize',fitMath);
-const f=s=>formula(s);
-const fit=s=>'<div class="fit-row"><span class="fit-formula">'+f(s)+'</span></div>';
-const button=(id,label,style='primary')=>'<button id="'+id+'" class="'+style+'">'+label+'</button>';
-const action=(id,fn)=>set(id,fn);
-function home(){
- page='home';let count=STAGES.filter(s=>mastered(s.id)).length,next=STAGES.find(s=>!mastered(s.id));
- let resume=data.session&&!data.session.finished?'<div class="resume"><div><b>이어서 학습하기</b><p class="small muted">'+esc(data.session.title)+' · '+Math.min(data.session.index+1,data.session.questions.length)+' / '+data.session.questions.length+'문제</p></div>'+button('resume','계속하기 →','secondary')+'</div>':'';
- let stageCards=STAGES.map(s=>'<button class="topic" data-stage="'+s.id+'"><span class="num">'+s.id+'</span><span><span class="name">'+esc(s.title)+'</span><span class="example">'+esc(s.desc)+'</span><span class="status">'+(mastered(s.id)?'실력 확인 완료 ✓':data.checks[s.id]?'재학습 권장':(data.stats[s.id]?.attempt?'학습 중':'학습 전'))+'</span></span><span class="arrow">›</span></button>').join('');
- base((siteIntegrated?'<a class="unit-back" href="../grade3.html?v=20261225-r11#unit-1">← 중학교 3학년 단원 목록</a>':'')+'<div class="hero"><div><p class="sub">중학교 3학년 · 2022 개정 교육과정 (2027학년도 적용)<br>Ⅰ. 실수와 그 계산</p><h1>제곱근의 곱셈</h1><p class="desc">제곱근의 곱셈 원리부터 근호의 변형, 복합 계산까지 한 단계씩 익혀 보세요.</p></div><div class="heroMath">'+f('√{a}×√{b}')+'<span class="mini">'+f('=√{ab}')+'</span></div></div>'+
- resume+'<section class="quick-card"><div class="quick-info"><div><p class="sub">추천 학습</p><h2>'+esc(next?next.title:'전 단계 종합 평가')+'</h2><p class="muted small" style="margin-top:5px">'+(next?'개념을 익히고 5문제씩 연습해 보세요.':'새로운 문제로 배운 내용을 확인해 보세요.')+'</p></div><div class="mastery-compact"><strong>'+count+'/6</strong><span>단계 성취</span></div></div><div class="progress" style="margin-top:14px"><div style="width:'+count/6*100+'%"></div></div><button id="quick" class="primary full">학습 시작하기 →</button></section>'+
- '<div class="section-row"><h2>단계별 학습</h2><span class="small muted">6단계 · 17개 유형</span></div><div class="topic-grid">'+stageCards+'</div>'+
- '<div class="section-row"><h2>난이도별 종합 연습</h2></div><div class="level-grid">'+[1,2,3].map(l=>'<button class="level-card" data-level="'+l+'"><b>'+LEVELS[l]+'</b><span>'+TYPES.filter(t=>t.level===l).length+'개 유형</span><span>5문제 연습 →</span></button>').join('')+'</div><button class="secondary full" style="margin-top:12px" id="mix">전 단계 종합 평가 · 10문제</button><p class="small muted center" style="margin-top:8px">6단계 모두 출제 · 기초 4 / 기본 3 / 발전 3문제</p><p class="footer-note">학습 기록은 현재 브라우저에 자동 저장됩니다.</p>');
- action('resume',()=>practice());action('quick',()=>next?overview(next.id):start('mix',0,'check',10));
- action('mix',()=>start('mix',0,'check',10));
- document.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>overview(+b.dataset.stage));
- document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>start('level',+b.dataset.level,'practice',5));
+
+function base(html){app.innerHTML=(!storageOK?'<div class="alert" role="status">'+(storageBlocked==='external'?'다른 창에서 학습 기록을 변경했어요. 덮어쓰기를 방지하기 위해 이 창의 자동 저장을 중지했습니다. 내 기록에서 백업하고 새로고침하세요.':storageBlocked==='invalid'?'기존 기록을 읽을 수 없어요. 원본을 보호하기 위해 자동 저장을 중지했습니다. 내 기록에서 복원하거나 초기화하세요.':'기록 자동 저장을 사용할 수 없어요. 학습은 가능하며 내 기록에서 백업할 수 있습니다.')+'</div>':'')+html;setNav();queueFormulaFit()}
+function goHome(){if(examNavigationLocked())return;page='home';render();window.scrollTo(0,0)}
+function goRecord(){if(examNavigationLocked())return;page='record';render();window.scrollTo(0,0)}
+function goNotebook(){if(examNavigationLocked())return;page='notebook';render();window.scrollTo(0,0)}
+let helpReturn='home';
+function goHelp(){if(examNavigationLocked())return;if(page!=='help')helpReturn=page;page='help';render();window.scrollTo(0,0)}
+function returnFromHelp(){if(examNavigationLocked())return;page=helpReturn==='help'?'home':helpReturn;render();window.scrollTo(0,0)}
+// 각 유형별 완료 연습의 최고 정답률이 90% 이상이면 종합 시험 응시 가능.
+let examError='';
+function currentExam(){return data.exam}
+function examInProgress(){const e=currentExam();return !!(e&&!e.finished)}
+function examNavigationLocked(){return examInProgress()}
+function currentExamRecord(){return data.examRecord}
+function qualifiedTypes(){return range(1,TYPE_COUNT).filter(t=>stat(t).rounds10>0&&stat(t).best10>=90)}
+function canStartExam(){return qualifiedTypes().length===TYPE_COUNT}
+function hasTrophy(){const r=currentExamRecord();return r.attempts>0&&r.bestCorrect*5>=EXAM_SIZE*4}
+function trophyCard(title,description){
+ return '<div class="trophy-celebration"><span class="trophy-icon" aria-hidden="true">🏆</span><div><b>'+esc(title)+'</b><p>'+esc(description)+'</p></div></div>';
 }
-const ADVANCED_EXAMPLES=[
- {id:12,why:'근호 안의 제곱인수를 밖으로 꺼낸 뒤 같은 근호의 계수를 비교해요.',lines:['2√{45}=x√{5}','2√{3²×5}=x√{5}','6√{5}=x√{5}','x=6']},
- {id:13,why:'x는 양수이므로 √(x²)=x입니다. 근호를 하나로 합친 뒤 계산해요.',lines:['√{2x}×√{18x}=30','√{36x²}=30','6x=30','x=5']},
- {id:14,why:'주어진 문자는 제곱근을 뜻해요. 제곱인수를 분리하고 각각 a와 b로 바꾸어요.',lines:['a=√{2}, b=√{7}','√{112}=√{2²×2²×7}','=2×(√{2})²×√{7}','=2a²b']},
- {id:15,why:'양변이 음이 아니므로 제곱할 수 있어요. 얻은 해를 원래 등식에 대입해 확인하세요.',lines:['√{54−3x}=3√{5}','54−3x=45','3x=9','x=3','√{54−3×3}=3√{5}']},
- {id:16,why:'각 조건을 간단히 하여 a, b, c의 값을 구하고 식에 대입해요.',lines:['√{24}=2√{a}','√{27}=3√{b}','√{50}=5√{c}','a=6, b=3, c=2','√{ac÷b}=√{F{12/3}}','=2']},
- {id:17,why:'분수의 제곱인수를 근호 밖으로 꺼내 a와 b의 값을 각각 구한 뒤 곱해요.',lines:['√{F{18/25}}=a√{2}','√{F{48/25}}=b√{3}','a=F{3/5}, b=F{4/5}','ab=F{3/5}×F{4/5}','=F{12/25}']}
-];
-function exampleLines(lines){
- return '<div class="solution-lines">'+lines.map((x,i)=>'<div class="solution-line"><span class="small muted">'+(i===0?'문제':i===lines.length-1?'결과':'과정')+'</span>'+fit(x)+'</div>').join('')+'</div>';
-}
-function overviewExamples(s){
- if(s.id!==6)return '<div class="guide-card concept"><h2>대표 예제</h2>'+exampleLines(s.steps)+'</div>';
- return '<div class="guide-card concept"><h2>유형별 대표 예제</h2><p class="small muted" style="margin-bottom:10px">6개 유형의 예제를 각각 펼쳐서 풀이를 확인하세요.</p>'+
- ADVANCED_EXAMPLES.map((ex,i)=>'<details class="advanced-example" '+(i===0?'open':'')+'><summary>'+esc(ty(ex.id).name)+'</summary><div class="example-body"><p class="small muted">'+esc(ex.why)+'</p>'+exampleLines(ex.lines)+'</div></details>').join('')+'</div>';
-}
-function overview(id){
- stageId=id;page='overview';let s=st(id);let types=s.types.map(i=>'<span class="type-chip">'+esc(ty(i).name)+'</span>').join('');
- base('<button id="backHome" class="back">‹ 단계별 학습</button><div class="practice-heading"><h1 class="practice-title">'+esc(s.title)+'</h1><span class="level-label">'+id+'단계 / 6단계</span></div>'+
- '<div class="guide-card concept"><h2>개념 이해</h2><div class="concept-main">'+fit(s.example)+'</div><ul>'+s.points.map(p=>'<li>'+prose(p)+'</li>').join('')+'</ul></div>'+
- overviewExamples(s)+
- '<div class="guide-card concept"><h2>이 단계에서 연습할 유형</h2><div class="type-chips">'+types+'</div>'+(id===6?'<p class="small muted" style="margin-top:8px">5문제 실력 확인에서는 6개 유형 중 5개를 골라 출제합니다.</p>':'')+'</div>'+
- '<div class="learn-actions"><button id="practiceStart" class="primary full">단계별 연습 · 5문제</button><button id="checkStart" class="secondary full">실력 확인 · 5문제</button></div><p class="small muted center" style="margin-top:9px">연습은 힌트·풀이를 바로 제공해요. 실력 확인은 종료 후 정답을 공개하고 5문제 중 4문제 이상 맞히면 성취로 표시합니다.</p>'+
- (data.checks[id]?'<p class="center small muted" style="margin-top:10px">최근 실력 확인 '+data.checks[id].last+'/5 · '+(mastered(id)?'성취 완료':'재학습 권장')+'</p>':''));
- action('backHome',home);action('practiceStart',()=>start('stage',id,'practice',5));action('checkStart',()=>start('stage',id,'check',5));
-}
-function makeQuestions(ids,n){
- let questions=[],seen=new Set(),order=[];
- for(let i=0;i<n;i++){
-  if(!order.length)order=shuffle(ids);
-  let id=order.pop(),q,tries=0;
-  do{q=generate(id);tries++}while(seen.has(q.key)&&tries<80);
-  seen.add(q.key);questions.push(q);
- }return questions;
-}
-function balancedOverallIds(){
- // First select one type from every stage, then fill the exact level quotas.
- const selected=STAGES.map(stage=>stage.id===6?pick(stage.types.filter(id=>ty(id).level===3)):pick(stage.types));
- const quotas={1:4,2:3,3:3};
- for(let level=1;level<=3;level++){
-  const needed=quotas[level]-selected.filter(id=>ty(id).level===level).length;
-  selected.push(...shuffle(TYPES.filter(t=>t.level===level&&!selected.includes(t.id)).map(t=>t.id)).slice(0,needed));
+function createLocalExam(){
+ let pool=[],used=new Set();
+ for(let t=1;t<=TYPE_COUNT;t++){
+  for(let j=0;j<2;j++){
+   let q=null;for(let i=0;i<2000;i++){const c=generate(t);if(!used.has(c.key)){q=c;break}}
+   if(!q)throw Error('Question pool exhausted');used.add(q.key);pool.push(q)
+  }
  }
- return shuffle(selected);
+ const id=UNIT_ID+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+ const questions=shuffle(pool).map((q,i)=>({...q,id:id+'-'+(i+1)}));
+ return {id,questions,answers:Array(EXAM_SIZE).fill(null),index:0,finished:false,scoreCount:0,startedAt:Date.now()};
 }
-function start(group,id,mode,n,provided=null,force=false){
- if(!force&&data.session&&!data.session.finished&&!confirm(data.session.mode==='check'?'진행 중인 실력 확인을 종료하고 새 학습을 시작할까요? 아직 완료하지 않은 평가는 새로 제출한 답안이 결과에 반영되지 않습니다.':'진행 중인 학습이 있습니다. 새 학습을 시작할까요? 이전 정답 기록과 오답노트는 유지됩니다.'))return;
- let ids=group==='stage'?st(id).types:group==='level'?TYPES.filter(t=>t.level===id).map(t=>t.id):group==='similar'?[id]:TYPES.map(t=>t.id);
- let title=group==='stage'?st(id).title:group==='level'?LEVELS[id]+' 종합 연습':group==='note'?'오답노트 다시 풀기':group==='similar'?ty(id).name+' 다시 연습':'전 단계 종합 평가';
- let qs=provided||(group==='mix'?makeQuestions(balancedOverallIds(),10):makeQuestions(ids,n));
- data.session={group,id,mode,title,questions:qs,index:0,results:[],draft:emptyDraft(),activeField:null,hint:false,graded:null,finished:false,accountedCount:0};
- save();practice()
+function startExam(){
+ const e=currentExam();
+ if(e&&!e.finished){page='exam';render();window.scrollTo(0,0);return}
+ if(!canStartExam())return;
+ examError='';
+ try{data.exam=createLocalExam()}catch(e){examError='시험 문제를 만들지 못했어요. 다시 시도해 주세요.';render();return}
+ save();page='exam';render();window.scrollTo(0,0);
 }
-function current(){return data.session}
-function labelMode(s){return s.mode==='check'?'실력 확인':s.group==='note'?'오답 복습':'연습'}
-function renderAnswer(q,d,graded,reveal=true){
- let e=q.expected,disabled=graded?' disabled':'';
- if(e.kind==='choice')return '<div class="answers choice-grid" role="group" aria-label="답안 선택">'+e.options.map((v,i)=>{
-  let cl=graded&&reveal?(v===e.display?' good':d.choice===v?' wrong':''):d.choice===v?' draft-answer':'';
-  return '<button class="choice'+cl+'" data-choice="'+i+'" aria-pressed="'+(d.choice===v)+'"'+disabled+'><span class="key">'+(i+1)+'</span><span class="choice-content fit-row"><span class="fit-formula">'+f(v)+'</span></span>'+(graded&&reveal&&v===e.display?'<span class="tag">정답</span>':'')+'</button>'
- }).join('')+'</div>';
- let field=(k,label,placeholder)=>'<label class="answer-field" for="answer-'+k+'"><span>'+label+'</span><input type="text" id="answer-'+k+'" data-field="'+k+'" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="none" maxlength="15" placeholder="'+placeholder+'" value="'+esc(d[k]||'')+'"'+disabled+'></label>';
- let fields=e.kind==='root'?'<div class="root-answer"><div class="field-wrap">'+field('a','근호 밖의 수','생략 시 1')+'</div><span class="entry-rad">√</span><div class="field-wrap">'+field('b','근호 안의 수','예: 2')+'</div></div><p class="keynote">근호 밖을 비우면 1로 계산해요. 수만 답이면 근호 안을 비우고, 근호 안의 수는 가장 간단히 나타내세요.</p>':e.kind==='inside'?'<div class="inside-answer"><button id="signToggle" class="secondary sign-toggle" aria-label="현재 부호 '+(d.sign<0?'음수':'양수')+', 부호 바꾸기"'+disabled+'>'+(d.sign<0?'−':'+')+'</button><span class="entry-rad">√</span><div class="field-wrap">'+field('b','근호 안의 수','예: 20')+'</div></div><p class="keynote">부호 버튼을 눌러 + 또는 −를 선택하세요.</p>':'<div class="numeric-answer">'+field('a','답','숫자 입력')+'</div><p class="keynote">분수는 3/5처럼 입력할 수 있어요.</p>';
- return '<div class="input-panel">'+fields+(graded?'':'<div class="keypad" aria-label="수학 답안 입력 키패드">'+['7','8','9','⌫','4','5','6','−','1','2','3','/','0','.','다음 칸','지움'].map(k=>'<button type="button" data-key="'+k+'" '+(e.kind!=='root'&&k==='다음 칸'?'disabled':'')+' aria-label="'+esc({'⌫':'한 글자 지우기','−':'음수 부호','/':'분수 슬래시','.' :'소수점','다음 칸':'다음 입력 칸','지움':'입력 칸 지우기'}[k]||k)+'">'+esc(k)+'</button>').join('')+'</div>')+'</div>';
+function examEntryHTML(){
+ const e=currentExam(),inProgress=examInProgress(),n=qualifiedTypes().length,ready=canStartExam()||inProgress,earned=hasTrophy();
+ const desc=inProgress?e.answers.filter(v=>v!==null).length+' / '+EXAM_SIZE+'문제 응답 완료':n+'/'+TYPE_COUNT+' 유형 90% 이상 달성'+(ready?' · 응시 가능':' · 응시 조건 미충족');
+ return '<div class="exam-entry"><button class="topic mix exam-topic" id="examStart" '+(ready?'':'disabled')+'><span class="num'+(earned?' trophy-icon':'')+'" '+(earned?'aria-hidden="true"':'')+'>'+(earned?'🏆':'종합')+'</span><span><span class="name">'+(inProgress?'종합 시험 이어서 풀기':'종합 시험')+'</span><span class="example">' +EXAM_SIZE+'문제 · 유형별 2문제 · 80점 이상 트로피</span><span class="status">'+esc(desc)+'</span>'+(earned?'<span class="status trophy-status">단원 트로피 획득 완료</span>':'<span class="status">80점 이상 달성 시 트로피 획득</span>')+'</span><span class="arrow" aria-hidden="true">'+(ready?'→':'🔒')+'</span></button>'+
+ (e?.finished?'<button class="secondary small-btn full exam-last" id="lastExamResult">최근 시험 결과 보기 ('+pct(e.scoreCount,EXAM_SIZE)+'점)</button>':'')+
+ (examError?'<div class="alert" role="status">'+esc(examError)+'</div>':'')+'</div>';
 }
-function feedbackHTML(q,g){
- let title=g.ok?'정답이에요!':g.equivalent?'값은 같지만 더 간단히 나타내야 해요.':'다시 확인해 볼까요?';
- return '<div class="feedback '+(g.ok?'':'no')+'" id="feedback" role="status"><h3>'+title+'</h3><div class="answer-line">정답: '+f(q.expected.display)+'</div><div class="explain"><div class="solution-lines">'+q.steps.map((x,i)=>'<div class="solution-line"><span class="small muted">'+(i===0?'시작':i===q.steps.length-1?'결과':'과정')+'</span>'+fit(x)+'</div>').join('')+'</div></div>'+(!g.ok?'<p class="mistake-note"><b>다시 확인할 부분:</b> '+esc(q.reason)+'</p>':'')+'</div>';
+function chooseExamAnswer(i){
+ const e=currentExam();if(page!=='exam'||!e||e.finished||!Number.isInteger(i)||i<0||i>=e.questions[e.index].choices.length)return;
+ e.answers[e.index]=e.questions[e.index].choices[i];save();examPage();
 }
-function practice(keepScroll=false){
- let s=current();if(!s)return home();if(s.finished)return results();
- page='practice';let q=s.questions[s.index],g=s.graded,d=s.draft,done=s.results.length,checking=s.mode==='check',showHint=s.hint&&!g&&!checking;
- const defaultField=q.expected.kind==='inside'?'b':'a';
- activeField=q.expected.kind==='root'&&['a','b'].includes(s.activeField)?s.activeField:defaultField;
- s.activeField=activeField;
- base('<div class="practice"><button id="leave" class="back">‹ 학습 홈</button><div class="progress-header"><span>'+esc(labelMode(s))+' · '+(s.index+1)+' / '+s.questions.length+'문제</span><span>'+(checking?done+'문제 제출':s.results.filter(r=>r.ok).length+'문제 정답')+'</span></div><div class="progress"><div style="width:'+done/s.questions.length*100+'%"></div></div>'+
- '<div class="practice-heading"><h1 class="practice-title">'+esc(ty(q.id).name)+'</h1><span class="level-label">'+levelName(q)+'</span></div><div class="quiz-card"><p class="prompt">'+esc(q.prompt)+'</p><div class="equation-box">'+q.expr.map(fit).join('')+'</div>'+renderAnswer(q,d,g,!checking)+
- (g?(checking?'<div id="submittedNotice" class="submitted-notice" role="status"><b>답안이 제출되었습니다.</b><p class="small muted">정답과 풀이는 평가가 끝난 뒤 확인할 수 있어요.</p></div>':feedbackHTML(q,g))+'<button id="next" class="primary full next">'+(s.index===s.questions.length-1?'결과 확인하기 →':'다음 문제 →')+'</button>':
- '<div class="toolsrow"><button id="hint" class="secondary small-btn" '+(s.mode==='check'?'disabled':'')+'>'+(showHint?'힌트 닫기':s.mode==='check'?'실력 확인 중':'힌트 보기')+'</button><span class="small muted">'+(checking?'정답·풀이는 평가 종료 후 공개':'직접 풀고 답을 확인하세요.')+'</span></div>'+
- (showHint?'<div class="hint">'+prose(q.hint)+'</div>':'')+'<p id="invalid" class="invalid" role="alert" hidden>빈칸과 답안 형식을 다시 확인해 주세요.</p><button id="submit" class="primary full next">'+(checking?'답안 제출':'정답 확인')+'</button>')+'</div></div>','home',!keepScroll);
- action('leave',home);action('next',advance);
- if(g)return;
- action('submit',submit);
- action('hint',()=>{if(s.mode==='check')return;s.hint=!s.hint;if(s.hint)s.hintUsed=true;save();practice(true)});
- document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{d.choice=q.expected.options[+b.dataset.choice];save();document.querySelectorAll('[data-choice]').forEach(c=>{let sel=c===b;c.classList.toggle('draft-answer',sel);c.setAttribute('aria-pressed',String(sel))});$('#invalid').hidden=true;});
- document.querySelectorAll('[data-field]').forEach(el=>{
-  el.addEventListener('focus',()=>{activeField=el.dataset.field;s.activeField=activeField;save();highlightActive()});
-  el.addEventListener('input',()=>{d[el.dataset.field]=el.value;$('#invalid').hidden=true;save()});
-  el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}})
- });
- action('signToggle',()=>{d.sign*=-1;let b=$('#signToggle');b.textContent=d.sign<0?'−':'+';b.setAttribute('aria-label','현재 부호 '+(d.sign<0?'음수':'양수')+', 부호 바꾸기');save()});
- document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>keypad(b.dataset.key)});
- highlightActive();
+function moveExam(step){
+ const e=currentExam();if(!e||e.finished)return;
+ e.index=Math.max(0,Math.min(EXAM_SIZE-1,e.index+step));save();examPage();window.scrollTo(0,0)
 }
-function highlightActive(){document.querySelectorAll('[data-field]').forEach(e=>e.classList.toggle('active-input',e.dataset.field===activeField))}
-function keypad(k){
- let s=current(),q=s?.questions[s.index];if(!q||s.graded)return;
- let d=s.draft;
- if(k==='다음 칸'){if(q.expected.kind==='root'){activeField=activeField==='a'?'b':'a';s.activeField=activeField;save();$('#answer-'+activeField)?.focus({preventScroll:true});highlightActive()}return}
- let el=$('#answer-'+activeField);if(!el)return;let old=el.value,start=el.selectionStart??old.length,end=el.selectionEnd??old.length,val,at;
- // If no caret has been placed in a field, append to its existing content.
- if(document.activeElement!==el){start=end=old.length}
- if(k==='지움'){val='';at=0}
- else if(k==='⌫'){val=old.slice(0,start===end?Math.max(0,start-1):start)+old.slice(end);at=start===end?Math.max(0,start-1):start}
- else if(k==='−'){val=old.startsWith('-')?old.slice(1):'-'+old;at=val.length}
- else{val=old.slice(0,start)+k+old.slice(end);at=start+k.length}
- if(val.length>15)return;
- el.value=val;d[activeField]=val;el.focus({preventScroll:true});el.setSelectionRange(at,at);$('#invalid').hidden=true;save();highlightActive();
+function examPage(){
+ const e=currentExam();if(!e){page='home';return render()}if(e.finished){page='examResult';return examResult()}
+ const q=e.questions[e.index],answered=e.answers.filter(v=>v!==null).length,selected=e.answers[e.index];
+ const choices=q.choices.map((v,i)=>'<button class="choice '+(v===selected?'draft-answer':'')+'" data-exam-choice="'+i+'" aria-pressed="'+(v===selected)+'" aria-label="'+esc(accessible(v))+'"><span class="key">'+(i+1)+'</span><span class="choice-content">'+formula(v)+'</span>'+(v===selected?'<span class="tag">선택한 답</span>':'')+'</button>').join('');
+ base('<div class="practice"><button class="back" id="examBack">시험 포기하기</button><div class="progress-header"><span>문제 '+(e.index+1)+' / '+EXAM_SIZE+'</span><span>'+answered+'문제 응답 완료</span></div><div class="progress" role="progressbar" aria-label="응답한 문제" aria-valuenow="'+answered+'" aria-valuemin="0" aria-valuemax="'+EXAM_SIZE+'"><div style="width:'+pct(answered,EXAM_SIZE)+'%"></div></div>'+
+ '<p class="exam-lock-notice">시험을 제출하거나 포기해야 다른 학습 메뉴를 이용할 수 있어요.</p><div class="practice-heading"><h1 class="practice-title">종합 시험</h1><span class="level-label">제출 후 채점</span></div><div class="quiz-card"><div class="prompt">'+esc(q.prompt)+'</div><div class="equation-box '+(q.textExpr?'statement':'math')+'"><div class="formula-content">'+(q.textExpr?prose(q.expr):formula(q.expr))+'</div></div><div class="answers">'+choices+'</div>'+
+ '<div class="exam-nav"><button class="secondary" id="examPrev" '+(e.index===0?'disabled':'')+'>← 이전 문제</button><button class="secondary" id="examNext" '+(e.index===EXAM_SIZE-1?'disabled':'')+'>다음 문제 →</button></div><button class="primary full next" id="examSubmit" '+(answered!==EXAM_SIZE?'disabled':'')+'>'+('시험 제출하기 ('+answered+'/'+EXAM_SIZE+')')+'</button>'+
+ (examError?'<div class="alert" role="status">'+esc(examError)+'</div>':'')+'</div><p class="keyboard">키보드: 숫자 1~'+q.choices.length+' 선택 · Enter 다음 문제</p></div>');
+ document.querySelector('#examBack').onclick=cancelActiveExam;
+ app.querySelectorAll('[data-exam-choice]').forEach(b=>b.onclick=()=>chooseExamAnswer(+b.dataset.examChoice));
+ document.querySelector('#examPrev').onclick=()=>moveExam(-1);
+ document.querySelector('#examNext').onclick=()=>moveExam(1);
+ document.querySelector('#examSubmit').onclick=submitExam;
 }
-function submit(){
- let s=current();if(!s||s.graded||s.finished)return;let q=s.questions[s.index],d=s.draft,g=autoGrade(q,d);
- if(!g.valid){let err=$('#invalid');err.hidden=false;err.textContent=q.expected.kind==='choice'?'답안을 하나 선택해 주세요.':'답안 형식을 확인해 주세요. 숫자, 분수 또는 근호 안의 자연수를 올바르게 입력하세요.';return}
- let result={ok:g.ok,equivalent:!!g.equivalent,qid:q.id,key:q.key,hint:!!s.hintUsed,answer:answerText(q,d)};
- s.graded={...g};s.results.push(result);
- if(s.mode!=='check'){applyResult(q,result,s.mode);s.accountedCount=s.results.length}
- save();practice(true);
- requestAnimationFrame(()=>$(s.mode==='check'?'#submittedNotice':'#feedback')?.scrollIntoView({block:'nearest',behavior:'smooth'}));
+function cancelActiveExam(){
+ const e=currentExam();if(page!=='exam'||!e||e.finished)return;
+ if(!confirm('시험을 포기할까요? 작성한 답안은 삭제되며 채점하거나 응시 횟수에 반영하지 않습니다. 기존 학습 기록은 유지됩니다.'))return;
+ examError='';data.exam=null;save();goHome();
 }
-function applyResult(q,result,mode){
- let ss=getStats(data.stats,q.stage),ts=getStats(data.typeStats,q.id);
- for(let o of [ss,ts]){o.attempt++;o.correct+=result.ok?1:0;o[mode==='check'?'check':'practice']++}
- let note=data.notes[q.key];
- if(!result.ok){data.notes[q.key]={q,misses:(note?.misses||0)+1,streak:0,last:Date.now(),answer:result.answer}}
- else if(note){if(result.hint)note.streak=0;else note.streak=Math.min(2,(note.streak||0)+1);note.last=Date.now()}
+function gradeLocalExam(e){
+ if(e.finished||e.answers.some(v=>v===null))return false;
+ let score=0;
+ e.questions.forEach((q,i)=>{if(e.answers[i]===q.correct)score++;else recordWrong(q,e.answers[i],'exam')});
+ let r=data.examRecord;r.attempts++;r.lastCorrect=score;r.bestCorrect=Math.max(r.bestCorrect,score);
+ e.scoreCount=score;e.finished=true;e.finishedAt=Date.now();save();return true
 }
-function commitAssessment(s){
- if(s.mode!=='check')return;
- // A fully completed assessment is accounted for just once, in question order.
- const from=Number.isInteger(s.accountedCount)?Math.min(s.results.length,s.accountedCount):0;
- for(let i=from;i<s.results.length;i++)applyResult(s.questions[i],s.results[i],s.mode);
- s.accountedCount=s.results.length;
+function submitExam(){
+ const e=currentExam();if(page!=='exam'||!e||e.finished||e.answers.some(v=>v===null))return;
+ if(!confirm(EXAM_SIZE+'문제의 답안을 제출할까요? 제출하면 답을 바꿀 수 없습니다.'))return;
+ examError='';
+ if(gradeLocalExam(e)){page='examResult';render();window.scrollTo(0,0)}
 }
-function advance(){
- let s=current();if(!s||!s.graded||s.finished)return;
- if(s.index+1>=s.questions.length){commitAssessment(s);s.finished=true;
-  if(s.mode==='check'&&s.group==='stage'){let score=s.results.filter(r=>r.ok).length;let prev=data.checks[s.id]||{attempts:0,best:0};data.checks[s.id]={last:score,best:Math.max(score,prev.best),attempts:prev.attempts+1}}
-  save();results();return
- }
- s.index++;s.draft=emptyDraft();s.activeField=null;s.graded=null;s.hint=false;s.hintUsed=false;save();practice();
+function examResult(){
+ const e=currentExam();if(!e||!e.finished)return goHome();
+ const score=pct(e.scoreCount,EXAM_SIZE),wrong=e.questions.map((q,i)=>({q,i,selected:e.answers[i]})).filter(m=>m.selected!==m.q.correct);
+ const reward=hasTrophy()?trophyCard(e.scoreCount*5>=EXAM_SIZE*4?'단원 트로피 획득!':'단원 트로피 획득 완료',e.scoreCount*5>=EXAM_SIZE*4?'종합 시험 80점 이상을 달성했어요!':'이전에 획득한 트로피는 계속 유지돼요.'):'<p class="small muted">종합 시험에서 80점 이상을 달성하면 단원 트로피를 획득해요.</p>';
+ let review=wrong.map(m=>'<details class="mistake-card"><summary>'+(m.i+1)+'번 · '+esc(topic(m.q.type).title)+'</summary><div class="mistake-body"><p>'+esc(m.q.prompt)+'</p><div class="review-formula">'+(m.q.textExpr?prose(m.q.expr):formula(m.q.expr))+'</div><p>선택한 답: '+formula(m.selected)+'　정답: '+formula(m.q.correct)+'</p>'+(m.q.explain?'<p class="explain">'+prose(m.q.explain)+'</p>':'')+'</div></details>').join('');
+ base('<div class="results"><button class="back" id="examHomeBack">← 학습 유형 선택</button><div class="result-card"><div class="score-head"><p class="sub">제곱근의 곱셈</p><h1>종합 시험 결과</h1><div class="result-score">'+score+'<small>점</small></div></div><div class="stats"><div class="stat"><strong>'+EXAM_SIZE+'</strong><span>푼 문제</span></div><div class="stat"><strong>'+e.scoreCount+'</strong><span>맞힌 문제</span></div><div class="stat"><strong>'+wrong.length+'</strong><span>틀린 문제</span></div></div>'+reward+
+ (wrong.length?'<details class="result-more"><summary>틀린 문제와 해설 보기 ('+wrong.length+'문제)</summary><div class="result-more-body">'+review+'</div></details>':'')+
+ '<div class="actions"><button class="primary full" id="examAgain" '+(canStartExam()?'':'disabled')+'>다시 시험 보기</button>'+(wrong.length?'<button class="secondary full" id="examNotes">누적 오답노트 열기</button>':'')+'<button class="quiet full" id="examHome">학습 유형 선택</button></div></div></div>');
+ document.querySelector('#examHomeBack').onclick=goHome;document.querySelector('#examHome').onclick=goHome;document.querySelector('#examAgain').onclick=startExam;
+ let notes=app.querySelector('#examNotes');if(notes)notes.onclick=goNotebook;
 }
-function assessmentReview(s){
- if(s.mode!=='check'||!s.finished)return '';
- return '<section class="result-card assessment-review"><h2>평가 문항별 정답 및 풀이</h2><p class="small muted" style="margin-top:6px">각 문항을 눌러 제출한 답안과 풀이를 확인하세요.</p>'+
-  s.results.map((r,i)=>{const q=s.questions[i];return '<details class="review-question"><summary><span>'+ (i+1)+'. '+esc(ty(q.id).name)+'</span><span class="review-verdict '+(r.ok?'is-correct':'is-wrong')+'">'+(r.ok?'정답':'오답')+'</span></summary><div class="review-body"><p class="small muted">'+esc(q.prompt)+'</p><div class="note-formula">'+q.expr.map(fit).join('')+'</div><p class="answer-line">내 답안: '+f(r.answer)+'</p><p class="answer-line">정답: '+f(q.expected.display)+'</p>'+(r.equivalent?'<p class="small muted">값은 같지만 가장 간단한 꼴로 나타내야 해요.</p>':'')+'<div class="solution-lines">'+q.steps.map((x,j)=>'<div class="solution-line"><span class="small muted">'+(j===0?'시작':j===q.steps.length-1?'결과':'과정')+'</span>'+fit(x)+'</div>').join('')+'</div></div></details>'}).join('')+'</section>';
-}
-function results(){
- let s=current();if(!s)return home();if(!s.finished)return practice();page='results';let n=s.questions.length,right=s.results.filter(r=>r.ok).length,wrong=s.results.filter(r=>!r.ok),stageCheck=s.group==='stage'&&s.mode==='check',met=stageCheck&&right>=4;
- let next=s.group==='stage'&&s.id<6?st(s.id+1):null;
- let list=wrong.map(r=>{let q=s.questions.find(q=>q.key===r.key);return '<div class="review-item"><div><strong>'+esc(ty(r.qid).name)+'</strong><p class="small muted">'+q.expr.map(f).join(' · ')+'</p></div><button class="secondary small-btn" data-similar="'+q.id+'">비슷한 문제</button></div>'}).join('');
- base('<div class="results"><button id="resultHome" class="back">‹ 학습 홈</button><div class="result-card"><div class="score-head"><p class="sub">'+esc(s.title)+' · '+labelMode(s)+'</p><h1>'+(met?'단계 성취 완료!':right===n?'모두 맞혔어요!':'학습을 마쳤어요')+'</h1><div class="result-score">'+right+'<small> / '+n+'</small></div><p class="muted">'+(stageCheck?(met?'실력 확인 기준을 충족했습니다.':'5문제 중 4문제 이상 맞히면 성취로 표시됩니다.'):'정답률 '+pct(right,n)+'%')+'</p></div><div class="stats'+(s.mode==='check'?' assessment-stats':'')+'"><div class="stat"><strong>'+right+'</strong><span>정답</span></div><div class="stat"><strong>'+wrong.length+'</strong><span>오답</span></div>'+(s.mode==='check'?'':'<div class="stat"><strong>'+s.results.filter(r=>r.hint).length+'</strong><span>힌트 사용</span></div>')+'</div>'+
- '<div class="actions">'+(wrong.length?'<button id="retryWrong" class="primary full">틀린 문제 다시 풀기</button>':'')+(s.group==='stage'&&s.mode!=='check'?'<button id="checkNow" class="'+(wrong.length?'secondary':'primary')+' full">이 단계 실력 확인하기</button>':'')+(met&&next?'<button id="nextStage" class="'+(wrong.length?'secondary':'primary')+' full">다음 단계 학습 →</button>':'')+'<button id="repeat" class="secondary full">'+(s.group==='note'?'같은 오답 다시 풀기':s.mode==='check'?'새로운 문제로 다시 평가':'새로운 문제로 다시 연습')+'</button><button id="goNotes" class="secondary full">오답노트</button><button id="goHome2" class="quiet full">학습 홈</button></div></div>'+
- assessmentReview(s)+(list?'<div class="result-card"><h2>틀린 유형 다시 확인</h2><div class="review-list">'+list+'</div></div>':'')+'</div>');
- action('resultHome',home);action('goHome2',home);action('goNotes',notebook);
- action('retryWrong',()=>start('note',0,'practice',wrong.length,wrong.map(r=>s.questions.find(q=>q.key===r.key)),true));
- action('checkNow',()=>start('stage',s.id,'check',5,null,true));
- action('nextStage',()=>overview(next.id));
- action('repeat',()=>s.group==='note'?start('note',0,'practice',s.questions.length,s.questions,true):start(s.group,s.id,s.mode,s.questions.length,null,true));
- document.querySelectorAll('[data-similar]').forEach(b=>b.onclick=()=>start('similar',+b.dataset.similar,'practice',5,null,true));
-}
-function notebook(){
- page='note';let all=Object.values(data.notes).sort((a,b)=>b.last-a.last),open=all.filter(n=>n.streak<2).length,filtered=all.filter(n=>(noteFilter==='all'||(noteFilter==='open'?n.streak<2:n.streak>=2))&&(!noteType||n.q.stage===noteType));
- let pages=Math.max(1,Math.ceil(filtered.length/8));notePage=Math.min(notePage,pages-1);let shown=filtered.slice(notePage*8,notePage*8+8);
- let cards=shown.map((n,i)=>'<article class="note-card mini-note"><div class="note-head"><div><b>'+esc(ty(n.q.id).name)+'</b><p class="small muted">'+levelName(n.q)+' · 틀린 횟수 '+n.misses+' · '+(n.streak>=2?'해결 완료':'복습 '+n.streak+'/2')+'</p></div><button class="secondary small-btn" data-review="'+i+'">다시 풀기</button></div><div class="note-formula">'+n.q.expr.map(fit).join('')+'</div><details class="note-detail"><summary>정답 및 풀이 보기</summary><p class="small muted">이전 답: '+f(n.answer)+'</p><p><b>정답</b> '+f(n.q.expected.display)+'</p><div class="solution-lines">'+n.q.steps.map(fit).join('')+'</div></details></article>').join('');
- base('<div class="record"><h1>누적 오답노트</h1><p class="muted" style="margin-top:8px">힌트 없이 2회 연속 맞히면 해결 완료로 표시됩니다.</p><div class="stats"><div class="stat"><strong>'+all.length+'</strong><span>누적 문제</span></div><div class="stat"><strong>'+open+'</strong><span>복습 필요</span></div><div class="stat"><strong>'+(all.length-open)+'</strong><span>해결 완료</span></div></div>'+
- '<div class="note-controls"><div class="settings">'+[['open','복습 필요'],['all','전체'],['resolved','해결 완료']].map(([k,v])=>'<button data-filter="'+k+'" class="'+(noteFilter===k?'selected':'')+'">'+v+'</button>').join('')+'</div><label class="note-select"><span>단계</span><select id="filterStage"><option value="0">전체</option>'+STAGES.map(s=>'<option value="'+s.id+'" '+(noteType===s.id?'selected':'')+'>'+s.id+'단계</option>').join('')+'</select></label></div>'+
- (filtered.length?'<button id="batch" class="primary full" style="margin-bottom:10px">이 목록에서 '+Math.min(10,filtered.length)+'문제 다시 풀기</button>'+cards+(pages>1?'<div class="pager"><button id="prevNotes" class="secondary" '+(notePage===0?'disabled':'')+'>이전</button><span>'+(notePage+1)+' / '+pages+'</span><button id="nextNotes" class="secondary" '+(notePage===pages-1?'disabled':'')+'>다음</button></div>':''):'<p class="empty">해당하는 오답이 없습니다. 틀린 문제는 자동으로 저장됩니다.</p>')+'</div>','note');
- document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{noteFilter=b.dataset.filter;notePage=0;notebook()});
- $('#filterStage').onchange=e=>{noteType=+e.target.value;notePage=0;notebook()};
- document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>start('note',0,'practice',1,[shown[+b.dataset.review].q]));
- action('batch',()=>start('note',0,'practice',Math.min(10,filtered.length),filtered.slice(0,10).map(n=>n.q)));
- action('prevNotes',()=>{notePage--;notebook()});action('nextNotes',()=>{notePage++;notebook()});
-}
-function record(){
- page='record';let total=Object.values(data.stats).reduce((a,x)=>a+x.attempt,0),correct=Object.values(data.stats).reduce((a,x)=>a+x.correct,0),passed=STAGES.filter(s=>mastered(s.id)).length;
- base('<div class="record"><h1>나의 학습 기록</h1><p class="muted" style="margin-top:8px">연습 기록과 실력 확인 결과를 구분합니다.</p><div class="stats"><div class="stat"><strong>'+total+'</strong><span>푼 문제</span></div><div class="stat"><strong>'+(total?pct(correct,total)+'%':'—')+'</strong><span>누적 정답률</span></div><div class="stat"><strong>'+passed+'/6</strong><span>단계 성취</span></div></div><div class="result-card"><h2>단계별 기록</h2>'+
- STAGES.map(s=>{let x=data.stats[s.id]||{attempt:0,correct:0,practice:0,check:0};let check=data.checks[s.id];return '<div class="record-row"><div><b>'+s.id+'. '+esc(s.title)+'</b><div class="bar"><div style="width:'+pct(x.correct,x.attempt)+'%"></div></div><p class="small muted">연습 '+x.practice+' · 확인 '+x.check+'문제</p></div><div class="right">'+(x.attempt?x.correct+'/'+x.attempt+' · '+pct(x.correct,x.attempt)+'%':'아직 학습 전')+'<br>'+(check?'최근 확인 '+check.last+'/5 · '+(mastered(s.id)?'성취':'재학습'):'실력 확인 전')+'</div></div>'}).join('')+'</div><div class="result-card"><h2>유형별 기록</h2>'+
- TYPES.map(t=>{let x=data.typeStats[t.id]||{attempt:0,correct:0};return '<div class="record-row"><div><b>'+esc(t.name)+'</b><p class="small muted">'+LEVELS[t.level]+' · '+t.stage+'단계</p></div><div class="right">'+(x.attempt?x.correct+'/'+x.attempt+' · '+pct(x.correct,x.attempt)+'%':'학습 전')+'</div></div>'}).join('')+'</div><div class="actions"><button id="recordHome" class="primary full">학습하러 가기 →</button></div><details class="result-more"><summary>기록 관리</summary><div class="result-more-body"><p class="small muted">진행 중인 학습까지 이 브라우저에 저장됩니다. 기기를 변경하면 자동으로 이전되지 않습니다.</p><button id="clear" class="danger secondary full" style="margin-top:12px">학습 기록 초기화</button></div></details></div>','record');
- action('recordHome',home);action('clear',()=>{if(confirm('이 브라우저의 학습 기록과 오답노트, 진행 중인 학습까지 삭제할까요?')){data=fresh();save();record()}});
+function examRecordHTML(){
+ const r=currentExamRecord();
+ return '<div class="result-card"><h2>종합 시험</h2><div class="stats"><div class="stat"><strong>'+r.attempts+'</strong><span>응시 횟수</span></div><div class="stat"><strong>'+(r.attempts?pct(r.bestCorrect,EXAM_SIZE):'—')+'</strong><span>최고 점수</span></div><div class="stat"><strong>'+(r.attempts?pct(r.lastCorrect,EXAM_SIZE):'—')+'</strong><span>최근 점수</span></div></div>'+(hasTrophy()?trophyCard('단원 트로피 획득 완료','종합 시험 최고 점수 '+pct(r.bestCorrect,EXAM_SIZE)+'점'):'<p class="small muted">종합 시험 80점 이상 달성 시 단원 트로피를 획득해요.</p>')+'</div>';
 }
 function help(){
- page='help';base('<div class="help-view"><h1>사용 안내</h1><div class="guide-card concept"><h2>학습 순서</h2><ol><li>단계를 선택해 개념과 대표 예제를 읽어요.</li><li>5문제씩 연습하고, 필요한 경우 힌트를 확인해요.</li><li>실력 확인은 힌트 없이 풀고, 모든 답안을 제출한 뒤 정답과 풀이를 확인해요. 5문제 중 4문제 이상 맞히면 단계 성취로 표시돼요.</li><li>틀린 문제는 오답노트에서 다시 풀어요.</li></ol></div><div class="guide-card concept"><h2>답안 입력</h2><div class="solution-lines">'+fit('3√{2}')+'</div><p>근호 밖에 3, 근호 안에 2를 입력하면 됩니다. √2는 근호 밖을 비워 두고 근호 안에 2만 입력해도 되며, −√2는 근호 밖에 −만 입력하면 됩니다. 근호가 없는 답은 근호 밖만 입력하고 근호 안은 비워 두세요. 분수는 3/5, 음수는 −3으로 입력할 수 있어요. 근호 안에 넣는 유형에서는 +/− 부호 버튼으로 부호를 선택해요.</p><p class="small muted" style="margin-top:10px">‘가장 간단히’ 나타내라는 문제는 같은 값이라도 근호 안에 제곱인수가 남으면 오답 처리됩니다.</p></div><div class="guide-card concept"><h2>학습 기록</h2><p>현재 브라우저에 저장되며, 같은 주소에서 다시 열면 이어서 학습할 수 있어요. 브라우저 데이터를 지우거나 다른 기기에서는 기록이 이어지지 않습니다. 학생 이름이나 계정은 수집하지 않습니다.</p></div><div class="guide-card concept"><h2>교육과정</h2><p>2022 개정 교육과정 · 중학교 수학 [9수01-10] 근호를 포함한 식의 사칙계산 중 제곱근 곱셈의 원리와 계산을 다룹니다. 심화 단계는 이를 활용한 응용 문제입니다.</p></div><button id="helpHome" class="primary full" style="margin-top:16px">학습 시작하기</button></div>','help');action('helpHome',home);
+ if(examInProgress()){page='exam';return examPage()}
+ const titles=[
+ ['반복 연습','학습할 유형을 선택하면 10문제가 시작돼요. 답을 고를 때마다 정답과 해설을 확인하고, 어려울 때는 힌트를 활용하세요.'],
+ ['종합 시험',TYPE_COUNT+'개 유형 각각에서 10문제 연습의 최고 정답률이 90% 이상이면 응시할 수 있어요. '+EXAM_SIZE+'문제는 유형별 2개씩 출제하며 힌트 없이, 마지막 제출 후 채점해요. 80점 이상이면 단원 트로피를 한 개 획득하며, 이후 시험 성적이 낮아져도 유지돼요. 시험 중에는 학습 메뉴가 잠기며, 제출하거나 시험을 포기하면 다시 이용할 수 있어요.'],
+ ['오답노트','틀린 문제는 자동으로 저장돼요. 다시 풀어 힌트 없이 두 번 연속 맞히면 해결 완료로 표시됩니다.'],
+ ['내 기록','연습 결과와 숙달 여부를 확인하세요. 힌트 없이 완료한 10문제 연습에서 90% 이상을 두 회 연속 받으면 숙달로 표시됩니다.']
+ ];
+ base('<div class="record help-view"><h1>사용 안내</h1><p class="help-lead">반복의 끝에는 실력이 있다.</p><div class="guide-card"><ol class="guide-steps">'+titles.map(([title,body],i)=>'<li><span class="guide-number" aria-hidden="true">'+(i+1)+'</span><div><h2>'+esc(title)+'</h2><p>'+esc(body)+'</p></div></li>').join('')+'</ol></div><div class="guide-note"><b>알아두세요</b><ul><li>시간제한은 없습니다. 종이에 직접 계산해 보세요.</li><li>기록은 사용 중인 브라우저에 저장돼요. 같은 기기·브라우저·파일(또는 사이트)에서 학습하세요.</li><li>시험 점수와 트로피는 개인 학습용 브라우저 기록이며 공식 성적이 아니에요. 기기·브라우저 간 자동 동기화는 되지 않아요.</li><li>공용 기기에서는 개인 브라우저 프로필을 사용하세요. 같은 프로필을 쓰면 기록이 섞일 수 있어요.</li><li>기기를 바꾸거나 기존 HTML에서 홈페이지로 옮길 때, 브라우저 데이터를 지우기 전에 내 기록에서 백업하세요. 기록 복원은 현재 기록을 교체해요.</li><li>PC에서는 숫자 1~4로 답을 고르고 Enter 키로 다음 문제를 풀 수 있어요.</li></ul></div><button class="primary full" id="helpReturn">'+(helpReturn==='home'?'학습 시작하기 →':'이전 화면으로 돌아가기 →')+'</button></div>');
+ document.querySelector('#helpReturn').onclick=returnFromHelp;
 }
-const siteIntegrated=/(^|\/)learn\/[^/]+$/.test(location.pathname);
+function render(){if(examInProgress())page='exam';if((page==='practice'||page==='result')&&!data.session)page='home';if(page==='home')home();else if(page==='record')record();else if(page==='notebook')notebook();else if(page==='help')help();else if(page==='result')result();else if(page==='exam')examPage();else if(page==='examResult')examResult();else practice()}
+function home(){
+ if(examInProgress()){page='exam';return examPage()}
+ const s=getSession(),active=s&&!s.finished;
+ let cards=TOPICS.slice(0,TYPE_COUNT).map(t=>{let st=stat(t.id),checked=checkRecord(t.id),info=currentlyMastered(checked)?'숙달 확인':st.rounds10>0&&st.best10>=90?'90% 달성':checked.mastered?'복습 필요':checked.rounds?'힌트 없이 90% 이상 '+checked.streak+'/2회':st.attempt>0?'풀이 '+st.attempt+'문제 · 정확도 '+pct(st.correct,st.attempt)+'%':'';
+ return '<button class="topic '+(t.id===8?'mix':'')+'" data-topic="'+t.id+'"><span class="num">'+(t.id===8?'종합':t.id)+'</span><span><span class="name">'+esc(t.title)+'</span><span class="example">'+esc(t.example)+'</span>'+(info?'<span class="status">'+esc(info)+'</span>':'')+'</span><span class="arrow" aria-hidden="true">→</span></button>'}).join('');
+ base((siteIntegrated?'<a class="unit-back" href="../grade3.html?v=20261225-r14#unit-1">← 중학교 3학년 단원 목록</a>':'')+'<section class="hero"><div><p class="sub">중학교 3학년 · 2022 개정 교육과정 (2027학년도 적용)<br>Ⅰ. 실수와 그 계산</p><h1>제곱근의 곱셈</h1><p class="desc">기초부터 충분히 연습하고, 스스로 풀 수 있는지 확인해 보세요.</p></div><div class="heroMath" aria-hidden="true">'+formula('√{3}×√{12}=6')+'<span class="mini">'+formula('√{45}=3√{5}')+'</span></div></section>'+
+ (migrationNote?'<div class="resume"><span>기존 연습 기록과 검증된 오답노트를 옮겼습니다. 종합 시험 응시 자격은 새 10문제 연습으로 확인해요.</span><button class="secondary small-btn" id="dismiss">확인</button></div>':'')+
+ (active?'<div class="quick-card resume-card"><div><p class="sub">진행 중인 학습</p><h2>'+esc(s.notebookReview?'오답 다시 풀기':s.review?'집중 복습':topic(s.topic).title)+'</h2><p class="muted">'+s.attempt+' / '+s.limit+'문제 완료</p></div><button class="primary full" id="resume">이어서 풀기 →</button></div>':'')+
+ '<div class="section-row"><h2>학습할 유형</h2><span class="small muted">10문제씩 반복 연습</span></div><div class="topic-grid">'+cards+'</div>'+examEntryHTML()+
+ (s&&s.finished?'<div class="resume last-result" style="margin-top:18px"><div><b>최근 학습 결과</b><div class="small muted">'+esc(s.notebookReview?'오답 복습':topic(s.topic).title)+' · '+pct(s.correct,s.attempt)+'%</div></div><button class="secondary small-btn" id="lastResult">결과 다시 보기</button></div>':'')+
+ '<div class="notebook-shortcut"><div><b>누적 오답노트</b><p class="small muted">다시 풀어 볼 문제 '+noteCount()+'개</p></div><button class="secondary small-btn" id="openNotebook">오답노트 열기 →</button></div><p class="footer-note">수학의 정도(正道) · 수학 한걸음 v11 · 기록은 현재 브라우저에 저장됩니다.</p>');
+ function launch(id){
+  if(s&&!s.finished){
+   if(!s.notebookReview&&!s.review&&s.topic===id){page='practice';render();window.scrollTo(0,0);return}
+   if(s.attempt>0&&!confirm('진행 중인 연습을 마치고 새로 시작할까요? 이미 푼 문제의 기록은 남습니다.'))return;
+  }
+  start(id);
+ }
+ app.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>launch(+b.dataset.topic));
+ document.querySelector('#examStart').onclick=startExam;
+ const lastExam=app.querySelector('#lastExamResult');if(lastExam)lastExam.onclick=()=>{page='examResult';render();window.scrollTo(0,0)};
+ if(active)document.querySelector('#resume').onclick=()=>{page='practice';render();window.scrollTo(0,0)};
+ if(s&&s.finished)document.querySelector('#lastResult').onclick=()=>{page='result';render();window.scrollTo(0,0)};
+ document.querySelector('#openNotebook').onclick=goNotebook;
+ if(migrationNote)document.querySelector('#dismiss').onclick=()=>{migrationNote=false;home()};
+}
+function chooseType(s){
+ let types=s.review?s.reviewTypes:s.topic===8?range(1,TYPE_COUNT):[s.topic];
+ let least=Math.min(...types.map(t=>s.counts[t]||0)),candidates=types.filter(t=>(s.counts[t]||0)===least);
+ let missed=candidates.filter(t=>s.retry.includes(t));let type=pick(missed.length?missed:candidates);
+ s.retry=s.retry.filter(t=>t!==type);return type;
+}
+function makeNext(s){
+ if(s.notebookReview){
+  const id=s.noteIds[s.attempt],entry=data.notebook[id];if(!entry)throw Error('Missing notebook item');
+  s.currentNoteId=id;s.q={...entry.q,choices:entry.q.ox?['O','X']:shuffle(entry.q.choices)};s.selected=null;s.draft=null;s.hint=false;s.hintUsed=false;s.counts[s.q.type]=(s.counts[s.q.type]||0)+1;return;
+ }
+ let type=chooseType(s),q,oldest;
+ for(let i=0;i<2000;i++){let c=generate(type);let index=s.seen.lastIndexOf(c.key);if(index===-1){q=c;break}if(!oldest||index<oldest.index){oldest={q:c,index}}}
+ if(!q)throw Error('Question pool exhausted');s.seen.push(q.key);if(s.seen.length>160)s.seen.shift();s.counts[type]=(s.counts[type]||0)+1;s.q=q;s.selected=null;s.draft=null;s.hint=false;s.hintUsed=false;
+}
+function start(id,reviewTypes=[]){
+ if(examNavigationLocked())return;
+ if(!Number.isInteger(id)||id<1||id>TYPE_COUNT)return;
+ data.session={topic:id,limit:10,difficulty:1,assessment:false,attempt:0,correct:0,wrong:{},errors:{},counts:{},retry:[],seen:[],q:null,selected:null,hint:false,finished:false,review:reviewTypes.length>0,reviewTypes:[...new Set(reviewTypes)],logged:false,hintCount:0,wrongNoteIds:[],masteryEvaluated:false};makeNext(data.session);save();page='practice';render();window.scrollTo(0,0)
+}
+function startNotebook(ids){
+ if(examNavigationLocked())return;
+ let selected=[...new Set(ids)].filter(k=>Object.hasOwn(data.notebook,k)).slice(0,10);if(!selected.length)return;
+ const current=getSession();if(current&&!current.finished&&current.attempt>0&&!confirm('현재 학습을 마치고 오답을 다시 풀까요? 진행 중인 학습은 종료됩니다.'))return;
+ const types=[...new Set(selected.map(k=>data.notebook[k].q.type))];
+ data.session={topic:types.length===1?types[0]:8,limit:selected.length,difficulty:1,assessment:false,attempt:0,correct:0,wrong:{},errors:{},counts:{},retry:[],seen:[],q:null,selected:null,hint:false,finished:false,review:true,reviewTypes:types,logged:false,mistakes:[],assessed:[],assessmentStatsLogged:false,hintCount:0,notebookReview:true,noteIds:selected,resolvedThisRun:0};makeNext(data.session);save();page='practice';render();window.scrollTo(0,0)
+}
+function practice(){
+ if(examInProgress()){page='exam';return examPage()}
+ const s=getSession();if(s.finished){page='result';return result()}
+ const q=s.q,answered=s.selected!==null,correct=answered&&s.selected===q.correct,current=s.attempt+(answered?0:1),progress=Math.min(100,s.attempt/s.limit*100);
+ const choices=q.choices.map((v,i)=>'<button class="choice '+(answered?(v===q.correct?'good':v===s.selected?'wrong':''):'')+'" data-choice="'+i+'" '+(answered?'disabled':'')+' aria-label="'+esc(accessible(v))+'"><span class="key">'+(i+1)+'</span><span class="choice-content">'+formula(v)+'</span>'+(answered&&v===q.correct?'<span class="tag">정답</span>':answered&&v===s.selected?'<span class="tag">내 답</span>':'')+'</button>').join('');
+ let reason=q.reasons?.[s.selected]||'calc';
+ base('<div class="practice"><button class="back" id="back">'+(s.notebookReview?'← 오답노트':'← 학습 유형 선택')+'</button><div class="progress-header"><span>문제 '+current+' / '+s.limit+'</span><span>'+(s.attempt?'정답 '+s.correct+'개 · 정확도 '+pct(s.correct,s.attempt)+'%':'아직 풀기 전')+'</span></div><div class="progress" role="progressbar" aria-label="완료한 문제" aria-valuenow="'+s.attempt+'" aria-valuemin="0" aria-valuemax="'+s.limit+'"><div style="width:'+progress+'%"></div></div>'+
+ '<div class="practice-heading"><h1 class="practice-title">'+esc(s.notebookReview?'오답 다시 풀기':s.review?'틀린 유형 집중 복습':topic(s.topic).title)+'</h1><span class="level-label">'+(s.notebookReview?'오답 복습':'반복 연습')+'</span></div><div class="quiz-card"><div class="prompt">'+esc(q.prompt)+'</div><div class="equation-box '+(q.textExpr?'statement':'math')+'"><div class="formula-content">'+(q.textExpr?prose(q.expr):formula(q.expr))+'</div></div><div class="answers">'+choices+'</div>'+
+ (!answered?'<div class="toolsrow"><button class="secondary small-btn" id="hint" aria-expanded="'+s.hint+'">'+(s.hint?'힌트 닫기':'힌트 보기')+'</button><span class="small muted">종이에 직접 계산해 보세요.</span></div>':'')+
+ (!answered&&s.hint?'<div class="hint" role="status">'+prose(q.hint)+'</div>':'')+
+ (answered?'<div class="feedback '+(correct?'':'no')+'" role="status"><h3>'+(correct?'맞았습니다. 풀이를 확인해요.':'풀이의 어느 부분을 다시 확인할까요?')+'</h3><div class="explain">'+prose(q.explain)+'</div>'+(correct?'':'<div class="answer-line">정답: '+formula(q.correct)+'</div><div class="mistake-note"><b>다시 확인할 부분</b> · '+esc(CAUSES[reason])+'<br>'+esc(MESSAGES[reason])+'</div>')+'</div><button class="primary full next" id="next">'+(s.attempt>=s.limit?'연습 결과 보기':'다음 문제 →')+'</button>':'')+
+ '</div><p class="keyboard">키보드: 숫자 1~'+q.choices.length+' 선택 · Enter 다음 문제</p></div>');
+ app.querySelector('#back').onclick=s.notebookReview?goNotebook:goHome;
+ app.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>chooseAnswer(+b.dataset.choice));
+ let hb=app.querySelector('#hint');if(hb)hb.onclick=()=>{s.hint=!s.hint;if(s.hint){s.hintUsed=true;if(s.notebookReview){const n=data.notebook[s.currentNoteId];if(n){n.reviewStreak=0;n.updated=Date.now()}}}save();practice();app.querySelector('#hint')?.focus({preventScroll:true})};
+ let nb=app.querySelector('#next');if(nb)nb.onclick=next;
+}
+function chooseAnswer(i){
+ let s=getSession();if(page!=='practice'||!s||s.finished||s.selected!==null||!Number.isInteger(i)||i<0||i>=s.q.choices.length)return;
+ s.selected=s.q.choices[i];s.draft=null;s.attempt++;if(s.hintUsed)s.hintCount=(s.hintCount||0)+1;
+ let right=s.selected===s.q.correct,type=s.q.type,cause=s.q.reasons?.[s.selected]||'calc';
+ if(right)s.correct++;else{s.errors[cause]=(s.errors[cause]||0)+1;s.wrong[type]=(s.wrong[type]||0)+1;if(!s.retry.includes(type))s.retry.push(type)}
+ if(!right){let key=recordWrong(s.q,s.selected,s.notebookReview?'notebook':'practice');if(key){if(!Array.isArray(s.wrongNoteIds))s.wrongNoteIds=[];if(!s.wrongNoteIds.includes(key))s.wrongNoteIds.push(key)}}
+ else if(s.notebookReview){let n=data.notebook[s.currentNoteId];if(n){let was=noteResolved(n);n.reviewStreak=s.hintUsed?0:Math.min(2,n.reviewStreak+1);n.updated=Date.now();if(!was&&noteResolved(n))s.resolvedThisRun++}}
+ let st=mutableStat(type);st.attempt++;if(right)st.correct++;else st.errors[cause]=(st.errors[cause]||0)+1;
+ if(s.topic===8&&!s.review){let mix=mutableStat(8);mix.attempt++;if(right)mix.correct++}
+ commitPractice(s);save();practice();let nextBtn=document.querySelector('#next');if(nextBtn)nextBtn.focus({preventScroll:true})
+}
+function next(){
+ if(examNavigationLocked())return;
+ let s=getSession();if(!s||s.finished||s.selected===null)return;if(s.attempt>=s.limit)return finish();s.hintUsed=false;makeNext(s);save();practice();window.scrollTo(0,0)
+}
+function commitPractice(s){
+ if(!s||s.logged||s.review||s.notebookReview||s.limit!==10||s.attempt!==10)return false;
+ let st=mutableStat(s.topic),score=pct(s.correct,s.attempt);
+ st.rounds++;st.best=Math.max(st.best||0,score);st.rounds10++;st.best10=Math.max(st.best10||0,score);s.logged=true;
+ // Mastery is part of ordinary practice, not a separate assessment. Only
+ // unassisted full rounds are eligible; aided rounds leave mastery unchanged.
+ if(!s.hintCount){
+  let c=st.checks[1]||checkDefault();
+  c.rounds++;c.last=score;c.best=Math.max(c.best,score);c.streak=score>=90?Math.min(2,c.streak+1):0;if(c.streak>=2)c.mastered=true;
+  st.checks[1]=c;s.masteryEvaluated=true;
+ }
+ return true
+}
+function finish(){
+ if(examNavigationLocked())return;
+ const s=getSession();if(!s||s.attempt!==s.limit||s.finished)return;
+ commitPractice(s);s.finished=true;save();page='result';render();window.scrollTo(0,0)
+}
+function causeList(err){return Object.entries(err||{}).filter(([k,v])=>CAUSES[k]&&v>0).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="review-item"><strong>'+esc(CAUSES[k])+'</strong><span>'+v+'회</span></div>').join('')}
+function result(){
+ if(examInProgress()){page='exam';return examPage()}
+ const s=getSession();if(!s)return goHome();if(s.notebookReview)return notebookResult(s);
+ let score=pct(s.correct,s.attempt),wrong=Object.keys(s.wrong).map(Number),c=checkRecord(s.topic);
+ let wrongIds=[...new Set(s.wrongNoteIds||[])].filter(k=>Object.hasOwn(data.notebook,k));
+ base('<div class="results"><button class="back" id="back">← 학습 유형 선택</button><div class="result-card"><div class="score-head"><p class="sub">'+esc(s.review?'집중 복습':topic(s.topic).title)+'</p><h1>반복 연습 결과</h1><div class="result-score">'+score+'<small>%</small></div><p class="muted">연습한 문제의 정답률입니다.</p></div><div class="stats"><div class="stat"><strong>'+s.attempt+'</strong><span>푼 문제</span></div><div class="stat"><strong>'+s.correct+'</strong><span>맞힌 문제</span></div><div class="stat"><strong>'+(s.attempt-s.correct)+'</strong><span>틀린 문제</span></div></div>'+
+ (s.masteryEvaluated?'<div class="mastery-result"><b>'+(currentlyMastered(c)?'숙달 확인':'힌트 없이 90% 이상 연속 '+c.streak+'/2회')+'</b><p>힌트 없이 완료한 연습 결과를 기준으로 합니다.</p></div>':'')+
+ '<p class="small muted">힌트를 사용한 문제: '+(s.hintCount||0)+'개'+(s.hintCount?' · 힌트를 사용한 회차는 숙달 기록에 반영하지 않아요.':'')+'</p>'+
+ '<div class="actions"><button class="primary full" id="again">다시 10문제 풀기</button>'+
+ (wrong.length?'<button class="secondary full" id="reviewNotes">틀린 문제 다시 풀기'+(wrongIds.length?' ('+Math.min(10,wrongIds.length)+'문제)':'')+'</button>':'')+
+ '<button class="quiet full" id="home">학습 유형 선택</button></div>'+
+ (wrong.length?'<details class="result-more"><summary>틀린 유형과 실수 원인 보기 ('+(s.attempt-s.correct)+'문제)</summary><div class="result-more-body"><h3>틀린 유형</h3><div class="review-list">'+wrong.map(t=>'<div class="review-item"><strong>'+esc(topic(t).title)+'</strong><span>'+s.wrong[t]+'문제</span></div>').join('')+'</div><h3 style="margin-top:18px">선택지에 따른 실수 가능성</h3><div class="review-list">'+causeList(s.errors)+'</div></div></details>':'')+
+ '</div></div>');
+ document.querySelector('#back').onclick=goHome;document.querySelector('#home').onclick=goHome;
+ document.querySelector('#again').onclick=()=>start(s.topic,s.review?s.reviewTypes:[]);
+ if(wrong.length)document.querySelector('#reviewNotes').onclick=()=>{if(wrongIds.length)startNotebook(wrongIds);else{noteFilter='open';noteType=0;notePage=0;goNotebook()}};
+}
+let noteFilter='open',noteType=0,notePage=0;
+function notebookResult(s){
+ base('<div class="results"><button class="back" id="back">← 오답노트</button><div class="result-card"><div class="score-head"><p class="sub">오답 다시 풀기</p><h1>복습 결과</h1><div class="result-score">'+pct(s.correct,s.attempt)+'<small>%</small></div><p class="muted">힌트 없이 같은 문제를 두 번 연속 맞히면 해결한 것으로 표시됩니다.</p></div><div class="stats"><div class="stat"><strong>'+s.attempt+'</strong><span>푼 문제</span></div><div class="stat"><strong>'+s.correct+'</strong><span>맞힌 문제</span></div><div class="stat"><strong>'+s.resolvedThisRun+'</strong><span>새로 해결</span></div></div><div class="actions"><button class="primary full" id="returnNotes">오답노트로 돌아가기</button><button class="secondary full" id="repeatNotes">같은 오답 다시 풀기</button><button class="quiet full" id="home">학습 유형 선택</button></div></div></div>');
+ document.querySelector('#back').onclick=goNotebook;document.querySelector('#returnNotes').onclick=goNotebook;document.querySelector('#repeatNotes').onclick=()=>startNotebook(s.noteIds);document.querySelector('#home').onclick=goHome;
+}
+function notebook(){
+ if(examInProgress()){page='exam';return examPage()}
+ let items=Object.entries(data.notebook),open=items.filter(([,n])=>!noteResolved(n)).length;
+ let filtered=items.filter(([,n])=>(noteType===0||n.q.type===noteType)&&(noteFilter==='all'||(noteFilter==='open'?!noteResolved(n):noteResolved(n)))).sort((a,b)=>b[1].updated-a[1].updated||a[0].localeCompare(b[0]));
+ let pages=Math.max(1,Math.ceil(filtered.length/12));notePage=Math.max(0,Math.min(notePage,pages-1));let shown=filtered.slice(notePage*12,notePage*12+12);
+ let cards=shown.map(([id,n],i)=>'<article class="note-card"><div class="note-head"><div><b>'+esc(topic(n.q.type).title)+'</b><div class="small muted">오답 '+n.wrongCount+'회 · '+(noteResolved(n)?'해결 완료':'힌트 없는 연속 정답 '+n.reviewStreak+'/2회')+'</div></div><button class="secondary small-btn" data-note-index="'+i+'">다시 풀기</button></div><p class="note-prompt">'+esc(n.q.prompt)+'</p><div class="note-formula">'+(n.q.textExpr?prose(n.q.expr):formula(n.q.expr))+'</div><details class="note-detail"><summary>최근 오답·정답·해설 보기</summary><div class="note-detail-body"><p>최근 선택: '+formula(n.lastSelected)+'　정답: '+formula(n.q.correct)+'</p><p>'+prose(n.q.explain)+'</p></div></details></article>').join('');
+ base('<div class="record notebook-view"><h1>누적 오답노트</h1><p class="muted" style="margin-top:8px">틀린 문제를 모아 다시 풉니다. 힌트 없이 2회 연속 맞히면 해결 완료로 표시됩니다.</p><div class="stats"><div class="stat"><strong>'+items.length+'</strong><span>누적 문제</span></div><div class="stat"><strong>'+open+'</strong><span>복습 필요</span></div><div class="stat"><strong>'+(items.length-open)+'</strong><span>해결 완료</span></div></div><div class="note-controls"><div class="settings note-filters" role="group" aria-label="오답 상태">'+[['open','복습 필요'],['all','전체'],['resolved','해결 완료']].map(([k,t])=>'<button class="'+(noteFilter===k?'selected':'')+'" data-note-filter="'+k+'" aria-pressed="'+(noteFilter===k)+'">'+t+'</button>').join('')+'</div><label class="note-select"><span>유형</span><select id="noteType" aria-label="오답 유형"><option value="0">전체 유형</option>'+TOPICS.slice(0,TYPE_COUNT).map(t=>'<option value="'+t.id+'" '+(noteType===t.id?'selected':'')+'>'+esc(t.title)+'</option>').join('')+'</select></label></div>'+
+ (filtered.length?'<button class="primary full" id="batchReview">이 목록에서 '+Math.min(10,filtered.length)+'문제 다시 풀기</button><div class="note-list">'+cards+'</div>'+(pages>1?'<div class="note-pager"><button class="secondary small-btn" id="prevNotes" '+(notePage===0?'disabled':'')+'>이전</button><span>'+(notePage+1)+' / '+pages+'</span><button class="secondary small-btn" id="nextNotes" '+(notePage===pages-1?'disabled':'')+'>다음</button></div>':''):'<div class="empty-note">'+(items.length?'조건에 해당하는 오답이 없습니다.':'아직 저장된 오답이 없습니다. 연습에서 틀리면 자동으로 저장됩니다.')+'</div>')+'<p class="footer-note">다시 틀리거나 힌트를 사용하면 연속 정답이 초기화됩니다. 오답노트는 내 기록에서 백업할 수 있어요.</p></div>');
+ app.querySelectorAll('[data-note-filter]').forEach(b=>b.onclick=()=>{noteFilter=b.dataset.noteFilter;notePage=0;notebook()});
+ app.querySelector('#noteType').onchange=e=>{noteType=+e.target.value;notePage=0;notebook()};
+ app.querySelectorAll('[data-note-index]').forEach(b=>b.onclick=()=>startNotebook([shown[+b.dataset.noteIndex][0]]));
+ if(filtered.length)app.querySelector('#batchReview').onclick=()=>startNotebook(filtered.slice(0,10).map(([id])=>id));
+ if(pages>1){app.querySelector('#prevNotes').onclick=()=>{if(notePage>0){notePage--;notebook();window.scrollTo(0,0)}};app.querySelector('#nextNotes').onclick=()=>{if(notePage<pages-1){notePage++;notebook();window.scrollTo(0,0)}}}
+}
+// 백업의 학습 기록과 시험 통계를 복원하기 전에 구조와 값의 범위를 검사한다.
+function validBackupRecords(o){
+ const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+ const integer=(n,max=100000000)=>Number.isInteger(n)&&n>=0&&n<=max;
+ if(!obj(o)||!obj(o.stats)||(o.unitId!==undefined&&o.unitId!==UNIT_ID))return false;
+ if(!validWebsiteArchive(o.legacyWebsite)||(o.legacyWebsiteHandled!==undefined&&typeof o.legacyWebsiteHandled!=='boolean'))return false;
+ const allowed=new Set(TOPICS.map(t=>String(t.id)));
+ for(const [id,s] of Object.entries(o.stats)){
+  if(!allowed.has(id)||!obj(s)||!integer(s.attempt)||!integer(s.correct)||s.correct>s.attempt||!integer(s.rounds)||!integer(s.best,100)||(s.best>0&&s.correct===0)||s.rounds>s.attempt)return false;
+  for(const k of ['qualifiedRounds','rounds10','checkAttempt','checkCorrect','legacyRounds'])if(s[k]!==undefined&&!integer(s[k]))return false;
+  for(const k of ['qualifiedBest','best10','legacyBest'])if(s[k]!==undefined&&!integer(s[k],100))return false;
+  if((s.qualifiedRounds??0)>s.rounds||(s.rounds10??0)>s.rounds||(s.checkAttempt??0)>s.attempt||(s.checkCorrect??0)>Math.min(s.correct,s.checkAttempt??0))return false;
+  if(o.version===VERSION){
+   const rounds=s.rounds10??0,best=s.best10??0;
+   if(!feasibleTenRounds(s,rounds,best)||best>s.best)return false;
+  }
+  if(s.checks!==undefined){
+   if(!obj(s.checks))return false;
+   for(const c of Object.values(s.checks)){
+    if(!obj(c)||!integer(c.rounds)||!integer(c.best,100)||!integer(c.last,100)||!integer(c.streak,2)||typeof c.mastered!=='boolean'||c.streak>c.rounds||c.last>c.best||(c.streak>0&&c.last<90)||(c.mastered&&(c.rounds<2||c.best<90))||(!c.rounds&&(c.best||c.last||c.streak||c.mastered)))return false;
+   }
+  }
+ }
+ if(o.version===VERSION&&o.examRecord===undefined)return false;
+ if(o.examRecord!==undefined){
+  const r=o.examRecord;
+  if(!obj(r)||r.unitId!==UNIT_ID||!integer(r.attempts)||!integer(r.bestCorrect,EXAM_SIZE)||!integer(r.lastCorrect,EXAM_SIZE)||r.lastCorrect>r.bestCorrect||(!r.attempts&&(r.bestCorrect||r.lastCorrect)))return false;
+ }
+ return true;
+}
+function record(){
+ if(examInProgress()){page='exam';return examPage()}
+ const st=TOPICS.slice(0,TYPE_COUNT).map(t=>stat(t.id));let total=st.reduce((a,b)=>a+b.attempt,0),correct=st.reduce((a,b)=>a+b.correct,0),covered=range(1,TYPE_COUNT).filter(isMastered).length,allErrors={};for(let s of st)for(let [k,v] of Object.entries(s.errors||{}))allErrors[k]=(allErrors[k]||0)+v;
+ base('<div class="record"><h1>나의 학습 기록</h1><p class="muted" style="margin-top:8px">연습한 문제와 숙달 여부를 확인할 수 있어요.</p><div class="stats"><div class="stat"><strong>'+total+'</strong><span>푼 문제</span></div><div class="stat"><strong'+(total?'':' class="stat-empty"')+'>'+(total?pct(correct,total)+'%':'아직 학습 전')+'</strong><span>누적 정답률</span></div><div class="stat"><strong>'+covered+'/'+TYPE_COUNT+'</strong><span>숙달 유형</span></div></div><div class="result-card"><h2>유형별 연습 및 숙달 기록</h2>'+TOPICS.slice(0,TYPE_COUNT).map(t=>{let s=stat(t.id);let rate=pct(s.correct,s.attempt);return '<div class="record-row"><div><b>'+esc(t.title)+'</b><div class="bar"><div style="width:'+rate+'%"></div></div></div><div class="right">'+(s.attempt?'누적 '+rate+'% · '+s.correct+'/'+s.attempt:'아직 연습 전')+(s.rounds?'<br>완료 '+s.rounds+'회 · 연습 최고 '+s.best+'%':'')+(s.rounds10?'<br>10문제 최고 '+s.best10+'%':'')+'<br>숙달: '+esc(masteryText(t.id))+(checkRecord(t.id).rounds?'<br>최근 힌트 없는 기록 '+checkRecord(t.id).last+'점':'')+'</div></div>'}).join('')+'</div>'+
+ examRecordHTML()+
+ (Object.keys(allErrors).length?'<div class="result-card"><h2>다시 확인할 부분</h2><div class="review-list">'+causeList(allErrors)+'</div><p class="small muted" style="margin-top:10px">선택한 오답을 토대로 추정한 실수 유형입니다.</p></div>':'')+
+ '<div class="actions"><button class="primary full" id="home">학습하러 가기 →</button></div><details class="result-more record-management"><summary>기록 관리 (백업·복원·초기화)</summary><div class="result-more-body"><p class="small muted">학습 통계, 오답노트, 시험 기록과 트로피는 현재 브라우저에 저장됩니다. 기기 변경이나 브라우저 데이터 삭제 전에 백업하세요. 백업에는 진행 중인 연습·시험은 포함되지 않으며, 복원하면 현재 기록이 교체됩니다. 이전 홈페이지 원본은 별도 보관되며 초기화 후 자동으로 다시 합산되지 않습니다.</p>'+websiteArchiveMarkup()+'<div class="backup-row"><button class="secondary full" id="export">기록 백업</button><button class="secondary full" id="import">기록 복원</button><input type="file" id="importFile" accept=".json,application/json" hidden></div><button class="danger secondary full" id="clear">학습 기록 초기화</button></div></details></div>');
+ document.querySelector('#home').onclick=goHome;
+ document.querySelector('#clear').onclick=()=>{if(examNavigationLocked())return;if(confirm('이 기기에 저장된 학습 기록, 오답노트, 시험 기록과 트로피, 진행 중인 학습을 모두 삭제할까요? (이전 홈페이지의 원본 저장 키는 보존하되 자동 이전하지 않습니다.)')){data=blank();restoreWebsiteFields({});save(true);record()}};
+ bindWebsiteArchive();
+ document.querySelector('#export').onclick=()=>{let blob=new Blob([JSON.stringify({app:BACKUP_ID,unitId:UNIT_ID,version:VERSION,stats:data.stats,notebook:data.notebook,examRecord:data.examRecord,legacyWebsiteHandled:data.legacyWebsiteHandled,legacyWebsite:data.legacyWebsite,mode:10,difficulty:1,learning:'practice'},null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='수학한걸음_1-4_학습기록.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+ let fileInput=document.querySelector('#importFile');document.querySelector('#import').onclick=()=>fileInput.click();fileInput.onchange=async()=>{if(examNavigationLocked()){fileInput.value='';return}let f=fileInput.files?.[0];if(!f)return;try{if(f.size>15000000)throw Error();let o=JSON.parse(await f.text());if(examNavigationLocked())return;if(o.app!==BACKUP_ID||![4,VERSION].includes(o.version)||(o.version===VERSION&&o.unitId!==UNIT_ID)||!validBackupRecords(o))throw Error();const restoredNotes=cleanNotebook(o.notebook);if(o.version>=4&&(!o.notebook||typeof o.notebook!=='object'||Array.isArray(o.notebook)||Object.keys(restoredNotes).length!==Object.keys(o.notebook).length))throw Error();if(confirm('백업의 학습 기록, 오답노트, 시험 기록과 트로피로 현재 기록을 교체할까요? 진행 중인 문제는 초기화됩니다.')){data=blank();restoreWebsiteFields(o);data.stats=cleanStats(o.stats);data.notebook=restoredNotes;data.examRecord=cleanExamRecord(o.examRecord);save(true);record()}}catch(e){alert('수학 한걸음에서 만든 올바른 백업 파일을 선택해 주세요.')}finally{fileInput.value=''}};
+}
+const brandLink=document.querySelector('#brand');
+const siteIntegrated=typeof location!=='undefined'&&/(^|\/)learn\/[^/]+$/.test(location.pathname);
 if(siteIntegrated){
- document.documentElement.classList.add('site-integrated');$('#siteNav').hidden=false;$('#brand').href='../?v=20261225-r11';$('#brand').setAttribute('aria-label','수학의 정도 홈페이지로 돌아가기');let logo=$('#siteLogo'),fallback=$('#brandFallback');logo.onload=()=>{logo.hidden=false;fallback.hidden=true};logo.onerror=()=>{logo.hidden=true;fallback.hidden=false};logo.src='../logo.png';
-}else $('#brand').onclick=e=>{e.preventDefault();home()};
-action('homeNav',home);action('noteNav',notebook);action('recordNav',record);action('helpNav',help);
-document.addEventListener('keydown',e=>{
- if(page!=='practice'||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;let s=current();if(!s||s.finished)return;
- if(e.target?.matches('input,textarea,select,button,a'))return;
- if(e.key==='Enter'){e.preventDefault();s.graded?advance():submit()}
- if(!s.graded&&s.questions[s.index].expected.kind==='choice'&&/^[1-4]$/.test(e.key)){document.querySelectorAll('[data-choice]')[+e.key-1]?.click()}
+ document.documentElement.classList.add('site-integrated');document.querySelector('#siteNav').hidden=false;
+ brandLink.href='../?v=20261225-r11';brandLink.setAttribute('aria-label','수학의 정도 홈페이지로 돌아가기');
+ const logo=document.querySelector('#siteLogo'),fallback=document.querySelector('#brandFallback');
+ logo.onload=()=>{logo.hidden=false;fallback.hidden=true};logo.onerror=()=>{logo.hidden=true;fallback.hidden=false};logo.src='../logo.png';
+}
+brandLink.onclick=e=>{if(examNavigationLocked()||!siteIntegrated)e?.preventDefault?.();if(!siteIntegrated)goHome()};
+document.querySelector('#siteNav').onclick=e=>{if(examNavigationLocked())e?.preventDefault?.()};
+document.querySelector('#homeNav').onclick=goHome;document.querySelector('#recordNav').onclick=goRecord;document.querySelector('#noteNav').onclick=goNotebook;document.querySelector('#helpNav').onclick=goHelp;
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ if(page==='exam'){const ex=currentExam();if(!ex||ex.finished)return;const target=e.target;if(target&&['INPUT','TEXTAREA','SELECT'].includes(target.tagName))return;
+  if(/^[1-4]$/.test(e.key)&&+e.key<=ex.questions[ex.index].choices.length){e.preventDefault();chooseExamAnswer(+e.key-1)}
+  else if(e.key==='Enter'&&!target?.closest?.('button,a,input,textarea,select,[role="button"]')&&ex.index<EXAM_SIZE-1){e.preventDefault();moveExam(1)}
+  return;
+ }
+ if(page!=='practice')return;let s=getSession();if(!s||s.finished)return;let target=e.target;if(target&&['INPUT','TEXTAREA','SELECT'].includes(target.tagName))return;
+ if(/^[1-4]$/.test(e.key)&&s.selected===null&&+e.key<=s.q.choices.length){e.preventDefault();chooseAnswer(+e.key-1)}
+ else if(e.key==='Enter'&&!target?.closest?.('button,a,input,textarea,select,[role="button"]')&&s.selected!==null){e.preventDefault();next()}
 });
-home();
+if(typeof window.addEventListener==='function')window.addEventListener('storage',e=>{if((e.key===KEY||e.key===null)&&(e.newValue!==lastStorage||e.key===null)){storageBlocked='external';storageOK=false;render()}});
+
+window.addEventListener('beforeunload',e=>{if(examInProgress()){e.preventDefault();e.returnValue=''}});
+migrateWebsiteRecords();
+render();
+
 
 </script><script>
 window.addEventListener('storage',function(e){
  if(e.key!=='mathkoni.progress.restore.v1'||!e.newValue)return;
- try{if(JSON.parse(e.newValue).keys.includes('mathkoni-sqrt-multiplication-v1'))location.reload()}catch{}
+ try{if(JSON.parse(e.newValue).keys.some(k=>["math_step_grade3_u1_4_standard_v7","mathkoni-sqrt-multiplication-v1"].includes(k)))location.reload()}catch{}
 });
 </script>
 </body></html>

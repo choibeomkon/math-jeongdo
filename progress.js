@@ -12,11 +12,11 @@
         {id:1,title:'Ⅰ. 실수와 그 계산',units:[
           ['math_step_sqrt_v1','1-1 제곱근의 뜻과 표현','sqrt-meaning.html','sqrt',{id:'grade3-1-1',size:14},'20261225-r12'],
           ['math_step_sqrt_properties_v1','1-2 제곱근의 성질과 대소 관계','sqrt-properties.html','properties',{id:'grade3-1-2',size:14},'20261225-r13'],
-          ['math_step_irrational_real_v1','1-3 무리수와 실수','irrational-real.html','irrational',null,'20261225-r11'],
-          ['mathkoni-sqrt-multiplication-v1','1-4 제곱근의 곱셈','sqrt-multiplication.html','multiplication',null,'20261225-r11'],
-          ['mathkoni.sqrt-division.v1','1-5 제곱근의 나눗셈','sqrt-division.html','division',null,'20261225-r11'],
-          ['mathkoni_grade3_sqrt_addsub_v1','1-6 제곱근의 덧셈과 뺄셈','sqrt-addition-subtraction.html','addition',null,'20261225-r11'],
-          ['mathkoni.real-comparison.v1','1-7 실수의 대소 관계','real-number-comparison.html','comparison',null,'20261225-r11']
+          ['math_step_grade3_u1_3_unified_v1','1-3 무리수와 실수','irrational-real.html','irrational',{id:'grade3-1-3',size:14},'20261225-r14','math_step_irrational_real_v1',7],
+          ['math_step_grade3_u1_4_standard_v7','1-4 제곱근의 곱셈','sqrt-multiplication.html','multiplication',{id:'grade3-1-4',size:14},'20261225-r14','mathkoni-sqrt-multiplication-v1',7],
+          ['math_step_grade3_u1_5_standard_v7','1-5 제곱근의 나눗셈','sqrt-division.html','division',{id:'grade3-1-5',size:14},'20261225-r14','mathkoni.sqrt-division.v1',7],
+          ['math_step_grade3_u1_6_standard_v7','1-6 제곱근의 덧셈과 뺄셈','sqrt-addition-subtraction.html','addition',{id:'grade3-1-6',size:10},'20261225-r14','mathkoni_grade3_sqrt_addsub_v1',7],
+          ['math_step_grade3_u1_7_unified_v1','1-7 실수의 대소 관계','real-number-comparison.html','comparison',{id:'grade3-1-7',size:14},'20261225-r14','mathkoni.real-comparison.v1',5]
         ]},
         {id:2,title:'Ⅱ. 다항식의 곱셈과 인수분해',units:[]},
         {id:3,title:'Ⅲ. 이차방정식',units:[]},
@@ -32,6 +32,8 @@
   const semesterUnits=semester=>semester.groups.flatMap(group=>group.units);
   const gradeUnits=grade=>grade.semesters.flatMap(semesterUnits);
   const units=curriculum.flatMap(gradeUnits);
+  const keys=unit=>[unit[0],...(unit[6]?[unit[6]]:[])];
+  const registry=new Map(units.flatMap(unit=>keys(unit).map(key=>[key,unit])));
   const $=id=>document.getElementById(id);
   const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
   const num=x=>Number.isSafeInteger(x)&&x>=0;
@@ -47,7 +49,7 @@
       return Object.keys(x).every(k=>!['__proto__','constructor','prototype'].includes(k)&&walk(x[k],d+1));
     }; return walk(value,0);
   }
-  function valid(unit,x){
+  function validLegacy(unit,x){
     if(!obj(x)||!blankSession(x.session)||!safeTree(x))return false;
     switch(unit[3]){
       case 'sqrt': return [1,2,3,4,5,6,7].includes(x.version)&&obj(x.stats)&&(x.notebook===undefined||obj(x.notebook))&&blankSession(x.exam)&&(x.examRecord===undefined||(obj(x.examRecord)&&x.examRecord.unitId==='grade3-1-1'&&num(x.examRecord.attempts)&&num(x.examRecord.bestCorrect)&&x.examRecord.bestCorrect<=14&&num(x.examRecord.lastCorrect)&&x.examRecord.lastCorrect<=x.examRecord.bestCorrect));
@@ -60,16 +62,37 @@
       default:return false;
     }
   }
-  function read(unit){
-    const raw=localStorage.getItem(unit[0]); if(raw===null)return null;
+  function valid(unit,x,key=unit[0]){
+    if(!unit[6]||key===unit[6])return validLegacy(unit,x);
+    if(!obj(x)||!blankSession(x.session)||!blankSession(x.exam)||!obj(x.stats)||!obj(x.notebook))return false;
+    // Embedded legacy record is checked as parsed JSON, not as a potentially large escaped string.
+    const archive=x.legacyWebsite, rest={...x};delete rest.legacyWebsite;
+    if(!safeTree(rest))return false;
+    const versions=['irrational','multiplication'].includes(unit[3])?[4,7]:unit[3]==='comparison'?[4,5]:[1,2,3,4,5,6,7];
+    if(!versions.includes(x.version))return false;
+    const r=x.examRecord;
+    if(r!==undefined&&(!obj(r)||r.unitId!==unit[4].id||!num(r.attempts)||!num(r.bestCorrect)||r.bestCorrect>unit[4].size||!num(r.lastCorrect)||r.lastCorrect>r.bestCorrect))return false;
+    if(archive!==null&&archive!==undefined){
+      if(!obj(archive)||archive.sourceKey!==unit[6]||typeof archive.raw!=='string'||archive.raw.length>1500000||!num(archive.importedAttempts)||archive.importedAttempts>100000000)return false;
+      try{if(!validLegacy(unit,JSON.parse(archive.raw)))return false}catch{return false}
+    }
+    return true;
+  }
+  function readKey(unit,key){
+    const raw=localStorage.getItem(key); if(raw===null)return null;
     let value;try{value=JSON.parse(raw)}catch{throw Error(unit[1]+' 기록 형식을 확인할 수 없습니다.')}
-    if(!valid(unit,value))throw Error(unit[1]+' 기록 형식을 확인할 수 없습니다.');
+    if(!valid(unit,value,key))throw Error(unit[1]+' 기록 형식을 확인할 수 없습니다.');
     return value;
   }
-  function count(unit,x){
+  function read(unit){
+    const current=readKey(unit,unit[0]),old=unit[6]?readKey(unit,unit[6]):null;
+    return {value:current||old,legacy:!current&&!!old};
+  }
+  function count(unit,x,legacy=false){
     if(!x)return [0,0];
     let pairs=[];
-    switch(unit[3]){
+    if(unit[6]&&!legacy)pairs=Object.entries(x.stats).filter(([k])=>Number(k)>=1&&Number(k)<=unit[4].size/2).map(([,s])=>[s?.attempt,s?.correct]);
+    else switch(unit[3]){
       case 'sqrt':case 'properties':pairs=Object.entries(x.stats).filter(([k])=>/^[1-7]$/.test(k)).map(([,s])=>[s?.attempt,s?.correct]);break;
       case 'irrational':return [x.total,x.correct];
       case 'multiplication':pairs=Object.values(x.stats).map(s=>[s?.attempt,s?.correct]);break;
@@ -110,16 +133,18 @@
     const box=el('div','topic-metric');box.append(el('span','metric-label',label),el('strong','metric-value',value));return box;
   }
   function topicPanel(unit,record,openState){
-    const x=record.value,invalid=record.invalid,got=earned(unit,x),active=examActive(unit,x);
+    const x=record.value,invalid=record.invalid,legacy=record.legacy,got=earned(unit,x),active=examActive(unit,x);
     const meta=invalid?{text:'기록 확인 필요',cls:'summary-meta'}:
       got?{text:'🏆 획득',cls:'summary-meta trophy-earned'}:
+      legacy?{text:'이전 기록',cls:'summary-meta'}:
       unit[4]?{text:active?'시험 진행 중':'미획득',cls:'summary-meta'}:
       {text:x?'기록 있음':'학습 전',cls:'summary-meta'};
     const item=panel('topic:'+unit[0],'topic-panel',unit[1],meta,openState);
     const content=item.body;
     if(invalid)content.append(el('p','record-note','기존 기록을 읽을 수 없습니다. 해당 학습 도구에서 기록을 확인하세요.'));
     else{
-      const [total,correct]=count(unit,x);
+      const [total,correct]=count(unit,x,legacy);
+      if(legacy)content.append(el('p','record-note','학습하기를 누르면 호환되는 이전 풀이 기록이 이전되고 원본은 보관됩니다.'));
       if(!x)content.append(el('p','record-note','아직 저장된 학습 기록이 없습니다.'));
       const grid=el('div','topic-metrics');
       grid.append(metric('누적 풀이',format(total)+'문항'),metric('정답률',total?Math.round(correct/total*100)+'%':'—'));
@@ -133,7 +158,7 @@
         content.append(el('p','record-note','응시 '+format(r.attempts)+'회 · 최근 '+Math.round(r.lastCorrect/unit[4].size*100)+'점'+(active?' · 시험 진행 중':'')));
       }else if(active)content.append(el('p','record-note','종합시험 진행 중'));
     }
-    const a=el('a','progress-link',x?.session&&!x.session.finished||active?'이어서 학습':'학습하기');
+    const a=el('a','progress-link',!legacy&&(x?.session&&!x.session.finished||active)?'이어서 학습':'학습하기');
     a.href='learn/'+unit[2]+'?v='+unit[5];
     a.setAttribute('aria-label',unit[1]+' '+a.textContent);
     content.append(a);
@@ -145,7 +170,7 @@
     list.replaceChildren();
     const records=new Map();let recorded=0,invalid=0;
     for(const unit of units){
-      try{const x=read(unit);if(x)recorded++;records.set(unit[0],{value:x,invalid:false})}
+      try{const r=read(unit);if(r.value)recorded++;records.set(unit[0],{...r,invalid:false})}
       catch{records.set(unit[0],{value:null,invalid:true});invalid++}
     }
     const eligible=units.filter(u=>u[4]),got=eligible.filter(u=>earned(u,records.get(u[0]).value)).length;
@@ -176,7 +201,7 @@
   }
   function snapshot(){
     const records={};
-    for(const unit of units){const value=read(unit);if(value!==null)records[unit[0]]=value}
+    for(const unit of units)for(const key of keys(unit)){const value=readKey(unit,key);if(value!==null)records[key]=value}
     if(!Object.keys(records).length)throw Error('백업할 학습 기록이 없습니다.');
     return {format:FORMAT,version:VERSION,createdAt:new Date().toISOString(),records};
   }
@@ -193,10 +218,11 @@
   function validate(file){
     if(!obj(file)||file.format!==FORMAT||file.version!==VERSION||!obj(file.records)||typeof file.createdAt!=='string'||!Number.isFinite(Date.parse(file.createdAt)))throw Error('수학의 정도에서 만든 전체 학습현황 백업 파일을 선택해 주세요.');
     const entries=Object.entries(file.records);
-    if(!entries.length||entries.length>units.length)throw Error('백업에 복원할 소단원 기록이 없습니다.');
-    for(const [key,value] of entries){const unit=units.find(u=>u[0]===key);if(!unit||!valid(unit,value))throw Error('백업 파일의 기록 형식이 잘못되었거나 지원하지 않습니다.')}
+    if(!entries.length||entries.length>registry.size)throw Error('백업에 복원할 소단원 기록이 없습니다.');
+    for(const [key,value] of entries){const unit=registry.get(key);if(!unit||!valid(unit,value,key))throw Error('백업 파일의 기록 형식이 잘못되었거나 지원하지 않습니다.')}
     return entries;
   }
+  function restoreUnits(entries){return [...new Set(entries.map(([key])=>registry.get(key)))];}
   function clearPreview(){staged=null;$('preview').hidden=true;$('preview-list').replaceChildren();$('file').value=''}
   async function select(){
     const f=$('file').files?.[0];if(!f)return;
@@ -204,24 +230,27 @@
     try{
       if(f.size>LIMIT)throw Error('백업 파일이 너무 큽니다.');
       const payload=JSON.parse(await f.text()),entries=validate(payload);staged=entries;
-      $('preview-info').textContent=entries.length+'개 소단원 · 백업 날짜 '+new Date(payload.createdAt).toLocaleString('ko-KR');
-      for(const [key] of entries){const li=document.createElement('li');li.textContent=units.find(u=>u[0]===key)[1]+(localStorage.getItem(key)!==null?' (현재 기록 교체)':' (새 기록)');$('preview-list').append(li)}
+      const affected=restoreUnits(entries);
+      $('preview-info').textContent=affected.length+'개 소단원 · 백업 날짜 '+new Date(payload.createdAt).toLocaleString('ko-KR');
+      for(const unit of affected){const li=document.createElement('li');li.textContent=unit[1]+(keys(unit).some(key=>localStorage.getItem(key)!==null)?' (현재 기록 교체)':' (새 기록)');$('preview-list').append(li)}
       $('preview').hidden=false;message('복원할 기록을 확인해 주세요. 아직 현재 기록은 변경되지 않았습니다.');
       $('restore').focus();
     }catch(e){clearPreview();message(e instanceof SyntaxError?'파일을 읽을 수 없습니다. 올바른 JSON 백업 파일을 선택해 주세요.':e.message||'백업 파일을 확인할 수 없습니다.')}
   }
   function restore(){
     if(!staged)return;
-    const old=new Map(),changed=[];
+    const old=new Map(),changed=[],affected=restoreUnits(staged),incoming=new Map(staged);
     try{
-      for(const [key] of staged)old.set(key,localStorage.getItem(key));
-      for(const [key,value] of staged){localStorage.setItem(key,JSON.stringify(value));changed.push(key)}
+      for(const unit of affected)for(const key of keys(unit))old.set(key,localStorage.getItem(key));
+      // Restore all known keys of the selected logical units, including removal of keys
+      // absent from their backup. Other units are never changed.
+      for(const key of old.keys()){if(incoming.has(key))localStorage.setItem(key,JSON.stringify(incoming.get(key)));else localStorage.removeItem(key);changed.push(key)}
       localStorage.setItem(SIGNAL,JSON.stringify({keys:changed,at:Date.now()}));
     }catch(e){
       let rollback=true;for(const key of changed){try{const previous=old.get(key);if(previous===null)localStorage.removeItem(key);else localStorage.setItem(key,previous)}catch{rollback=false}}
       message(rollback?'저장 공간 부족 또는 브라우저 제한으로 복원하지 못했습니다. 기존 기록은 유지했습니다.':'복원이 중단되었습니다. 백업 파일을 보관하고 저장 공간을 확인한 뒤 다시 시도하세요.');return;
     }
-    const n=staged.length;clearPreview();render();message(n+'개 소단원의 기록을 복원했습니다. 학습하기를 눌러 이어서 공부하세요.');
+    const n=affected.length;clearPreview();render();message(n+'개 소단원의 기록을 복원했습니다. 학습하기를 눌러 이어서 공부하세요.');
   }
   $('backup').addEventListener('click',download);
   $('upload').addEventListener('click',()=>$('file').click());
