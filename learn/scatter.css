@@ -5,7 +5,7 @@
 .draw-frame .axes{stroke:#42423e;stroke-width:.55}
 .draw-frame text{fill:#343431;stroke:none;font:500 4.9px system-ui,sans-serif;text-anchor:middle}
 .draw-cells{display:grid;position:absolute;inset:4.54545% 4.54545% 13.63636% 13.63636%;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr)}
-.draw-plane .draw-cells button[data-xy]{display:grid;place-items:center;padding:0;border:none;background:transparent;width:100%;height:100%;min-width:0;min-height:0;margin:0;border-radius:50%;box-shadow:none;touch-action:manipulation;cursor:crosshair}
+.draw-plane .draw-cells button[data-xy]{display:grid;grid-template-columns:100%;grid-template-rows:100%;place-items:center;padding:0;border:none;background:transparent;width:100%;height:100%;min-width:0;min-height:0;margin:0;border-radius:50%;box-shadow:none;touch-action:manipulation;cursor:crosshair}
 .draw-plane .draw-cells [data-xy]::before{content:"";width:14%;aspect-ratio:1;background:#a7a7a0;border-radius:50%}
 .draw-plane .draw-cells [data-xy][aria-pressed=true]::before{width:51%;background:#252523;box-shadow:0 0 0 1.5px #fff}
 .draw-plane .draw-cells button[data-xy]:focus-visible{outline:2px solid #666;outline-offset:-2px}
