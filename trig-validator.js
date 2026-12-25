@@ -41,6 +41,8 @@ function trigSessionValid(s,n,notes,questionOK,causeOK){
    (s.selected!==null&&!s.q.choices.includes(s.selected))||typeof s.finished!=='boolean'||(s.finished&&s.attempt!==s.limit)||
    (s.selected===null&&s.attempt===s.limit)||(s.selected!==null&&!s.attempt)||
    !Array.isArray(s.retry)||!Array.isArray(s.reviewTypes)||!Array.isArray(s.seen)||!plain(s.counts)||!plain(s.wrong)||!plain(s.errors)||!int(s.hintCount,0,s.attempt))return false;
+ if(['hint','hintUsed','logged','review','notebookReview','masteryEvaluated'].some(k=>s[k]!==undefined&&typeof s[k]!=='boolean'))return false;
+ if(s.wrongNoteIds!==undefined&&(!Array.isArray(s.wrongNoteIds)||!s.wrongNoteIds.every(k=>typeof k==='string')))return false;
  const generated=s.attempt+(s.selected===null?1:0);
  const typeMap=x=>Object.entries(x).every(([k,v])=>String(+k)===k&&int(+k,1,n)&&int(v,0,10));
  if(!typeMap(s.counts)||!typeMap(s.wrong)||Object.values(s.counts).reduce((a,b)=>a+b,0)!==generated||
@@ -78,6 +80,7 @@ function trigNotesValid(notes,questionOK){
     const causeOK=c=>trigCauses[id].includes(c),r=x.examRecord;
     if(!trigStatsValid(x.stats,r,id,n,causeOK)||!trigNotesValid(x.notebook,qOK))return false;
     if(x.session!=null&&!trigSessionValid(x.session,n,x.notebook,qOK,causeOK))return false;
+    if(x.exam!=null&&!x.exam.finished&&!Array.from({length:n},(_,i)=>x.stats[i+1]).every(t=>t?.rounds>0&&t.best>=90))return false;
     if(x.exam!=null&&(!trigExamValid(x.exam,n,qOK)||(x.exam.finished&&(!r.attempts||x.exam.scoreCount!==r.lastCorrect))))return false;
     if(x.lastExam!=null&&(!trigExamValid(x.lastExam,n,qOK)||!x.lastExam.finished||!r.attempts||x.lastExam.scoreCount!==r.lastCorrect||x.exam?.finished))return false;
     return true;

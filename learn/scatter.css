@@ -20,3 +20,27 @@
 .quiz-card:has(.draw-plane) .equation-box,.question-card:has(.draw-plane) .question-expression{min-height:0;padding:8px;margin:8px auto}
 .quiz-card:has(.draw-plane) .keyboard,.practice:has(.draw-plane) .keyboard{display:none}
 
+
+/* Show a 5 × 5 detail without requiring horizontal page scrolling. */
+.draw-plane .draw-meta{gap:6px;flex-wrap:wrap}
+.draw-plane .draw-meta span{margin-right:auto;font-size:clamp(13px,3.7vw,14px)}
+.draw-plane .draw-meta b{white-space:nowrap;font-size:15px}
+.draw-plane button[data-zoom],.draw-plane .draw-ranges button{
+ min-height:44px;min-width:44px;width:auto;padding:6px 9px;margin:0;
+ background:white;color:#272725;border:1px solid #d5d5d1;border-radius:8px;
+ font:600 15px/1.3 var(--font-reading,system-ui),sans-serif;letter-spacing:0;
+ white-space:nowrap;touch-action:manipulation;cursor:pointer;
+}
+.draw-plane .draw-ranges:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px auto 4px}
+.draw-plane .draw-ranges div{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:3px;align-items:center}
+.draw-ranges span{font:600 16px system-ui;padding-right:3px}
+.draw-plane .draw-ranges button{padding:4px 1px;font-variant-numeric:tabular-nums}
+.draw-plane .draw-ranges button[aria-pressed=true]{background:#282826;border-color:#282826;color:#fff}
+.draw-plane [hidden]{display:none!important}
+.draw-plane.is-zoomed .draw-cells{inset:8.33333%;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr)}
+.draw-plane.is-zoomed .draw-frame text{font-size:3.5px}
+.draw-plane.is-zoomed .draw-frame svg{stroke-width:.2}
+.draw-plane.is-zoomed .draw-frame{max-width:360px;margin:6px auto 10px}
+.draw-plane.is-zoomed .draw-cells [data-xy]::before{width:12%}
+.draw-plane.is-zoomed .draw-cells [aria-pressed=true]::before{width:42%}
+.draw-plane .draw-coords{line-height:1.6;word-spacing:0;overflow-wrap:normal}

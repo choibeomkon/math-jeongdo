@@ -30,10 +30,10 @@
           ["mathkoni_app_2_9_v1.trophy80.v1","2-9 인수분해의 활용","2-9_인수분해의_활용_최종확정.html","trophy80-v8",{"id":"grade3-2-9","size":10},"19",null,5]
         ]},
         {id:3,title:'Ⅲ. 이차방정식',units:[
-          ["math-jeongdo-middle3-3-1-v1.trophy80.v1","3-1 이차방정식과 그 해","3-1_%EC%9D%B4%EC%B0%A8%EB%B0%A9%EC%A0%95%EC%8B%9D%EA%B3%BC_%EA%B7%B8_%ED%95%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-3-1","size":18},"19",null,9],
-          ["mathkoni.quadratic-factor.3-2.v1.trophy80.v1","3-2 인수분해를 이용한 이차방정식의 풀이","3-2_%EC%9D%B8%EC%88%98%EB%B6%84%ED%95%B4%EB%A5%BC_%EC%9D%B4%EC%9A%A9%ED%95%9C_%EC%9D%B4%EC%B0%A8%EB%B0%A9%EC%A0%95%EC%8B%9D%EC%9D%98_%ED%92%80%EC%9D%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-3-2","size":32},"19",null,16],
+          ["math-jeongdo-middle3-3-1-v1.trophy80.v1","3-1 이차방정식과 그 해","3-1_%EC%9D%B4%EC%B0%A8%EB%B0%A9%EC%A0%95%EC%8B%9D%EA%B3%BC_%EA%B7%B8_%ED%95%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-3-1","size":18},"20",null,9],
+          ["mathkoni.quadratic-factor.3-2.v1.trophy80.v1","3-2 인수분해를 이용한 이차방정식의 풀이","3-2_%EC%9D%B8%EC%88%98%EB%B6%84%ED%95%B4%EB%A5%BC_%EC%9D%B4%EC%9A%A9%ED%95%9C_%EC%9D%B4%EC%B0%A8%EB%B0%A9%EC%A0%95%EC%8B%9D%EC%9D%98_%ED%92%80%EC%9D%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-3-2","size":32},"20",null,16],
           ["mathkoni_grade3_quadratic_square_v1.trophy80.v1","3-3 제곱근을 이용한 이차방정식의 풀이","3-3_%EC%A0%9C%EA%B3%B1%EA%B7%BC%EC%9D%84_%EC%9D%B4%EC%9A%A9%ED%95%9C_%EC%9D%B4%EC%B0%A8%EB%B0%A9%EC%A0%95%EC%8B%9D%EC%9D%98_%ED%92%80%EC%9D%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-3-3","size":26},"19",null,13],
-          ["mathkoni.quadratic-formula.v1.trophy80.v1","3-4 근의 공식을 이용한 이차방정식의 풀이","3-4_%EA%B7%BC%EC%9D%98_%EA%B3%B5%EC%8B%9D%EC%9D%84_%EC%9D%B4%EC%9A%A9%ED%95%9C_%EC%9D%B4%EC%B0%A8%EB%B0%A9%EC%A0%95%EC%8B%9D%EC%9D%98_%ED%92%80%EC%9D%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-3-4","size":26},"19",null,13],
+          ["mathkoni.quadratic-formula.v1.trophy80.v1","3-4 근의 공식을 이용한 이차방정식의 풀이","3-4_%EA%B7%BC%EC%9D%98_%EA%B3%B5%EC%8B%9D%EC%9D%84_%EC%9D%B4%EC%9A%A9%ED%95%9C_%EC%9D%B4%EC%B0%A8%EB%B0%A9%EC%A0%95%EC%8B%9D%EC%9D%98_%ED%92%80%EC%9D%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-3-4","size":26},"20",null,13],
           ["mathkoni_app_3_5_v1.trophy80.v1","3-5 이차방정식의 활용","3-5_이차방정식의_활용_최종확정.html","trophy80-v8",{"id":"grade3-3-5","size":10},"19",null,5]
         ]},
         {id:4,title:'Ⅳ. 이차함수',units:[
@@ -49,13 +49,13 @@
       ]},
       {semester:2,groups:[
         {id:5,title:'Ⅴ. 삼각비',units:[
-          ['math_step_grade3_5_1_v1','5-1 삼각비의 뜻','5-1_삼각비의_뜻_최종확정.html','trig',{id:'grade3-5-1',size:14},'20261226-5-final'],
-          ['math_step_grade3_5_2_v1','5-2 30°, 45°, 60°의 삼각비의 값','5-2_30도_45도_60도의_삼각비의_값_최종확정.html','trig',{id:'grade3-5-2',size:10},'20261226-5-final'],
-          ['math_step_grade3_5_3_v1','5-3 예각의 삼각비의 값','5-3_예각의_삼각비의_값_최종확정.html','trig',{id:'grade3-5-3',size:10},'20261226-5-final'],
-          ['math_step_grade3_5_4_v1','5-4 삼각비의 활용','5-4_삼각비의_활용_최종확정.html','trig',{id:'grade3-5-4',size:16},'20261226-5-final']
+          ['math_step_grade3_5_1_v1','5-1 삼각비의 뜻','5-1_삼각비의_뜻_최종확정.html','trig',{id:'grade3-5-1',size:14},'20'],
+          ['math_step_grade3_5_2_v1','5-2 30°, 45°, 60°의 삼각비의 값','5-2_30도_45도_60도의_삼각비의_값_최종확정.html','trig',{id:'grade3-5-2',size:10},'20'],
+          ['math_step_grade3_5_3_v1','5-3 예각의 삼각비의 값','5-3_예각의_삼각비의_값_최종확정.html','trig',{id:'grade3-5-3',size:10},'20'],
+          ['math_step_grade3_5_4_v1','5-4 삼각비의 활용','5-4_삼각비의_활용_최종확정.html','trig',{id:'grade3-5-4',size:16},'20']
         ]},
-        {id:6,title:'Ⅵ. 원의 성질',units:[["math_step_grade3_6_1_v1","6-1 원과 현","6-1_원과_현_최종확정.html","circle6",{"id":"grade3-6-1","size":14},"19"],["math_step_grade3_6_2_v1","6-2 원과 접선","6-2_원과_접선_최종확정.html","circle6",{"id":"grade3-6-2","size":14},"19"],["math_step_grade3_6_3_v1","6-3 원주각","6-3_원주각_최종확정.html","circle6",{"id":"grade3-6-3","size":14},"19"],["math_step_grade3_6_4_v1","6-4 원주각의 활용","6-4_원주각의_활용_최종확정.html","circle6",{"id":"grade3-6-4","size":14},"19"]]},
-        {id:7,title:'Ⅶ. 통계',units:[["math_step_g3_7_1_dispersion_2022_v2","7-1 산포도","7-1_산포도_2022개정_최종확정.html","statistics-v9",{"id":"grade3-7-1","size":10},"19"],["math_step_g3_7_2_variance_2022_v2","7-2 분산과 표준편차","7-2_분산과_표준편차_2022개정_최종확정.html","statistics-v9",{"id":"grade3-7-2","size":16},"19"],["math_step_g3_7_3_boxplot_2022_v2","7-3 사분위수와 상자그림","7-3_사분위수와_상자그림_2022개정_최종확정.html","statistics-v9",{"id":"grade3-7-3","size":18},"19"],["math_step_g3_7_4_scatter_2022_v2","7-4 산점도와 상관관계","7-4_산점도와_상관관계_2022개정_최종확정.html","statistics-v9",{"id":"grade3-7-4","size":14},"19"]]}
+        {id:6,title:'Ⅵ. 원의 성질',units:[["math_step_grade3_6_1_v1","6-1 원과 현","6-1_원과_현_최종확정.html","circle6",{"id":"grade3-6-1","size":14},"19"],["math_step_grade3_6_2_v1","6-2 원과 접선","6-2_원과_접선_최종확정.html","circle6",{"id":"grade3-6-2","size":14},"19"],["math_step_grade3_6_3_v1","6-3 원주각","6-3_원주각_최종확정.html","circle6",{"id":"grade3-6-3","size":14},"19"],["math_step_grade3_6_4_v1","6-4 원주각의 활용","6-4_원주각의_활용_최종확정.html","circle6",{"id":"grade3-6-4","size":14},"20"]]},
+        {id:7,title:'Ⅶ. 통계',units:[["math_step_g3_7_1_dispersion_2022_v2","7-1 산포도","7-1_산포도_2022개정_최종확정.html","statistics-v9",{"id":"grade3-7-1","size":10},"19"],["math_step_g3_7_2_variance_2022_v2","7-2 분산과 표준편차","7-2_분산과_표준편차_2022개정_최종확정.html","statistics-v9",{"id":"grade3-7-2","size":16},"19"],["math_step_g3_7_3_boxplot_2022_v2","7-3 사분위수와 상자그림","7-3_사분위수와_상자그림_2022개정_최종확정.html","statistics-v9",{"id":"grade3-7-3","size":18},"19"],["math_step_g3_7_4_scatter_2022_v2","7-4 산점도와 상관관계","7-4_산점도와_상관관계_2022개정_최종확정.html","statistics-v9",{"id":"grade3-7-4","size":14},"20"]]}
       ]}
     ]}
   ];
@@ -231,7 +231,7 @@
       const n=M.prerequisites().filter(Boolean).length;
       content.append(el('p','record-note',active?'시험 진행 중 · '+d.active.answers.filter(a=>a!==null).length+'/'+d.active.questions.length+'문항 응답':n===required?'응시 가능 · '+total+'문항':'소단원 트로피 '+n+'/'+required+'개 · '+required+'개 획득 시 응시 가능'));
     }
-    const a=el('a','progress-link',active?'이어서 응시':'종합시험 보기');a.href='learn/'+entry.unit[2]+'?v=19';content.append(a);
+    const a=el('a','progress-link',active?'이어서 응시':'종합시험 보기');a.href='learn/'+entry.unit[2]+'?v='+([3,5,6,7].includes(entry.id)?'20':'19');content.append(a);
     return item.details;
   }
   function render(){
@@ -279,7 +279,7 @@
   function snapshot(){
     const records={};
     for(const unit of backupUnits)for(const key of keys(unit)){const value=readKey(unit,key);if(value!==null){
-      if(unit[3]==='trig'){const recent=value.lastExam??(value.exam?.finished?value.exam:null);records[key]={...value,session:null,exam:null,lastExam:recent}}else records[key]=value
+      records[key]=value;
     }}
     if(!Object.keys(records).length)throw Error('백업할 학습 기록이 없습니다.');
     return {format:FORMAT,version:VERSION,createdAt:new Date().toISOString(),records};
