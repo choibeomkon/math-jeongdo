@@ -1,16 +1,37 @@
 'use strict';
 (() => {
   const FORMAT='mathkoni-learning-backup', VERSION=1, SIGNAL='mathkoni.progress.restore.v1', LIMIT=12*1024*1024;
-  // Only these seven learning keys may be read or restored. Never copy unrelated browser data.
-  const units=[
-    ['math_step_sqrt_v1','1-1 제곱근의 뜻과 표현','sqrt-meaning.html','sqrt'],
-    ['math_step_sqrt_properties_v1','1-2 제곱근의 성질과 대소 관계','sqrt-properties.html','properties'],
-    ['math_step_irrational_real_v1','1-3 무리수와 실수','irrational-real.html','irrational'],
-    ['mathkoni-sqrt-multiplication-v1','1-4 제곱근의 곱셈','sqrt-multiplication.html','multiplication'],
-    ['mathkoni.sqrt-division.v1','1-5 제곱근의 나눗셈','sqrt-division.html','division'],
-    ['mathkoni_grade3_sqrt_addsub_v1','1-6 제곱근의 덧셈과 뺄셈','sqrt-addition-subtraction.html','addition'],
-    ['mathkoni.real-comparison.v1','1-7 실수의 대소 관계','real-number-comparison.html','comparison']
+  // The curriculum is the single registry for progress, trophies and backup.
+  // Add a published lesson to its grade/semester/major unit and define its validator.
+  // Each lesson: storage key, title, file, schema, optional exam metadata, cache version.
+  const curriculum=[
+    {grade:1,semesters:[{semester:1,groups:[]},{semester:2,groups:[]}]},
+    {grade:2,semesters:[{semester:1,groups:[]},{semester:2,groups:[]}]},
+    {grade:3,semesters:[
+      {semester:1,groups:[
+        {id:1,title:'Ⅰ. 실수와 그 계산',units:[
+          ['math_step_sqrt_v1','1-1 제곱근의 뜻과 표현','sqrt-meaning.html','sqrt',{id:'grade3-1-1',size:14},'20261225-r12'],
+          ['math_step_sqrt_properties_v1','1-2 제곱근의 성질과 대소 관계','sqrt-properties.html','properties',{id:'grade3-1-2',size:14},'20261225-r13'],
+          ['math_step_irrational_real_v1','1-3 무리수와 실수','irrational-real.html','irrational',null,'20261225-r11'],
+          ['mathkoni-sqrt-multiplication-v1','1-4 제곱근의 곱셈','sqrt-multiplication.html','multiplication',null,'20261225-r11'],
+          ['mathkoni.sqrt-division.v1','1-5 제곱근의 나눗셈','sqrt-division.html','division',null,'20261225-r11'],
+          ['mathkoni_grade3_sqrt_addsub_v1','1-6 제곱근의 덧셈과 뺄셈','sqrt-addition-subtraction.html','addition',null,'20261225-r11'],
+          ['mathkoni.real-comparison.v1','1-7 실수의 대소 관계','real-number-comparison.html','comparison',null,'20261225-r11']
+        ]},
+        {id:2,title:'Ⅱ. 다항식의 곱셈과 인수분해',units:[]},
+        {id:3,title:'Ⅲ. 이차방정식',units:[]},
+        {id:4,title:'Ⅳ. 이차함수',units:[]}
+      ]},
+      {semester:2,groups:[
+        {id:5,title:'Ⅴ. 삼각비',units:[]},
+        {id:6,title:'Ⅵ. 원의 성질',units:[]},
+        {id:7,title:'Ⅶ. 통계',units:[]}
+      ]}
+    ]}
   ];
+  const semesterUnits=semester=>semester.groups.flatMap(group=>group.units);
+  const gradeUnits=grade=>grade.semesters.flatMap(semesterUnits);
+  const units=curriculum.flatMap(gradeUnits);
   const $=id=>document.getElementById(id);
   const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
   const num=x=>Number.isSafeInteger(x)&&x>=0;
@@ -60,17 +81,96 @@
   }
   const message=t=>{$('message').textContent=t;$('message').hidden=!t};
   let staged=null;
-  function render(){
-    const list=$('unit-list');list.replaceChildren();let recorded=0,invalid=0;
-    for(const unit of units){
-      const li=document.createElement('li'),body=document.createElement('div'),name=document.createElement('span'),status=document.createElement('span'),a=document.createElement('a');
-      name.className='unit-name';name.textContent=unit[1];status.className='unit-status';a.className='progress-link';a.href='learn/'+unit[2]+'?v='+ (unit[3]==='properties'?'20261225-r13':unit[3]==='sqrt'?'20261225-r12':'20261225-r11');
-      let x=null;try{x=read(unit);if(x)recorded++;let [total,correct]=count(unit,x);status.textContent=total?'누적 '+total.toLocaleString('ko-KR')+'문항 · 정답률 '+Math.round(correct/total*100)+'%':x?.session?'저장된 학습 있음':x?'기록 있음':'아직 학습 전';}catch{status.textContent='저장 기록 확인 필요';invalid++}
-      if(['sqrt','properties'].includes(unit[3])&&x?.exam&&!x.exam.finished){status.textContent+=' · 종합 시험 진행 중'}
-      else if(['sqrt','properties'].includes(unit[3])&&x?.examRecord?.attempts>0){const best=Math.round(x.examRecord.bestCorrect/14*100);status.textContent+=' · 종합 시험 최고 '+best+'점'+(best>=80?' · 🏆':'')}
-      a.textContent=x?.session||(['sqrt','properties'].includes(unit[3])&&x?.exam&&!x.exam.finished)?'이어서 학습':'학습하기';body.append(name,status);li.append(body,a);list.append(li);
+  const el=(tag,cls,str)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(str!==undefined)node.textContent=str;return node};
+  const format=n=>n.toLocaleString('ko-KR');
+  const examActive=(unit,x)=>!!(unit[4]&&x?.exam&&!x.exam.finished);
+  const earned=(unit,x)=>!!(unit[4]&&x?.examRecord?.attempts>0&&x.examRecord.bestCorrect>=Math.ceil(unit[4].size*.8));
+  function groupInfo(group,records){
+    const eligible=group.filter(u=>u[4]);
+    const got=eligible.filter(u=>earned(u,records.get(u[0])?.value)).length;
+    if(eligible.length)return {text:'🏆 '+got+'/'+eligible.length,cls:got?'summary-meta trophy-earned':'summary-meta'};
+    if(group.length)return {text:group.length+'개 소단원',cls:'summary-meta'};
+    return {text:'준비 중',cls:'summary-meta'};
+  }
+  function panel(id,kind,title,meta,openState,initialOpen=false){
+    const details=el('details','tree-panel '+kind);
+    details.dataset.panelId=id;
+    details.open=openState.has(id)?openState.get(id):initialOpen;
+    const summary=el('summary','tree-summary');
+    summary.append(el('span','summary-name',title),el('span',meta.cls,meta.text),el('span','tree-chevron'));
+    summary.lastChild.setAttribute('aria-hidden','true');
+    details.append(summary);
+    const body=el('div','tree-body');details.append(body);
+    return {details,body};
+  }
+  function pending(title){
+    const row=el('div','tree-summary pending-row');row.append(el('span','summary-name',title),el('span','summary-meta','준비 중'));return row;
+  }
+  function metric(label,value){
+    const box=el('div','topic-metric');box.append(el('span','metric-label',label),el('strong','metric-value',value));return box;
+  }
+  function topicPanel(unit,record,openState){
+    const x=record.value,invalid=record.invalid,got=earned(unit,x),active=examActive(unit,x);
+    const meta=invalid?{text:'기록 확인 필요',cls:'summary-meta'}:
+      got?{text:'🏆 획득',cls:'summary-meta trophy-earned'}:
+      unit[4]?{text:active?'시험 진행 중':'미획득',cls:'summary-meta'}:
+      {text:x?'기록 있음':'학습 전',cls:'summary-meta'};
+    const item=panel('topic:'+unit[0],'topic-panel',unit[1],meta,openState);
+    const content=item.body;
+    if(invalid)content.append(el('p','record-note','기존 기록을 읽을 수 없습니다. 해당 학습 도구에서 기록을 확인하세요.'));
+    else{
+      const [total,correct]=count(unit,x);
+      if(!x)content.append(el('p','record-note','아직 저장된 학습 기록이 없습니다.'));
+      const grid=el('div','topic-metrics');
+      grid.append(metric('누적 풀이',format(total)+'문항'),metric('정답률',total?Math.round(correct/total*100)+'%':'—'));
+      if(unit[4]){
+        const r=x?.examRecord;
+        grid.append(metric('종합시험 최고점',r?.attempts?Math.round(r.bestCorrect/unit[4].size*100)+'점':'—'));
+      }
+      content.append(grid);
+      if(unit[4]&&x?.examRecord?.attempts>0){
+        const r=x.examRecord;
+        content.append(el('p','record-note','응시 '+format(r.attempts)+'회 · 최근 '+Math.round(r.lastCorrect/unit[4].size*100)+'점'+(active?' · 시험 진행 중':'')));
+      }else if(active)content.append(el('p','record-note','종합시험 진행 중'));
     }
-    $('unit-count').textContent=recorded+' / '+units.length+' 소단원 저장';
+    const a=el('a','progress-link',x?.session&&!x.session.finished||active?'이어서 학습':'학습하기');
+    a.href='learn/'+unit[2]+'?v='+unit[5];
+    a.setAttribute('aria-label',unit[1]+' '+a.textContent);
+    content.append(a);
+    return item.details;
+  }
+  function render(){
+    const list=$('unit-list');
+    const openState=new Map(Array.from(list.querySelectorAll('details[data-panel-id]'),node=>[node.dataset.panelId,node.open]));
+    list.replaceChildren();
+    const records=new Map();let recorded=0,invalid=0;
+    for(const unit of units){
+      try{const x=read(unit);if(x)recorded++;records.set(unit[0],{value:x,invalid:false})}
+      catch{records.set(unit[0],{value:null,invalid:true});invalid++}
+    }
+    const eligible=units.filter(u=>u[4]),got=eligible.filter(u=>earned(u,records.get(u[0]).value)).length;
+    $('trophy-total').textContent=got+' / '+eligible.length+'개';
+    $('unit-count').textContent=recorded+' / '+units.length+'개';
+    const firstGrade=curriculum.find(g=>gradeUnits(g).length)?.grade;
+    for(const grade of curriculum){
+      const group=gradeUnits(grade);
+      if(!group.length){list.append(pending('중학교 '+grade.grade+'학년'));continue}
+      const g=panel('grade:'+grade.grade,'grade-panel','중학교 '+grade.grade+'학년',groupInfo(group,records),openState,grade.grade===firstGrade);
+      const firstSemester=grade.semesters.find(s=>semesterUnits(s).length)?.semester;
+      for(const semester of grade.semesters){
+        const su=semesterUnits(semester),id='grade:'+grade.grade+':semester:'+semester.semester;
+        if(!semester.groups.length){g.body.append(pending(semester.semester+'학기'));continue}
+        const sm=panel(id,'semester-panel',semester.semester+'학기',groupInfo(su,records),openState,semester.semester===firstSemester);
+        for(const major of semester.groups){
+          if(!major.units.length){sm.body.append(pending(major.title));continue}
+          const m=panel(id+':unit:'+major.id,'major-panel',major.title,groupInfo(major.units,records),openState);
+          for(const unit of major.units)m.body.append(topicPanel(unit,records.get(unit[0]),openState));
+          sm.body.append(m.details);
+        }
+        g.body.append(sm.details);
+      }
+      list.append(g.details);
+    }
     $('backup').disabled=recorded===0||invalid>0;
     if(invalid)message('일부 기록을 읽을 수 없습니다. 기존 기록을 보호하기 위해 백업을 중지했습니다.');
   }

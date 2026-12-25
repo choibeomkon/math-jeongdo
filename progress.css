@@ -1,24 +1,71 @@
-.progress-main h2{font-size:23px;margin:0;line-height:1.5}
+.progress-main h2{font-size:22px;margin:0;line-height:1.5}
 .progress-main h3{font-size:20px;margin:0}
-.progress-main p{margin:8px 0 0;color:#424242}
-.progress-box{margin:24px 0 32px;padding:24px;border:1px solid var(--line);border-radius:10px;background:#faf9f7}
-.backup-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.backup-actions button,.progress-link{font:700 16px/1.45 var(--font-reading);min-height:48px;border:1px solid #272727;border-radius:7px;background:#272727;color:white;padding:10px 14px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.progress-main p{margin:6px 0 0;color:#424242}
+.progress-overview{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0;margin:14px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trophy-overview{display:flex;align-items:center;gap:12px;min-width:0}
+.overview-icon{font-size:32px;flex:none}
+.trophy-overview h2{font-family:var(--font-reading);font-weight:700;font-size:16px}
+.progress-main .trophy-total{font-size:30px;font-weight:700;line-height:1.3;color:#86560b;font-variant-numeric:tabular-nums;margin:2px 0}
+.progress-main .overview-note{font-size:13px;color:#555;line-height:1.45;margin:4px 0 0}
+.record-overview{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:0;text-align:right;color:#515151;font-size:15px}
+.record-overview strong{font-size:22px;color:#272727;font-variant-numeric:tabular-nums}
+.progress-box{margin:22px 0 32px;padding:18px 20px;border:1px solid var(--line);border-radius:9px;background:#faf9f7}
+.progress-box h2{font-size:20px}
+.backup-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.backup-actions button,.progress-link{font:700 16px/1.45 var(--font-reading);min-height:46px;border:1px solid #272727;border-radius:7px;background:#272727;color:white;padding:10px 12px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
 .backup-actions .outline,.progress-link{background:#fff;color:#272727}
 .backup-actions button:hover,.progress-link:hover{filter:brightness(.94)}
-.backup-actions button:focus-visible{outline:3px solid #737373;outline-offset:3px}
+.backup-actions button:focus-visible,.tree-summary:focus-visible,.progress-link:focus-visible{outline:3px solid #737373;outline-offset:2px}
 .backup-actions button:disabled{opacity:.48;cursor:default}
-.progress-main .storage-note{font-size:15px;color:#575757;line-height:1.65;margin-top:12px}
-.progress-main .progress-message{border-left:3px solid #575757;background:white;padding:10px 12px;margin-top:18px;font-size:16px}
+.progress-main .storage-note{font-size:14px;color:#575757;line-height:1.6;margin-top:9px}
+.progress-main .progress-message{border-left:3px solid #575757;background:white;padding:10px 12px;margin-top:14px;font-size:16px}
 .restore-panel{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
-.restore-panel p,.restore-panel li{font-size:17px;line-height:1.6}
+.restore-panel p,.restore-panel li{font-size:16px;line-height:1.6}
 .restore-panel ul{padding-left:22px}
-.progress-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-#unit-count{font-size:15px;color:#555}
-.progress-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.progress-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:16px 0}
-.progress-list .unit-name{font:700 18px/1.55 var(--font-reading)}
-.progress-list .unit-status{display:block;color:#515151;font-size:15px;margin-top:5px}
-.progress-link{min-width:100px;min-height:44px;font-size:15px}
+.progress-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
+.progress-tree{border-top:1px solid var(--line)}
+.tree-panel,.pending-row{border-bottom:1px solid var(--line)}
+.tree-body>.tree-panel:last-child,.tree-body>.pending-row:last-child{border-bottom:0}
+.tree-summary{display:grid;grid-template-columns:minmax(0,1fr) auto 12px;align-items:center;gap:10px;min-height:58px;padding:12px 3px;list-style:none;cursor:pointer;line-height:1.5}
+.tree-summary::-webkit-details-marker{display:none}
+.tree-summary:hover{background:#faf9f7}
+.tree-summary .summary-name{min-width:0;font-family:var(--font-reading);font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.tree-summary .summary-meta{color:#555;font-size:14px;font-weight:400;white-space:nowrap;line-height:1.45}
+.tree-summary .trophy-earned{color:#86560b;font-weight:700}
+.tree-chevron{width:9px;height:9px;border-right:1.5px solid #666;border-bottom:1.5px solid #666;transform:rotate(45deg);margin-top:-3px;justify-self:center}
+.tree-panel[open]>.tree-summary>.tree-chevron{transform:rotate(225deg);margin-top:4px}
+.tree-body{padding-left:16px;border-left:1px solid var(--line);margin:0 0 8px 3px}
+.grade-panel>.tree-summary .summary-name{font-size:20px}
+.semester-panel>.tree-summary{min-height:54px}
+.major-panel>.tree-summary .summary-name{font-size:17px}
+.topic-panel>.tree-summary{min-height:50px}
+.topic-panel>.tree-summary .summary-name{font-size:16px;font-weight:500}
+.pending-row{grid-template-columns:minmax(0,1fr) auto 12px;cursor:default}
+.pending-row:hover{background:none}
+.pending-row .summary-name,.pending-row .summary-meta{color:#666;font-weight:400}
+.topic-panel>.tree-body{padding:2px 0 13px 10px;border-left:0;margin:0}
+.topic-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0}
+.topic-metric{display:flex;flex-direction:column;gap:4px;min-width:0}
+.metric-label{font-size:13px;color:#555;overflow-wrap:anywhere}
+.metric-value{font-size:17px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.progress-main .record-note{font-size:14px;color:#555;line-height:1.5;margin:6px 0}
+.progress-link{width:max-content;min-width:112px;min-height:42px;font-size:15px;margin-top:8px}
 [hidden]{display:none!important}
-@media(max-width:600px){.progress-box{padding:18px 15px;margin:18px 0 26px}.backup-actions{grid-template-columns:1fr}.progress-title h2{font-size:21px}.progress-list .unit-name{font-size:17px}.progress-list li{gap:8px}.progress-link{min-width:82px;padding:9px;font-size:14px}.progress-main .storage-note{font-size:15px}}
+@media(max-width:600px){
+ .progress-overview{gap:10px;padding:14px 0}
+ .overview-icon{font-size:26px}.trophy-overview{gap:7px}.trophy-overview h2{font-size:15px}
+ .progress-main .trophy-total{font-size:25px}.record-overview{font-size:13px}.record-overview strong{font-size:19px}
+ .progress-box{padding:14px 12px;margin:18px 0 25px}.progress-box h2{font-size:19px}
+ .backup-actions{gap:7px}.backup-actions button{font-size:14px;padding:9px 7px}
+ .progress-title h2{font-size:21px}
+ .tree-body{margin-left:2px;padding-left:8px}
+ .tree-summary{gap:6px;padding:11px 1px;min-height:52px;grid-template-columns:minmax(0,1fr) auto 10px}
+ .tree-summary .summary-name{font-size:16px}.grade-panel>.tree-summary .summary-name{font-size:18px}.major-panel>.tree-summary .summary-name{font-size:16px}
+ .topic-panel>.tree-summary .summary-name{font-size:15px}
+ .tree-summary .summary-meta{font-size:13px}.topic-panel>.tree-summary .summary-meta{font-size:12px}
+ .tree-chevron{width:8px;height:8px}.topic-panel>.tree-body{padding-left:4px}
+ .topic-metrics{gap:6px}.metric-label{font-size:12px}.metric-value{font-size:16px}
+ .progress-link{min-height:44px}
+}
+/* Keep the keyboard skip link hidden until focused, including when scrolling. */
+.overview-page .skip-link:not(:focus){width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
