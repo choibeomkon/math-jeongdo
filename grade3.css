@@ -34,3 +34,11 @@
 @media(max-width:640px){.grade-main{width:calc(100% - 32px);padding:27px 0 36px}.grade-heading h1{font-size:34px}.curriculum .curriculum-year{display:block;margin:2px 0 0;font-size:17px}.grade-heading{margin-bottom:20px}.semester-tabs{margin-bottom:16px}.preparing-note{font-size:16px}.unit summary{padding:16px 4px;min-height:56px}.unit-title{font-size:21px}.topic-list{padding:0 4px 12px 4px}.topic-list li{font-size:18px;gap:5px;padding:10px 0 10px 6px}.topic-number{min-width:23px}.topic-link{font-size:16px}}
 
 @media(max-width:360px){.unit-title{font-size:20px}.topic-list li{font-size:18px}.topic-link{font-size:15px}}
+
+/* 실제 학습 도구가 제공되는 소단원만 버튼 표시. */
+.topic-list li.topic-available{align-items:center}
+.topic-start{background:#292929;color:#fff;border:1px solid #292929;border-radius:7px;min-height:44px;padding:9px 12px;text-decoration:none;gap:6px;justify-content:center}
+.topic-start:hover{background:#444;color:#fff}
+.topic-start:focus-visible{outline:3px solid #777;outline-offset:3px}
+@media(max-width:640px){.topic-start{font-size:16px;padding:9px 10px;gap:4px}}
+@media(max-width:360px){.topic-start{font-size:15px;padding:9px 8px;gap:3px}}
