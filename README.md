@@ -53,3 +53,8 @@ GitHub Pages에서 `main` 브랜치의 루트(/)를 배포하도록 설정합니
 - `learn/sqrt-properties.html`: 중3 1학기 — 제곱근의 성질과 대소 관계 (`g3-u1-t2`).
 - 공통 서체는 r6 그대로 사용하고 페이지 및 내부 링크는 r7로 갱신했습니다.
 - 별도 로컬 저장 키 `math_step_sqrt_properties_v1`: 제곱근의 뜻과 표현 도구와 기록이 서로 충돌하지 않습니다.
+
+### 실수와 그 계산 (r8)
+- `learn/irrational-real.html`: 중3 1학기 — 무리수와 실수 (`g3-u1-t3`).
+- 공통 서체 r6 유지, 페이지 및 내부 링크 r8.
+- 로컬 저장 키 `math_step_irrational_real_v1` 유지: 앞선 두 학습 도구와 별도로 저장됩니다.
