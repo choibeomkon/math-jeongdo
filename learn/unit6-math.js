@@ -68,6 +68,6 @@ try{if(typeof CSS!=='undefined'&&CSS.supports('math-style','normal'))document.do
 }
 const answer=v=>/[가-힣]/.test(v)&&!/[√F]\{/.test(v)?esc(v):formula(v);
 const answerLabel=v=>accessible(v);
-const circle=q=>'<div class="canonical-circle">'+(window.Major6Bank.find(b=>b.unit===q.unit)?.svgs[q.id]||'')+'</div>';
+const circle=q=>'<div class="canonical-circle">'+(window.Major6Bank.find(b=>b.unit===q.unit)?.svgs[q.id]||LessonFigures.geometry(q.unit,q))+'</div>';
 return Object.freeze({esc,formula,prose,accessible,answer,answerLabel,renderVisual:circle});
 })();

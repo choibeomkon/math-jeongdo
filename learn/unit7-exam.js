@@ -77,11 +77,12 @@
    '<div class="actions"><button id="prev" '+(e.index===0?'disabled':'')+'>← 이전 문제</button><button id="next" '+(e.index===28?'disabled':'')+'>다음 문제 →</button></div></div>'+
    '<details class="exam-map" id="map" '+(mapOpen?'open':'')+'><summary>문제 번호로 이동 · '+answered+'/29</summary><div class="exam-map-grid">'+e.answers.map((v,i)=>'<button class="map-number '+(v!==null?'answered':'')+'" data-jump="'+i+'" aria-current="'+(i===e.index)+'" aria-label="'+(i+1)+'번 문제 '+(v!==null?'응답함':'미응답')+'">'+(i+1)+'</button>').join('')+'</div></details>'+
    '<button class="primary wide" id="submit" '+(answered!==29||blocked?'disabled':'')+'>시험 제출하기 ('+answered+'/29)</button>'+
-   '<div class="actions"><a class="exam-btn" href="../grade3.html?v=23#unit-7">저장하고 나가기</a><button id="discard" '+(blocked?'disabled':'')+'>시험 포기하기</button></div>';
-  if(Scatter.drawing(q)){
+   '<div class="actions"><a class="exam-btn" href="../grade3.html?v=24#unit-7">저장하고 나가기</a><button id="discard" '+(blocked?'disabled':'')+'>시험 포기하기</button></div>';
+  const tool=BoxTask.drawing(q)?BoxTask:Scatter;
+  if(tool.drawing(q)){
    const host=A.querySelector('.exam-choices');host.replaceChildren();
-   Scatter.mount(host,Scatter.initial(e),points=>{
-    const next=Scatter.update(data.active,e.index,points);
+   tool.mount(host,tool.initial(e),points=>{
+    const next=tool.update(data.active,e.index,points);
     if(!commit({...data,active:next}))return false;
     const count=next.answers.filter(a=>a!==null).length;
     A.querySelector('.exam-progress span:last-child').textContent=count+'문항 응답 완료';
@@ -99,7 +100,7 @@
   bind('prev',()=>move(e.index-1));bind('next',()=>move(e.index+1));bind('submit',submit);bind('discard',discard)
  }
  function choose(i){
-  const e=data.active;if(!e||!Number.isInteger(i)||i<0||i>=e.questions[e.index].choices.length||blocked)return;
+  const e=data.active;if(!e||BoxTask.drawing(e.questions[e.index])||Scatter.drawing(e.questions[e.index])||!Number.isInteger(i)||i<0||i>=e.questions[e.index].choices.length||blocked)return;
   const answers=[...e.answers];answers[e.index]=e.questions[e.index].choices[i];
   if(commit({...data,active:{...e,answers}})){exam();A.querySelector('[data-choice="'+i+'"]')?.focus({preventScroll:true})}
  }

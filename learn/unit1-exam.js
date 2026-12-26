@@ -85,7 +85,7 @@
    '<div class="actions"><button id="prev" '+(e.index===0?'disabled':'')+'>← 이전 문제</button><button id="next" '+(e.index===46?'disabled':'')+'>다음 문제 →</button></div></div>'+
    '<details class="exam-map" id="map" '+(mapOpen?'open':'')+'><summary>문제 번호로 이동 · '+answered+'/47</summary><div class="exam-map-grid">'+e.answers.map((v,i)=>'<button class="map-number '+(v!==null?'answered':'')+'" data-jump="'+i+'" aria-current="'+(i===e.index)+'" aria-label="'+(i+1)+'번 문제 '+(v!==null?'응답함':'미응답')+'">'+(i+1)+'</button>').join('')+'</div></details>'+
    '<button class="primary wide" id="submit" '+(answered!==47||blocked?'disabled':'')+'>시험 제출하기 ('+answered+'/47)</button>'+
-   '<div class="actions"><a class="exam-btn" href="../grade3.html?v=23#unit-1">저장하고 나가기</a><button id="discard" '+(blocked?'disabled':'')+'>시험 포기하기</button></div>';
+   '<div class="actions"><a class="exam-btn" href="../grade3.html?v=24#unit-1">저장하고 나가기</a><button id="discard" '+(blocked?'disabled':'')+'>시험 포기하기</button></div>';
   F.bindCalculator();
   $('map').ontoggle=()=>{mapOpen=$('map')?.open||false};
   A.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.choice)));

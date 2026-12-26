@@ -26,20 +26,13 @@ function renderNodes(nodes,native){
 }
 function formula(s){let n=parseFormula(s);return '<span class="formula" role="math" aria-label="'+esc(accessible(s))+'"><math class="native-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-hidden="true"><mrow>'+renderNodes(n,true)+'</mrow></math><span class="math-fallback" aria-hidden="true">'+renderNodes(n,false)+'</span></span>'}
 function prose(s){return String(s).split(/(⟦[^⟧]*⟧)/g).map(x=>x.startsWith('⟦')&&x.endsWith('⟧')?formula(x.slice(1,-1)):esc(x)).join('')}
-try{if(typeof CSS!=='undefined'&&CSS.supports('math-style','normal'))document.documentElement.classList.add('has-mathml')}catch(e){}function renderVisual(v){
+try{if(typeof CSS!=='undefined'&&CSS.supports('math-style','normal'))document.documentElement.classList.add('has-mathml')}catch(e){}function renderVisual(v,expr){
  if(!v)return '';
  if(v.kind==='table')return '<div class="trig-table-wrap"><table class="trig-table" aria-label="삼각비 표 (소수 넷째 자리까지)"><thead><tr><th scope="col">각도</th><th scope="col">sin</th><th scope="col">cos</th><th scope="col">tan</th></tr></thead><tbody>'+v.rows.map(r=>'<tr><th scope="row">'+r[0]+'°</th>'+r.slice(1).map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  const text=(x,y,t,extra='')=>'<text x="'+x+'" y="'+y+'" '+extra+'>'+esc(t)+'</text>';
  const line=(x1,y1,x2,y2,extra='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" '+extra+'/>';
  let g='',label='',W=320,H=190;
- if(v.kind==='triangle'){
-  let [A,B,C]=v.labels;let bx=252,by=32,ax=48,ay=153,alpha=v.angle===A;
-  label='직각삼각형 '+A+B+C+', 직각은 '+C+', 기준 각은 '+v.angle+'. '+A+C+' '+v.a+', '+B+C+' '+v.b+', '+A+B+' '+v.c;
-  g='<path d="M48 153 L252 32 L252 153 Z" fill="#fff" stroke="#494949" stroke-width="2.4"/><path d="M238 153 V139 H252" fill="none" stroke="#555" stroke-width="1.8"/>'+
-  (alpha?'<path d="M79 153 A31 31 0 0 0 75 137" fill="none" stroke="#9a651e" stroke-width="2"/>':'<path d="M252 60 A28 28 0 0 1 228 46" fill="none" stroke="#9a651e" stroke-width="2"/>')+
-  text(34,164,A,'text-anchor="end"')+text(259,22,B)+text(260,166,C)+
-  text(150,169,v.a,'text-anchor="middle"')+text(263,93,v.b)+text(140,81,v.c,'text-anchor="middle"')+
-  (v.alabel?text(alpha?86:222,alpha?137:68,v.alabel,'fill="#8c5e1f" text-anchor="middle"'):'');
+ if(v.kind==='triangle'){return LessonFigures.triangle(v,expr)
  }else if(v.kind==='quadrant'){
   const angle=v.angle*Math.PI/180,ox=38,oy=165,rr=104,px=ox+rr*Math.cos(angle),py=oy-rr*Math.sin(angle);
   // Separate tangent-extension panel represented by the consistently scaled geometry.

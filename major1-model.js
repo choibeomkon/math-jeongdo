@@ -3,13 +3,13 @@
 window.Major1=(()=>{
   const KEY='mathkoni.grade3.unit1.exam.v1',SIGNAL='mathkoni.progress.restore.v1',TOTAL=47,PASS=38,MAX_NOTES=240;
   const units=[
-    ['math_step_sqrt_v1','제곱근의 뜻과 표현','sqrt-meaning.html','23',7],
-    ['math_step_sqrt_properties_v1','제곱근의 성질과 대소 관계','sqrt-properties.html','23',7],
-    ['math_step_grade3_u1_3_unified_v1','무리수와 실수','irrational-real.html','23',7],
-    ['math_step_grade3_u1_4_standard_v7','제곱근의 곱셈','sqrt-multiplication.html','23',7],
-    ['math_step_grade3_u1_5_standard_v7','제곱근의 나눗셈과 분모의 유리화','sqrt-division.html','23',7],
-    ['math_step_grade3_u1_6_standard_v7','제곱근의 덧셈과 뺄셈','sqrt-addition-subtraction.html','23',5],
-    ['math_step_grade3_u1_7_unified_v1','실수의 대소 관계','real-number-comparison.html','23',7]
+    ['math_step_sqrt_v1','제곱근의 뜻과 표현','sqrt-meaning.html','24',7],
+    ['math_step_sqrt_properties_v1','제곱근의 성질과 대소 관계','sqrt-properties.html','24',7],
+    ['math_step_grade3_u1_3_unified_v1','무리수와 실수','irrational-real.html','24',7],
+    ['math_step_grade3_u1_4_standard_v7','제곱근의 곱셈','sqrt-multiplication.html','24',7],
+    ['math_step_grade3_u1_5_standard_v7','제곱근의 나눗셈과 분모의 유리화','sqrt-division.html','24',7],
+    ['math_step_grade3_u1_6_standard_v7','제곱근의 덧셈과 뺄셈','sqrt-addition-subtraction.html','24',5],
+    ['math_step_grade3_u1_7_unified_v1','실수의 대소 관계','real-number-comparison.html','24',7]
   ];
   const blank=()=>({version:1,unitId:'grade3-unit1',attempts:0,bestCorrect:0,lastCorrect:0,active:null,last:null,notes:[]});
   const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);

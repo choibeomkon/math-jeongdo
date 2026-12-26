@@ -6,6 +6,10 @@ window.grade3MajorModel=(id,units,oldCounts)=>{
  const total=a=>a.reduce((s,x)=>s+x,0),previous=total(oldCounts);
  const plan=units.map((u,i)=>window.Grade3Plan['grade3-'+id+'-'+(i+1)]||Array.from({length:u[4]},(_,j)=>j+1));
  const counts=plan.map(a=>a.length),TOTAL=total(counts),PASS=Math.ceil(TOTAL*4/5);
+ // The first unit 3 exam had four lessons (51 questions), then five (56).
+ const expanded=units.map(u=>u[4]),full=total(expanded);
+ const countsFor=size=>size===previous?oldCounts:id===3&&size===full?expanded:counts;
+ const sizes=id===3?[previous,full,TOTAL]:[previous,TOTAL];
  const blank=()=>({version:1,unitId,attempts:0,bestCorrect:0,lastCorrect:0,bestSize:TOTAL,active:null,last:null,notes:[]});
  const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
  const int=(x,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(x)&&x>=0&&x<=max;
@@ -19,7 +23,8 @@ window.grade3MajorModel=(id,units,oldCounts)=>{
  function index(banks){
   return new Map(banks.flatMap(b=>b.groups.flatMap(g=>g.questions.map(q=>[q.id,{...q,unit:b.unit,type:g.type,name:g.name}]))));
  }
- const canonical=index(bank),archive=index(history);
+ const retiredGroups=bank.map(b=>({unit:b.unit,groups:b.groups.filter(g=>g.retired).map(g=>({...g,questions:g.retired}))}));
+ const canonical=index(bank),archive=index([...history,...retiredGroups]);
  const lookup=q=>['unit','type','id','name','prompt','expr','textExpr','choices','correct','explain','visual'];
  function matches(q,c){
   return !!c&&['unit','type','name','prompt','expr','textExpr','correct','explain'].every(k=>q[k]===c[k])&&
@@ -30,20 +35,20 @@ window.grade3MajorModel=(id,units,oldCounts)=>{
  }
  function exam(e,finished){
   if(!exact(e,['questions','answers','index','startedAt','finishedAt'])||!Array.isArray(e.questions)||!Array.isArray(e.answers))return false;
-  const size=e.questions.length,old=size===previous;
-  if(!(old||size===TOTAL)||e.answers.length!==size||!int(e.index,size-1)||!int(e.startedAt)||!(finished?int(e.finishedAt)&&e.finishedAt>=e.startedAt:e.finishedAt===null))return false;
+  const size=e.questions.length,old=size!==TOTAL,distribution=countsFor(size);
+  if(!sizes.includes(size)||e.answers.length!==size||!int(e.index,size-1)||!int(e.startedAt)||!(finished?int(e.finishedAt)&&e.finishedAt>=e.startedAt:e.finishedAt===null))return false;
   const seen=new Set();
   return e.questions.every((q,i)=>{
-   if(!question(q,old))return false;
+   if(!question(q,true))return false;
    const a=e.answers[i],key=q.unit+':'+q.type;
-   if(seen.has(key)||!(old?q.type<=oldCounts[q.unit-1]:plan[q.unit-1].includes(q.type))||!(a===null&&!finished||q.choices.includes(a)))return false;
+   if(seen.has(key)||!(old?q.type<=distribution[q.unit-1]:plan[q.unit-1].includes(q.type))||!(a===null&&!finished||q.choices.includes(a)))return false;
    seen.add(key);return true;
   });
  }
  function summary(d){
   if(!obj(d)||d.version!==1||d.unitId!==unitId||!int(d.attempts,100000000)||!(d.active===null||obj(d.active)))return false;
   const b=bestSize(d),l=lastSize(d);
-  if(![TOTAL,previous].includes(b)||![TOTAL,previous].includes(l)||!int(d.bestCorrect,b)||!int(d.lastCorrect,l))return false;
+  if(!sizes.includes(b)||!sizes.includes(l)||!int(d.bestCorrect,b)||!int(d.lastCorrect,l))return false;
   const diff=d.bestCorrect*l-d.lastCorrect*b;
   return diff>=0&&(d.attempts!==1||diff===0);
  }
@@ -72,7 +77,7 @@ window.grade3MajorModel=(id,units,oldCounts)=>{
  function prerequisites(){
   return units.map((u,i)=>{
    try{
-    const d=JSON.parse(localStorage.getItem(u[0])||'null'),r=d?.examRecord,old=(oldCounts[i]??counts[i])*2;
+    const d=JSON.parse(localStorage.getItem(u[0])||'null'),r=d?.examRecord,old=(oldCounts[i]??u[4])*2;
     const b=r?.bestSize??old,l=r?.lastSize??old,sizes=[old,counts[i]*2];
     return !!(d?.version===(id===6?7:8)&&r&&r.unitId==='grade3-'+id+'-'+(i+1)&&int(r.attempts)&&r.attempts>0&&
      sizes.includes(b)&&sizes.includes(l)&&int(r.bestCorrect,b)&&int(r.lastCorrect,l)&&r.lastCorrect*b<=r.bestCorrect*l&&r.bestCorrect*5>=b*4);
@@ -80,5 +85,5 @@ window.grade3MajorModel=(id,units,oldCounts)=>{
   });
  }
  const href=(i,prefix='learn/')=>prefix+units[i][2]+'?v='+units[i][3];
- return Object.freeze({KEY,SIGNAL,TOTAL,PASS,MAX_NOTES,units,blank,score,percent,earned,question,exam,valid,read,readSummary:()=>read(false),prerequisites,href,plan,counts,oldCounts,previous,bestSize,lastSize});
+ return Object.freeze({KEY,SIGNAL,TOTAL,PASS,MAX_NOTES,units,blank,score,percent,earned,question,exam,valid,read,readSummary:()=>read(false),prerequisites,href,plan,counts,countsFor,oldCounts,previous,bestSize,lastSize});
 };

@@ -66,7 +66,7 @@ try{if(typeof CSS!=='undefined'&&CSS.supports('math-style','normal'))document.do
  }
  return '<svg class="trig-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(label)+'"><g fill="#333" font-size="13" font-family="system-ui,sans-serif">'+g+'</g></svg>';
 }
-const markup=v=>String(v).startsWith('H:')?String(v).slice(2):esc(v);
+const markup=v=>String(v).startsWith('H:')?String(v).slice(2).replaceAll(' <b>·</b> ','<span class="combo-next" aria-hidden="true"></span>'):esc(v);
 const answer=markup, answerLabel=v=>String(v).replace(/^H:/,'').replace(/<[^>]*>/g,' ');
 return Object.freeze({esc,formula:markup,prose:markup,accessible,answer,answerLabel,renderVisual:()=>''});
 })();

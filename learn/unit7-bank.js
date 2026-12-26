@@ -543,7 +543,7 @@ let seedState=null;
 function randomUnit(){if(seedState===null)return Math.random();seedState=(seedState+0x6D2B79F5)>>>0;let t=seedState;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;}
 const app=document.querySelector('#app'), rand=(a,b)=>a+Math.floor(randomUnit()*(b-a+1)), pick=a=>a[rand(0,a.length-1)];
 const shuffle=a=>{let b=[...a];for(let i=b.length-1;i>0;i--){let j=rand(0,i);[b[i],b[j]]=[b[j],b[i]]}return b};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>BoxTask.clean(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rad=x=>'√{'+x+'}',frac=(n,d)=>'F{'+n+'/'+d+'}',neg=x=>x==='0'?'0':'−'+x,pm=x=>x==='0'?'0':'±'+x,mark=x=>'⟦'+x+'⟧';
 const topic=id=>TOPICS.find(t=>t.id===id)||{id:MIX_ID,title:"집중 복습"},pct=(a,b)=>b?Math.round(a/b*100):0;
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),gcd=(a,b)=>b?gcd(b,a%b):a;
@@ -569,7 +569,9 @@ function renderNodes(nodes,native){
  return ''};
  return nodes.map(each).join('');
 }
-function formula(s){if(decodeBox(s))return boxHTML(s);if(decodePlot(s))return plotHTML(s);if(/[가-힣]/.test(String(s)))return '<span class="plain-answer">'+esc(s)+'</span>';let n=parseFormula(s);return '<span class="formula" role="math" aria-label="'+esc(accessible(s))+'"><math class="native-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-hidden="true"><mrow>'+renderNodes(n,true)+'</mrow></math><span class="math-fallback" aria-hidden="true">'+renderNodes(n,false)+'</span></span>'}
+function formula(s){if(typeof s==='string'&&s.includes(', ')){
+ const sketch=BoxTask.review(s);if(sketch)return sketch;
+ }if(decodeBox(s))return boxHTML(s);if(decodePlot(s))return plotHTML(s);if(/[가-힣]/.test(String(s)))return '<span class="plain-answer">'+esc(s)+'</span>';let n=parseFormula(s);return '<span class="formula" role="math" aria-label="'+esc(accessible(s))+'"><math class="native-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-hidden="true"><mrow>'+renderNodes(n,true)+'</mrow></math><span class="math-fallback" aria-hidden="true">'+renderNodes(n,false)+'</span></span>'}
 
 function decodePlot(s){
  const m=String(s).match(/^\[\[PLOT:([AB]?)\|((?:\d,\d)(?:;\d,\d){2,8})\]\]$/);
@@ -738,21 +740,21 @@ function cleanLocalExam(raw){
   let snap=questionSnapshot(q);if(!snap||snap.level!==1||q.id!==raw.id+'-'+(i+1)||ids.has(q.id)||keys.has(snap.key))return null;
   ids.add(q.id);keys.add(snap.key);qs.push({...snap,id:q.id});
  }
- if(!examDistributionOK(qs)||!raw.answers.every((v,i)=>v===null||qs[i].choices.includes(v)))return null;
+ if(!BoxTask.drafts(raw)||!examDistributionOK(qs)||!raw.answers.every((v,i)=>v===null||BoxTask.accepts(qs[i],v)))return null;
  if(raw.finished&&raw.answers.some(v=>v===null))return null;
  let n=raw.finished?qs.filter((q,i)=>q.correct===raw.answers[i]).length:0;if(raw.scoreCount!==n)return null;
- return {id:raw.id,questions:qs,answers:[...raw.answers],index:Math.min(EXAM_SIZE-1,countInt(raw.index)),finished:!!raw.finished,scoreCount:n,startedAt:Number.isFinite(raw.startedAt)?raw.startedAt:0,finishedAt:Number.isFinite(raw.finishedAt)?raw.finishedAt:null};
+ return {...(raw.drawings?{drawings:raw.drawings}:{}),id:raw.id,questions:qs,answers:[...raw.answers],index:Math.min(EXAM_SIZE-1,countInt(raw.index)),finished:!!raw.finished,scoreCount:n,startedAt:Number.isFinite(raw.startedAt)?raw.startedAt:0,finishedAt:Number.isFinite(raw.finishedAt)?raw.finishedAt:null};
 }
 function noteKey(q){return JSON.stringify([semanticKey(q.type,q.prompt,q.expr),q.correct])}
 function cleanNotebook(obj){
  let out={};if(!obj||typeof obj!=='object')return out;
- for(let raw of Object.values(obj)){let q=questionSnapshot(raw?.q);if(!q||!q.choices.includes(raw.lastSelected)||raw.lastSelected===q.correct)continue;
+ for(let raw of Object.values(obj)){let q=questionSnapshot(raw?.q);if(!q||!BoxTask.accepts(q,raw.lastSelected)||raw.lastSelected===q.correct)continue;
  let key=noteKey(q),wrongCount=Math.max(1,countInt(raw.wrongCount)),reviewStreak=Math.min(2,countInt(raw.reviewStreak)),updated=Number.isFinite(raw.updated)&&raw.updated>=0?raw.updated:0;
  out[key]={q,lastSelected:raw.lastSelected,wrongCount,reviewStreak,updated,lastSource:raw.lastSource==='check'?'check':raw.lastSource==='exam'?'exam':raw.lastSource==='notebook'?'notebook':'practice'};}
  return out;
 }
 function recordWrong(q,selected,source='practice'){
- let snap=questionSnapshot(q);if(!snap||!snap.choices.includes(selected)||selected===snap.correct)return null;
+ let snap=questionSnapshot(q);if(!snap||!BoxTask.accepts(snap,selected)||selected===snap.correct)return null;
  let key=noteKey(snap),prior=data.notebook[key];
  data.notebook[key]={q:snap,lastSelected:selected,wrongCount:(prior?.wrongCount||0)+1,reviewStreak:0,updated:Date.now(),lastSource:source};return key;
 }
@@ -783,11 +785,12 @@ function validSession(s){
  const obj=objectRecord, n=boundedInt;
  if(!obj(s)||![...TYPE_IDS,MIX_ID].includes(s.topic)||s.difficulty!==1||s.assessment!==false||!n(s.limit,10)||s.limit<1||!n(s.attempt,s.limit)||!n(s.correct,s.attempt)||!n(s.hintCount,s.attempt)||typeof s.finished!=='boolean'||typeof s.logged!=='boolean'||typeof s.hint!=='boolean'||typeof s.hintUsed!=='boolean'||s.hint&&!s.hintUsed)return false;
  let q=questionSnapshot(s.q);
- if(!q||q.level!==1||s.q.key!==q.key||!(s.selected===null||q.choices.includes(s.selected))||(s.selected!==null&&s.attempt===0)||s.finished&&(s.attempt!==s.limit||s.selected===null)||s.attempt===s.limit&&s.selected===null)return false;
+ if(s.plotted!==undefined&&(!BoxTask.drawing(q)||!BoxTask.valid(s.plotted)||s.selected!==null))return false;
+ if(!q||q.level!==1||s.q.key!==q.key||!(s.selected===null||BoxTask.accepts(q,s.selected))||(s.selected!==null&&s.attempt===0)||s.finished&&(s.attempt!==s.limit||s.selected===null)||s.attempt===s.limit&&s.selected===null)return false;
  if(!Array.isArray(s.retry)||!s.retry.every(x=>TYPE_IDS.includes(x))||new Set(s.retry).size!==s.retry.length||!Array.isArray(s.seen)||s.seen.length>10||!s.seen.every(x=>typeof x==='string'&&x.length<=900)||new Set(s.seen).size!==s.seen.length||!Array.isArray(s.reviewTypes)||!s.reviewTypes.every(x=>TYPE_IDS.includes(x))||!Array.isArray(s.history)||s.history.length!==s.attempt)return false;
  let counts={},errors={},wrong={},right=0,hints=0,seen=[],noteIds=[],wrongIds=[],byType={};
  for(let i=0;i<s.history.length;i++){
-  let h=s.history[i],p=h&&recreate(h.type,h.seed);if(!p||typeof h.hintUsed!=='boolean'||!p.choices.includes(h.selected))return false;
+  let h=s.history[i],p=h&&recreate(h.type,h.seed);if(!p||typeof h.hintUsed!=='boolean'||!BoxTask.accepts(p,h.selected))return false;
   if(!s.notebookReview&&h.type!==s.topic)return false;
   addCount(counts,h.type);seen.push(p.key);noteIds.push(noteKey(p));if(h.hintUsed)hints++;
   const good=h.selected===p.correct;if(!byType[h.type])byType[h.type]={attempt:0,correct:0,errors:{}};let st=byType[h.type];st.attempt++;
@@ -822,7 +825,7 @@ function validBackup(o){
  }
  if(e.attempts&&TYPE_IDS.some(t=>!o.stats[t]||o.stats[t].rounds<1||o.stats[t].best<90))return false;
  for(let [key,n] of Object.entries(o.notebook)){
-  const q=questionSnapshot(n?.q);if(!q||key!==noteKey(q)||!q.choices.includes(n.lastSelected)||n.lastSelected===q.correct||!integer(n.wrongCount)||n.wrongCount<1||!integer(n.reviewStreak,2)||!Number.isFinite(n.updated)||n.updated<0||!['practice','exam','notebook'].includes(n.lastSource))return false;
+  const q=questionSnapshot(n?.q);if(!q||key!==noteKey(q)||!BoxTask.accepts(q,n.lastSelected)||n.lastSelected===q.correct||!integer(n.wrongCount)||n.wrongCount<1||!integer(n.reviewStreak,2)||!Number.isFinite(n.updated)||n.updated<0||!['practice','exam','notebook'].includes(n.lastSource))return false;
  }
  if(e.attempts){let ex=cleanLocalExam(o.lastCompletedExam);if(!ex||!ex.finished||ex.scoreCount!==e.lastCorrect)return false}
  else if(o.lastCompletedExam!=null)return false;

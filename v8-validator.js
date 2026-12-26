@@ -346,18 +346,18 @@ function question(ref){
   if(r()<.25){
    let minus=id===2;q.kind='poly';q.prompt='다음 곱셈 공식의 빈칸에 알맞은 항을 써넣어라.';q.formulas=[minus?'(x − y)² = x² + □ + y²':'(x + y)² = x² + □ + y²'];q.inputLabel='빈칸에 알맞은 항';q.answer={xy:F(minus?-2:2)};q.steps=[step('두 괄호를 곱하는 식으로 바꿉니다.',minus?'(x − y)(x − y)':'(x + y)(x + y)'),step('분배법칙으로 전개합니다.',minus?'x² − xy − xy + y²':'x² + xy + xy + y²'),step('두 중간항을 모읍니다.',minus?'−xy − xy = −2xy':'xy + xy = 2xy')];
   }else{
-  p=F(rand(1,6));v=F(rand(2,9)*(id===2?-1:1));let m=mid(p,v);
+  p=F(rand(1,5));v=F(rand(2,6)*(id===2?-1:1));let m=mid(p,v);
   q.prompt='전개 과정의 ①, ②, ③에 알맞은 양수를 각각 구하여라.';
   q.formulas=[bin(p,v,'x')+'²','＝ ①x² '+(id===2?'−':'＋')+' ②x ＋ ③'];field('①',sq(p));field('②',abs(m));field('③',sq(v));q.detail='중간항의 부호는 이미 식에 표시되어 있습니다. 양수인 계수의 크기를 입력하세요.';
   q.steps=[step('공식: 첫 항의 제곱, 두 항의 곱의 2배, 마지막 항의 제곱입니다.',id===1?'(a + b)² = a² + 2ab + b²':'(a − b)² = a² − 2ab + b²'),step('각 항의 계수를 구합니다.',fmtN(p)+'², 2 × '+fmtN(p)+' × '+fmtN(abs(v))+', '+fmtN(abs(v))+'²'),step('완성한 전개식입니다.',poly(square(p,v)))];
   }
  }else if(id===3){
-  let fraction=r()<.35;p=fraction?F(rand(1,5),rand(2,5)):F(rand(2,9));v=F(rand(2,8)*sign());q.prompt='①, ②에 알맞은 양수를 차례대로 구하여라.';
+  let fraction=r()<.35;p=fraction?F(rand(1,5),rand(2,5)):F(rand(2,6));v=F(rand(2,6)*sign());q.prompt='①, ②에 알맞은 양수를 차례대로 구하여라.';
   q.formulas=['(①x '+(v[0]<0?'−':'+')+' '+fmtN(abs(v))+')²','＝ ②x² '+(v[0]<0?'−':'+')+' '+mon(abs(mid(p,v)),'x')+' + '+fmtN(sq(v))];field('①',p);field('②',sq(p));q.steps=[step('중간항의 계수를 비교합니다.','2 × ① × '+fmtN(abs(v))+' = '+fmtN(abs(mid(p,v)))),step('첫 번째 빈칸을 구하고 제곱하여 두 번째 빈칸을 구합니다.','① = '+fmtN(p)+', ② = ①²'),step('따라서 빈칸의 값은 다음과 같습니다.','① = '+fmtN(p)+', ② = '+fmtN(sq(p)))];
  }else if(id===4){
   a=rand(4,10);b=rand(2,a-1);let m=r()<.5;q.prompt=m?'큰 정사각형에서 두 직사각형을 제거하는 과정이다. 각 넓이를 구하여라.':'네 부분으로 나눈 정사각형이다. 각 넓이를 구하여라.';q.formulas=['a = '+a+', b = '+b,m?'(a − b)²':'(a + b)²'];q.diagram=areaSVG(a,b,m,false);field(m?'빼는 두 직사각형 넓이의 합':'두 직사각형 넓이의 합',2*a*b);field(m?'겹친 작은 정사각형 넓이':'작은 정사각형 넓이',b*b);field(m?'남은 정사각형 넓이':'전체 정사각형 넓이',(m?a-b:a+b)**2);q.steps=[step('한 직사각형의 넓이는 ab입니다. 두 직사각형의 넓이의 합을 구합니다.','2 × '+a+' × '+b),step('작은 정사각형의 넓이는 b²입니다.',b+'²'),step(m?'큰 정사각형에서 두 직사각형을 빼고 중복 제거된 부분을 한 번 더합니다.':'네 조각의 넓이를 더합니다.',a+'² '+(m?'−':'+')+' 2 × '+a+' × '+b+' + '+b+'²'),step('최종 넓이입니다.',(m?a-b:a+b)+'² = '+(m?a-b:a+b)**2)];
- }else if(id===5){expansion(F(rand(1,9)),F(rand(1,9)*sign()))}
- else if(id===6){expansion(F(rand(1,8)),F(rand(1,8)*sign()),'y')}
+ }else if(id===5){expansion(F(rand(1,6)),F(rand(1,6)*sign()))}
+ else if(id===6){expansion(F(rand(1,6)),F(rand(1,6)*sign()),'y')}
  else if(id===7){let n=F(rand(1,4),rand(2,7));if(n[1]===1)n=F(1,rand(2,6));let m=F(rand(1,5),rand(2,6));if(r()<.5){p=n;v=F(rand(1,5)*sign())}else{p=F(rand(1,5));v=mul(n,F(sign()));if(r()<.3)p=m}expansion(p,v,r()<.4?'y':'')}
  else if(id===8){expansion(F(-rand(1,7)),F(rand(1,9)*sign()),r()<.6?'y':'')}
  else if(id===9){p=F(rand(1,6));A=F(rand(2,8)*sign());B=sq(A);q.prompt='등식이 모든 x에 대하여 성립할 때, a + b의 값을 구하여라. (단, a, b는 상수)';q.formulas=['('+mon(p,'x')+' + a)² = '+mon(sq(p),'x2')+' '+(A[0]<0?'−':'+')+' '+mon(abs(mid(p,A)),'x')+' + b'];field('a + b',add(A,B));q.steps=[step('전개하여 같은 차수의 계수를 비교합니다.',mon(sq(p),'x2')+' + '+fmtN(times(2,p))+'ax + a²'),step('중간항을 비교하여 a를 구합니다.',fmtN(times(2,p))+'a = '+fmtN(mid(p,A))),step('상수항과 합을 구합니다.','a = '+fmtN(A)+', b = '+fmtN(B)+', a + b = '+fmtN(add(A,B)))];
@@ -1152,15 +1152,15 @@ function numericQ(prompt,display,answer,hint,explanation){return {kind:'num',pro
 function setQ(prompt,display,ans,hint,explanation){const v=R(ans);return {kind:'set',prompt,display,answers:[v,rneg(v)],answerH:m('±'+rh(v)),answerText:'±'+rt(v),hint,explanation}}
 function choiceQ(r,prompt,display,options,hint,explanation){const o=r.shuffle(options),i=o.findIndex(x=>x.ok);if(i<0||o.filter(x=>x.ok).length!==1||new Set(o.map(x=>x.html)).size!==o.length)throw Error('보기 오류');return {kind:'choice',prompt,display,choices:o.map(x=>x.html),answer:i,answerH:o[i].html,answerText:'',hint,explanation,long:true}}
 const opt=(html,ok)=>({html,ok});
-function q1(r){return factorQ(bin(1,vk(r.pick(['x','a','y','b'])),r.int(2,12)*r.pick([-1,1]),Z))}
-function q2(r){const [p,q]=prim(r);return factorQ(bin(p,vk(r.pick(['x','a','y','b'])),q,Z))}
+function q1(r){return factorQ(bin(1,vk(r.pick(['x','a','y','b'])),r.int(1,8)*r.pick([-1,1]),Z))}
+function q2(r){const [p,q]=prim(r,2,4);return factorQ(bin(p,vk(r.pick(['x','a','y','b'])),q,Z))}
 function q3(r){const d=r.pick([2,3,4,5,7]),b=r.pick([-1,1]);const k=vk(r.pick(['x','a','y','b']));return factorQ(r.pick([true,false])?bin(R(1,d),k,r.int(2,5)*b,Z):bin(1,k,R(b,d),Z))}
-function q4(r){const [p,q]=prim(r,1,6);const [k,l]=r.pick([[KX,KY],[KA,KB]]);return factorQ(bin(p,k,q,l))}
-function q5(r){const p=r.pick([1,1,2,3,4,5]),n=r.int(1,12)*r.pick([-1,1]),c=2*p*n,two=r.pick([false,false,true]),mid=two?'xy':'x',last=two?'y<sup>2</sup>':'', base=bin(p,KX,n,two?KY:Z);return numericQ('완전제곱식이 되도록 빈칸에 들어갈 수를 구하세요.',row(m(ph(term(p*p,keyadd(KX,KX)))+(c<0?' − ':' + ')+Math.abs(c)+mid+' + '+blank+last)),n*n,'중간항의 계수를 첫째 항의 제곱근 계수의 2배로 나눈 뒤 제곱하세요.',txt(m('('+num(c)+' ÷ '+(2*p)+')<sup>2</sup> = '+n*n),'완전제곱식은 '+m(sq(ph(base)))+'입니다.'))}
+function q4(r){const [p,q]=prim(r,1,4);const [k,l]=r.pick([[KX,KY],[KA,KB]]);return factorQ(bin(p,k,q,l))}
+function q5(r){const p=r.pick([1,1,2,3]),n=r.int(1,7)*r.pick([-1,1]),c=2*p*n,two=r.pick([false,false,true]),mid=two?'xy':'x',last=two?'y<sup>2</sup>':'', base=bin(p,KX,n,two?KY:Z);return numericQ('완전제곱식이 되도록 빈칸에 들어갈 수를 구하세요.',row(m(ph(term(p*p,keyadd(KX,KX)))+(c<0?' − ':' + ')+Math.abs(c)+mid+' + '+blank+last)),n*n,'중간항의 계수를 첫째 항의 제곱근 계수의 2배로 나눈 뒤 제곱하세요.',txt(m('('+num(c)+' ÷ '+(2*p)+')<sup>2</sup> = '+n*n),'완전제곱식은 '+m(sq(ph(base)))+'입니다.'))}
 function q6(r){const p=r.int(1,5),b=r.int(2,10),sign=r.pick([-1,1]),answer=2*p*b*sign;return numericQ('완전제곱식이 되도록 빈칸에 들어갈 '+(sign>0?'양수':'음수')+'를 구하세요.',row(m(ph(term(p*p,keyadd(KX,KX)))+' + '+blank+'x + '+b*b)),answer,'첫째 항과 마지막 항의 제곱근의 곱에 2를 곱한 후 조건에 맞는 부호를 붙입니다.',txt(m('2 · '+p+' · '+b+' = '+2*p*b),'따라서 조건에 맞는 계수는 '+m(num(answer))+'입니다.'))}
 function q7(r){const p=r.int(1,7),b=r.int(2,10),n=2*p*b,two=r.pick([true,false]),k=two?KY:Z,mid=two?'xy':'x',last=two?b*b+'y<sup>2</sup>':String(b*b);return setQ('완전제곱식이 되도록 하는 빈칸의 값 두 가지를 모두 구하세요.',row(m(ph(term(p*p,keyadd(KX,KX)))+' + '+blank+mid+' + '+last)),n,'덧셈 형태와 뺄셈 형태를 모두 생각하세요.',txt(m(sq(ph(bin(p,KX,b,k)))+' , '+sq(ph(bin(p,KX,-b,k)))),'중간항의 계수는 '+m('±'+n)+'입니다.'))}
-function variants(r,n){const a=[];let guard=0;while(a.length<n&&guard++<100){const p=r.int(1,7),b=r.int(1,10)*r.pick([-1,1]);if(!a.some(o=>o.p===p&&o.b===b))a.push({p,b,base:linear(p,b)})}if(a.length!==n)throw Error('생성 오류');return a}
-function q8(r){const z=variants(r,5),bad=r.int(0,z.length-1),items=z.map((v,i)=>{const c=r.pick([1,1,2,3,-2,-5]),f=pscale(psq(v.base),R(c));return {p:i===bad?padd(f,term(r.pick([-1,1])*r.int(1,2),KX)):f,ok:i===bad,v,c}});return choiceQ(r,'다음 중 완전제곱식이 아닌 식을 고르세요.','',items.map(i=>opt(mathP(i.p),i.ok)),'상수배도 완전제곱식이 될 수 있습니다. 첫째 항과 마지막 항으로부터 가운데 항을 확인하세요.',txt('선택해야 하는 식에서 상수배까지 고려할 때 가운데 항은 '+m('±'+Math.abs(2*items[bad].c*z[bad].p*z[bad].b)+'x')+' 중 하나여야 합니다.','실제 가운데 항은 어느 쪽에도 해당하지 않습니다.'))}
+function variants(r,n,small=false){const a=[];let guard=0;while(a.length<n&&guard++<100){const p=r.int(1,small?3:7),b=r.int(1,small?5:10)*r.pick([-1,1]);if(!a.some(o=>o.p===p&&o.b===b))a.push({p,b,base:linear(p,b)})}if(a.length!==n)throw Error('생성 오류');return a}
+function q8(r){const z=variants(r,5,true),bad=r.int(0,z.length-1),items=z.map((v,i)=>{const c=r.pick([1,1,1,2]),f=pscale(psq(v.base),R(c));return {p:i===bad?padd(f,term(r.pick([-1,1])*r.int(1,2),KX)):f,ok:i===bad,v,c}});return choiceQ(r,'다음 중 완전제곱식이 아닌 식을 고르세요.','',items.map(i=>opt(mathP(i.p),i.ok)),'상수배도 완전제곱식이 될 수 있습니다. 첫째 항과 마지막 항으로부터 가운데 항을 확인하세요.',txt('선택해야 하는 식에서 상수배까지 고려할 때 가운데 항은 '+m('±'+Math.abs(2*items[bad].c*z[bad].p*z[bad].b)+'x')+' 중 하나여야 합니다.','실제 가운데 항은 어느 쪽에도 해당하지 않습니다.'))}
 function q9(r){const [p,b]=prim(r,1,7),base=linear(p,b),offsets=r.shuffle([-4,-3,-2,-1,1,2,3,4]).slice(0,4);return choiceQ(r,'다음 식의 인수를 고르세요.',row(mathP(psq(base))),[opt(mathP(base),true),...offsets.map(e=>opt(mathP(linear(p,b+e)),false))],hintSquare,txt(m(ph(psq(base))+' = '+sq(ph(base))),'따라서 인수 중 하나는 '+mathP(base)+'입니다.'))}
 function q10(r){const a=variants(r,5),bad=r.int(0,4),o=a.map((v,i)=>{let b=i===bad?linear(v.p,v.b+r.pick([-2,-1,1,2])):v.base;return opt(m(ph(psq(v.base))+' = '+sq(ph(b))),i===bad)});return choiceQ(r,'다음 중 인수분해가 옳지 않은 것을 고르세요.','',o,'오른쪽 식을 전개하여 왼쪽 식과 비교해 보세요.',txt('선택해야 하는 식의 올바른 인수분해는',m(ph(psq(a[bad].base))+' = '+sq(ph(a[bad].base)))+'입니다.'))}
 function q11(r){const p=r.int(2,7),d=r.pick([2,3,4,5]),b=r.pick([R(1,d),R(r.int(2,6))]),base=bin(p,KX,b,KY),k=r.int(2,6),answer=radd(R(p),rmul(R(k),b));return numericQ('a, b가 양수일 때 a + '+k+'b의 값을 구하세요.',row(m(ph(psq(base))+' = (ax + by)<sup>2</sup>')),answer,'양변의 x², y²의 계수를 각각 비교하세요.',txt(m('a = '+p+', b = '+rh(b)),m('a + '+k+'b = '+p+' + '+k+' · '+rh(b)+' = '+rh(answer))))}
@@ -1821,11 +1821,15 @@ function classify(want=ri(0,1),variant=ri(0,7)){
  else if(variant===7&&!want){l=[nz(),nz(),nz(),nz()];r=[nz(),nz()];L=poly(l);R=poly(r)}
  else{const a=nz(),b=nz(),c=nz();l=[c,b,a];r=want?[c,b,a+nz()]:[c+pick([0,nz()]),b,a];L=poly(l);R=poly(r);if(!want&&ri(0,1))r=[...l],R=L}
  const p=addP(l,r,-1),yes=p.length===3;
+ // Keep the degree and the displayed structure while ensuring a real root.
+ if(yes&&p[1]*p[1]<4*p[0]*p[2]){
+  const delta=p[0];l[0]-=delta;p[0]=0;L=poly(l);
+ }
  return {l,r,expr:L+' = '+R,p,yes,expanded:poly(l)+' = '+poly(r)};
 }
 function b1(force=null){const t=force===null?classify():force===8?classify(1,ri(0,5)):classify(0,force);return chooseQ(Q('b1','다음은 이차방정식인가?',M(t.expr),'single',[],['먼저 등호가 있는지 확인하고, 등호가 있다면 양변을 전개하여 이항하세요.',t.nonEq?'등호가 있는 식인지 확인하세요.':'정리한 식: '+poly(t.p)+' = 0. 최고차수가 2인지 확인하세요.'],(t.nonEq?steps('등호가 없는 이차식 자체는 방정식이 아닙니다.'):steps(say('양변을 전개합니다.',t.expanded),say('우변의 모든 항을 이항하여 정리합니다.',poly(t.p)+' = 0'),t.yes?'최고차수가 2이므로 이차방정식입니다.':(t.p.length===1?'이차항이 소거되어 상수 등식이 됩니다. 이차방정식이 아닙니다.':'정리한 식의 최고차수가 '+(t.p.length-1)+'이므로 이차방정식이 아닙니다.'))),{audit:{kind:'classify',items:[t]}}),['이차방정식이다','이차방정식이 아니다'],[t.yes?0:1],'single','long')}
 function polyWithRoot(r,other=rootPair()){const [n,d]=r,[u,v]=other;return mulP([-n,d],[-u,v])}
-function b2(force=null){let r=force===0?[0,1]:force===1?[pick([-5,-3,-1,1,3,5]),2]:rootPair(),p=polyWithRoot(r),yes=ri(0,1)===1,form=poly(p);if(!yes){p[0]+=nz(-5,5);form=poly(p)}else if(ri(0,1)){let other=rootPair();p=polyWithRoot(r,other);form=fact(r[1],-r[0],other[1],-other[0])}const val=evP(p,...r);
+function b2(force=null){let r=force===0?[0,1]:force===1?[pick([-5,-3,-1,1,3,5]),2]:rootPair(),p=polyWithRoot(r),yes=ri(0,1)===1,form=poly(p);if(!yes){p[0]-=Math.sign(p[2])*ri(1,5);form=poly(p)}else if(ri(0,1)){let other=rootPair();p=polyWithRoot(r,other);form=fact(r[1],-r[0],other[1],-other[0])}const val=evP(p,...r);
  return chooseQ(Q('b2','주어진 수는 이차방정식의 해인가?',stack(form+' = 0','x = '+fmt(...r)),'single',[],['주어진 수를 x에 대입하세요.','정리한 좌변에 대입한 값이 0인지 확인하세요.'],steps(say('좌변을 정리합니다.',poly(p)+' = 0'),say('x = '+fmt(...r)+'을 대입합니다.',subText(p,r)+' = '+fmt(...val)),val[0]===0?'좌변이 0이 되어 등식이 성립합니다. 따라서 해입니다.':'좌변이 0이 아니므로 등식이 성립하지 않습니다. 따라서 해가 아닙니다.'),{audit:{kind:'rootcheck',p,r}}),['해이다','해가 아니다'],[val[0]===0?0:1],'single','long')}
 function b3(force=null){
  const target=force===null?pick([0,1,1,1,2]):force;
@@ -1852,7 +1856,7 @@ function s1(force=null){const count=force===null?pick([1,2]):force,want=count===
  return chooseQ(Q('s1',want?(count===1?'이차방정식인 것을 고르세요.':'이차방정식인 것을 모두 고르세요. (2개)'):'이차방정식이 아닌 것을 고르세요.','',count===1?'single':'multi',[],['겉모양이 아니라 전개·이항한 식을 확인하세요.','이차항의 계수가 0으로 소거되는지 확인하세요.'],qs,{audit:{kind:'classselect',items,want}}),items.map(t=>M(t.expr)),correct,count===1?'single':'multi','long')
 }
 function s2(force=null){const pairs=force===null?ri(0,1)===1:force===1,r=rootPair(),items=[];
- while(items.length<5){let i=items.length,t=pairs?rootPair():r,p=polyWithRoot(t);if(i!==0)p[0]+=nz(-7,7);let expr=poly(p)+' = 0'+(pairs?'  [x = '+fmt(...t)+']':'');if(!items.some(x=>x.expr===expr))items.push({p,r:t,expr})}
+ while(items.length<5){let i=items.length,t=pairs?rootPair():r,p=polyWithRoot(t);if(i!==0)p[0]-=Math.sign(p[2])*ri(1,7);let expr=poly(p)+' = 0'+(pairs?'  [x = '+fmt(...t)+']':'');if(!items.some(x=>x.expr===expr))items.push({p,r:t,expr})}
  return chooseQ(Q('s2',pairs?'[ ] 안의 수가 주어진 방정식의 해인 것을 고르세요.':'주어진 수를 근으로 갖는 이차방정식을 고르세요.',pairs?'':M('x = '+fmt(...r)),'single',[],['후보 방정식에 주어진 수를 대입하세요.','좌변이 0인 경우만 근이 됩니다.'],steps('후보마다 주어진 수를 대입합니다.',items.map(t=>line(t.expr)+line('x = '+fmt(...t.r)+'을 대입한 좌변 = '+polyValue(t.p,t.r))).join(''),'좌변의 값이 0인 방정식이 정답입니다.'),{audit:{kind:'rootselect',items}}),items.map(t=>M(t.expr)),[0],'single','long')
 }
 const s3=()=>paramQ('s3',true);
@@ -2405,13 +2409,13 @@ function rootQ(id,a,b,c,prompt,display,pre='',hints=null){
  let xs=qRoots(a,b,c);return qData(id,prompt,display,xs,xs.length===1?['중근 x']:['근 1','근 2'],hints||['일반형 ax² + bx + c = 0에서 계수를 확인하세요.',m(coeffLine(a,b,c))+'입니다.', '근의 공식 '+m(formulaHTML())+'에 대입하세요.'],solution(a,b,c,pre),xs.length===2?'roots':'ordered',{a,b,c,kind:'quadratic'})
 }
 function general(a=ri(1,5),even=false,nonSquare=false){let b,c,D;do{b=even?2*ri(-5,5):ri(-10,10);c=ri(-12,10);D=b*b-4*a*c}while(D<=0||nonSquare&&Number.isInteger(Math.sqrt(D)));return [a,b,c]}
-const solvePrompt='다음 이차방정식을 근의 공식을 이용하여 푸시오.';
+const solvePrompt='근의 공식을 이용하여 다음 이차방정식을 푸세요.';
 function generate(id){
  let a,b,c,D,r,s,k,h,p,q,f,ys,xs;
  switch(id){
  case 1:
   a=nz(-5,5);b=ri(-9,9);c=-Math.sign(a)*ri(0,10);if(!b&&!c)c=-Math.sign(a)*2;
-  return qData(id,'다음 식에서 a, b, c의 값을 각각 구하시오.',row(eqn(a,b,c)),[R(a),R(b),R(c)],['a','b','c'],['일반형 ax² + bx + c = 0과 비교하세요.','x²의 계수, x의 계수, 상수항을 부호까지 확인하세요.'],para('x²의 계수는 '+num(a)+', x의 계수는 '+num(b)+', 상수항은 '+num(c)+'입니다.')+eq(coeffLine(a,b,c)),'ordered',{a,b,c,kind:'coeff'});
+  return qData(id,'다음 식을 ax² + bx + c = 0과 비교하여 a, b, c의 값을 구하세요.',row(eqn(a,b,c)),[R(a),R(b),R(c)],['a','b','c'],['일반형 ax² + bx + c = 0과 비교하세요.','x²의 계수, x의 계수, 상수항을 부호까지 확인하세요.'],para('x²의 계수는 '+num(a)+', x의 계수는 '+num(b)+', 상수항은 '+num(c)+'입니다.')+eq(coeffLine(a,b,c)),'ordered',{a,b,c,kind:'coeff'});
  case 2: [a,b,c]=general(1,false,true);return rootQ(id,a,b,c,solvePrompt,row(eqn(a,b,c)));
  case 3: [a,b,c]=general(ri(2,6));if(ri(0,2)===0){a=-a;b=-b;c=-c}return rootQ(id,a,b,c,solvePrompt,row(eqn(a,b,c)));
  case 4:
