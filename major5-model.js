@@ -2,7 +2,7 @@
 /* Shared model: no writes to any of the four lesson keys. */
 window.Major5=(()=>{
   const KEY='mathkoni.grade3.unit5.exam.v1',SIGNAL='mathkoni.progress.restore.v1',TOTAL=25,PASS=20,MAX_NOTES=240;
-  const units=[["math_step_grade3_5_1_v1", "삼각비의 뜻", "5-1_삼각비의_뜻_최종확정.html", "20", 7], ["math_step_grade3_5_2_v1", "30°, 45°, 60°의 삼각비의 값", "5-2_30도_45도_60도의_삼각비의_값_최종확정.html", "20", 5], ["math_step_grade3_5_3_v1", "예각의 삼각비의 값", "5-3_예각의_삼각비의_값_최종확정.html", "20", 5], ["math_step_grade3_5_4_v1", "삼각비의 활용", "5-4_삼각비의_활용_최종확정.html", "20", 8]];
+  const units=[["math_step_grade3_5_1_v1", "삼각비의 뜻", "5-1_삼각비의_뜻_최종확정.html", "23", 7], ["math_step_grade3_5_2_v1", "30°, 45°, 60°의 삼각비의 값", "5-2_30도_45도_60도의_삼각비의_값_최종확정.html", "23", 5], ["math_step_grade3_5_3_v1", "여러 가지 각의 삼각비의 값", "5-3_예각의_삼각비의_값_최종확정.html", "23", 5], ["math_step_grade3_5_4_v1", "삼각비의 활용", "5-4_삼각비의_활용_최종확정.html", "23", 8]];
   const blank=()=>({version:1,unitId:'grade3-unit5',attempts:0,bestCorrect:0,lastCorrect:0,active:null,last:null,notes:[]});
   const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
   const int=(x,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(x)&&x>=0&&x<=max;

@@ -2,7 +2,7 @@
 /* Shared model: no writes to any of the four lesson keys. */
 window.Major7=(()=>{
   const KEY='mathkoni.grade3.unit7.exam.v1',SIGNAL='mathkoni.progress.restore.v1',TOTAL=29,PASS=24,MAX_NOTES=240;
-  const units=[["math_step_g3_7_1_dispersion_2022_v2", "산포도", "7-1_산포도_2022개정_최종확정.html", "19", 5], ["math_step_g3_7_2_variance_2022_v2", "분산과 표준편차", "7-2_분산과_표준편차_2022개정_최종확정.html", "19", 8], ["math_step_g3_7_3_boxplot_2022_v2", "사분위수와 상자그림", "7-3_사분위수와_상자그림_2022개정_최종확정.html", "19", 9], ["math_step_g3_7_4_scatter_2022_v2", "산점도와 상관관계", "7-4_산점도와_상관관계_2022개정_최종확정.html", "20", 7]];
+  const units=[["math_step_g3_7_1_dispersion_2022_v2", "산포도와 편차", "7-1_산포도_2022개정_최종확정.html", "23", 5], ["math_step_g3_7_2_variance_2022_v2", "분산과 표준편차", "7-2_분산과_표준편차_2022개정_최종확정.html", "23", 8], ["math_step_g3_7_3_boxplot_2022_v2", "사분위수와 상자그림", "7-3_사분위수와_상자그림_2022개정_최종확정.html", "23", 9], ["math_step_g3_7_4_scatter_2022_v2", "산점도와 상관관계", "7-4_산점도와_상관관계_2022개정_최종확정.html", "23", 7]];
   const blank=()=>({version:1,unitId:'grade3-unit7',attempts:0,bestCorrect:0,lastCorrect:0,active:null,last:null,notes:[]});
   const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
   const int=(x,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(x)&&x>=0&&x<=max;

@@ -48,6 +48,7 @@
   if(!M.exam(e,false))throw Error('bank');
   return e;
  }
+ function lessonName(index){return '5-'+(index+1)+'. '+M.units[index][1]}
  function title(text){return '<h1 tabindex="-1" id="page-title">'+esc(text)+'</h1><p class="small">중학교 3학년 · Ⅴ. 삼각비</p>'}
  function stats(){
   return '<div class="exam-stats"><div class="exam-stat"><span>최고점</span><strong>'+(data.attempts?M.percent(data.bestCorrect)+'점':'—')+'</strong></div><div class="exam-stat"><span>최근 점수</span><strong>'+(data.attempts?M.percent(data.lastCorrect)+'점':'—')+'</strong></div><div class="exam-stat"><span>응시 횟수</span><strong>'+data.attempts+'회</strong></div></div>'
@@ -62,7 +63,7 @@
    '<h2>응시 조건</h2><p>소단원 트로피 '+n+' / 4개 획득</p>'+
    '<div class="actions single"><button id="start" class="primary wide" '+(ready?'':'disabled')+'>종합시험 시작</button></div>'+
    (!ready&&!blocked?'<p class="small">네 소단원의 트로피를 모두 획득하면 응시할 수 있습니다.</p>':'')+
-   '<details class="exam-map" '+(n===4?'':'open')+'><summary>소단원별 획득 현황</summary><div class="unit-status">'+M.units.map((u,i)=>'<div class="status-row"><span>5-'+(i+1)+' '+esc(u[1])+'</span>'+(flags[i]?'<span class="trophy">🏆 획득</span>':'<a href="'+M.href(i,'')+'">학습하기 →</a>')+'</div>').join('')+'</div></details>'+
+   '<details class="exam-map" '+(n===4?'':'open')+'><summary>소단원별 획득 현황</summary><div class="unit-status">'+M.units.map((u,i)=>'<div class="status-row"><span>'+esc(lessonName(i))+'</span>'+(flags[i]?'<span class="trophy">🏆 획득</span>':'<a href="'+M.href(i,'')+'" aria-label="'+esc(lessonName(i))+' 학습하기">학습하기 →</a>')+'</div>').join('')+'</div></details>'+
    stats()+'<div class="actions"><button id="last" '+(data.last?'':'disabled')+'>최근 시험 결과</button><button id="notes">오답노트 ('+data.notes.length+')</button></div><p class="small">기록은 현재 브라우저에 자동 저장됩니다. 기기 변경 전 학습 현황에서 전체 백업하세요.</p>';
   bind('start',start);bind('last',()=>go('result',true));bind('notes',()=>go('notes',true));
  }
@@ -84,7 +85,7 @@
    '<div class="actions"><button id="prev" '+(e.index===0?'disabled':'')+'>← 이전 문제</button><button id="next" '+(e.index===24?'disabled':'')+'>다음 문제 →</button></div></div>'+
    '<details class="exam-map" id="map" '+(mapOpen?'open':'')+'><summary>문제 번호로 이동 · '+answered+'/25</summary><div class="exam-map-grid">'+e.answers.map((v,i)=>'<button class="map-number '+(v!==null?'answered':'')+'" data-jump="'+i+'" aria-current="'+(i===e.index)+'" aria-label="'+(i+1)+'번 문제 '+(v!==null?'응답함':'미응답')+'">'+(i+1)+'</button>').join('')+'</div></details>'+
    '<button class="primary wide" id="submit" '+(answered!==25||blocked?'disabled':'')+'>시험 제출하기 ('+answered+'/25)</button>'+
-   '<div class="actions"><a class="exam-btn" href="../grade3.html?v=20261226-r17#unit-5">저장하고 나가기</a><button id="discard" '+(blocked?'disabled':'')+'>시험 포기하기</button></div>';
+   '<div class="actions"><a class="exam-btn" href="../grade3.html?v=23#unit-5">저장하고 나가기</a><button id="discard" '+(blocked?'disabled':'')+'>시험 포기하기</button></div>';
   $('map').ontoggle=()=>{mapOpen=$('map')?.open||false};
   A.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.choice)));
   A.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>move(Number(b.dataset.jump)));
@@ -111,8 +112,8 @@
   if(commit({...data,active:null,last,attempts:data.attempts+1,bestCorrect:Math.max(data.bestCorrect,n),lastCorrect:n,notes})){mapOpen=false;go('result',true)}
  }
  function review(q,selected,label){
-  return '<details class="review-item"><summary>'+esc(label)+' · 5-'+q.unit+' '+esc(q.name)+'</summary><p>'+esc(q.prompt)+'</p>'+expression(q)+F.renderVisual(q.visual)+
-   '<p class="wrong">선택한 답: '+F.answer(selected)+'</p><p class="correct">정답: '+F.answer(q.correct)+'</p><div class="explanation">'+prose(q.explain)+'</div><a href="'+M.href(q.unit-1,'')+'">이 소단원 복습하기 →</a></details>';
+  return '<details class="review-item"><summary>'+esc(label)+' · '+esc(lessonName(q.unit-1))+'<span class="review-type">'+esc(q.name)+ '</span></summary><p>'+esc(q.prompt)+'</p>'+expression(q)+F.renderVisual(q.visual)+
+   '<p class="wrong">선택한 답: '+F.answer(selected)+'</p><p class="correct">정답: '+F.answer(q.correct)+'</p><div class="explanation">'+prose(q.explain)+'</div><a href="'+M.href(q.unit-1,'')+'" aria-label="'+esc(lessonName(q.unit-1))+' 복습하기">이 소단원 복습하기 →</a></details>';
  }
  function result(){
   if(!data.last)return go('home');
@@ -121,7 +122,7 @@
   const wrong=e.questions.map((q,i)=>({q,i,selected:e.answers[i]})).filter(x=>x.q.correct!==x.selected);
   A.innerHTML=title('5단원 종합시험 결과')+'<div class="result-head"><div class="exam-score">'+M.percent(n)+'점</div><p>'+n+' / 25문항 정답</p>'+
    (n>=M.PASS?'<p class="trophy">🏆 대단원 트로피 획득 기준 달성</p>':M.earned(data)?'<p class="trophy">🏆 이전에 획득한 대단원 트로피는 유지됩니다.</p>':'<p>20문항 이상 맞히면 대단원 트로피를 획득할 수 있습니다.</p>')+'</div>'+stats()+
-   '<h2>소단원별 결과</h2>'+M.units.map((u,i)=>'<div class="feedback-row"><span>5-'+(i+1)+' '+esc(u[1])+'</span><strong>'+correct[i]+'/'+u[4]+'</strong><progress max="'+u[4]+'" value="'+correct[i]+'" aria-label="5-'+(i+1)+' 정답 수"></progress>'+(correct[i]<u[4]?'<div class="small"><a href="'+M.href(i,'')+'">이 소단원 복습하기 →</a></div>':'')+'</div>').join('')+
+   '<h2>소단원별 결과</h2>'+M.units.map((u,i)=>'<div class="feedback-row"><span>'+esc(lessonName(i))+'</span><strong>'+correct[i]+'/'+u[4]+'</strong><progress max="'+u[4]+'" value="'+correct[i]+'" aria-label="'+esc(lessonName(i))+' 정답 수"></progress>'+(correct[i]<u[4]?'<div class="small"><a href="'+M.href(i,'')+'" aria-label="'+esc(lessonName(i))+' 복습하기">이 소단원 복습하기 →</a></div>':'')+'</div>').join('')+
    '<h2>틀린 문제 ('+wrong.length+'개)</h2>'+(wrong.length?wrong.map(({q,i,selected})=>review(q,selected,(i+1)+'번')).join(''):'<p>모든 문항을 맞혔습니다.</p>')+
    '<div class="actions"><button id="home">종합시험 홈</button><button id="notes">오답노트</button></div><div class="actions single"><button class="primary" id="again" '+(!M.prerequisites().every(Boolean)||blocked?'disabled':'')+'>다시 응시하기</button></div>';
   bind('home',()=>go('home',true));bind('notes',()=>go('notes',true));bind('again',start)

@@ -1,0 +1,98 @@
+/* 중학교 3학년 단원명과 번호. 긴 단원명은 단어 단위로 줄을 바꾼다. */
+.grade-page .topic-list li.topic-available {
+  display: grid;
+  grid-template-columns: 3.2em minmax(0,1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.grade-page .topic-list li.topic-available .topic-start {
+  grid-column: 3;
+  justify-self: end;
+  min-height: 44px;
+}
+.grade-page .topic-number {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: #535353;
+}
+.grade-page .topic-name,
+.progress-main .tree-summary .summary-name,
+.exam-main .status-row > span:first-child,
+.exam-main .feedback-row > span:first-child,
+.exam-main .review-item summary,
+#app .hero .lesson-title,
+#app .lesson-caption {
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.grade-page .topic-name {
+  font: 500 19px/1.55 var(--font-reading);
+  letter-spacing: -.02em;
+}
+#app .hero .lesson-title {
+  font: 400 clamp(28px,4vw,35px)/1.38 var(--font-heading);
+  letter-spacing: -.025em;
+  margin: 8px 0 12px;
+  text-wrap: balance;
+}
+#app .lesson-title .lesson-expression {
+  display: inline-block;
+  white-space: nowrap;
+  font: 700 .94em/1.3 var(--font-reading);
+  letter-spacing: -.025em;
+}
+#app .hero .sub, #app .lesson-caption {
+  font: 400 16px/1.55 var(--font-reading);
+  letter-spacing: -.01em;
+  color: #414141;
+  margin: 0;
+}
+#app .lesson-caption {margin: 0 0 6px;}
+#app .practice .lesson-caption {margin: 12px 0 0;}
+#app .lesson-caption + .practice-heading {margin-top: 4px;}
+#app .hero .desc {
+  font: 400 22px/1.6 var(--font-hand);
+  color: #303030;
+  text-wrap: pretty;
+}
+#app .unit-back {min-height: 44px; font: 600 16px/1.5 var(--font-reading);}
+.exam-main .status-row .trophy {flex: none; white-space: nowrap;}
+.exam-main .review-item .review-type {
+  display: block;
+  font: 400 15px/1.55 var(--font-reading);
+  color: #515151;
+  margin: 3px 0 0 1.2em;
+}
+.exam-main .status-row a, .exam-main .feedback-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media(max-width:640px){
+  .grade-page .topic-list {padding: 0 0 10px;}
+  .grade-page .topic-list li.topic-available {
+    grid-template-columns: 2.05em minmax(0,1fr) auto;
+    gap: 8px;
+    padding: 10px 1px;
+  }
+  .grade-page .topic-number {font-size:16px;}
+  .grade-page .topic-name {font-size:17px; line-height:1.5;}
+  .grade-page .topic-list .topic-start {font-size:15px; padding: 8px 10px;}
+  .grade-page .major-exam-entry {margin-inline:0;}
+  #app .hero .lesson-title {font-size:clamp(25px,7vw,28px); margin:6px 0 9px;}
+  #app .hero .sub, #app .lesson-caption {font-size:15px;}
+  #app .hero .desc {font-size:21px;}
+  .progress-main .topic-panel > .tree-summary .summary-name {font-size:16px;}
+  .progress-main .topic-panel > .tree-summary .summary-meta {font-size:13px;}
+  .exam-main .status-row {font-size:16px; padding:5px 0;}
+  .exam-main .status-row a {font-size:15px;}
+  .exam-main .feedback-row > span:first-child, .exam-main .review-item summary {font-size:16px;}
+}
+@media(max-width:360px){
+  .grade-page .topic-list li.topic-available {gap:5px;}
+  .grade-page .topic-list .topic-start {padding-inline:7px;}
+  .grade-page .topic-name {font-size:16px;}
+}
