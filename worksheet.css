@@ -1,0 +1,12 @@
+.intro .intro-visual{display:block;width:100%;min-height:0;align-self:center;justify-self:center;margin:0;padding:0;border:0;border-radius:0;background:none}
+.intro .intro-visual img{display:block;width:100%;height:auto;margin:0 auto}
+@media(max-width:800px){
+ .intro .intro-visual{max-width:385px}
+}
+@media(max-width:640px){
+ .intro .intro-visual{max-width:384px;margin:22px auto 0}
+ .intro .desktop-break{display:inline}
+ .intro h1{font-size:clamp(26px,7.6vw,36px);letter-spacing:-.035em}
+ .intro p{font-size:clamp(16px,4.45vw,18px);line-height:1.63}
+ .intro .primary-link{min-height:48px}
+}
