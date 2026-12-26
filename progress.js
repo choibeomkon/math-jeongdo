@@ -25,8 +25,8 @@
           ["mathdegree.ms3.2-4.v1.trophy80.v1","2-4. 두 일차식의 곱","2-4_%EB%91%90_%EC%9D%BC%EC%B0%A8%EC%8B%9D%EC%9D%98_%EA%B3%B1%EC%9D%98_%EC%A0%84%EA%B0%9C_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-2-4","size":12},"24",null,6],
           ["mathkoni.factor-meaning.v2.trophy80.v1","2-5. 인수분해의 뜻과 공통인수","2-5_%EC%9D%B8%EC%88%98%EB%B6%84%ED%95%B4%EC%9D%98_%EB%9C%BB_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-2-5","size":20},"24",null,10],
           ["mathkoni.middle3.factor-perfect-square.v1.trophy80.v1","2-6. 완전제곱식의 인수분해","2-6_%EC%99%84%EC%A0%84%EC%A0%9C%EA%B3%B1%EC%8B%9D%EC%9D%98_%EC%9D%B8%EC%88%98%EB%B6%84%ED%95%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-2-6","size":30},"24",null,15],
-          ["math_step_difference_square_v2.trophy80.v1","2-7. 두 제곱의 차를 이용한 인수분해","2-7_%EC%A0%9C%EA%B3%B1%EC%9D%98_%EC%B0%A8%EC%9D%98_%EC%9D%B8%EC%88%98%EB%B6%84%ED%95%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-2-7","size":36},"24",null,18],
-          ["mathkoni-grade3-2-8-v1.trophy80.v1","2-8. 두 일차식의 곱으로 인수분해","2-8_%EB%91%90_%EC%9D%BC%EC%B0%A8%EC%8B%9D%EC%9D%98_%EA%B3%B1%EC%9C%BC%EB%A1%9C_%EC%9D%B8%EC%88%98%EB%B6%84%ED%95%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-2-8","size":30},"24",null,15],
+          ["math_step_difference_square_v2.trophy80.v1","2-7. 두 제곱의 차를 이용한 인수분해","2-7_%EC%A0%9C%EA%B3%B1%EC%9D%98_%EC%B0%A8%EC%9D%98_%EC%9D%B8%EC%88%98%EB%B6%84%ED%95%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-2-7","size":36},"25",null,18],
+          ["mathkoni-grade3-2-8-v1.trophy80.v1","2-8. 두 일차식의 곱으로 인수분해","2-8_%EB%91%90_%EC%9D%BC%EC%B0%A8%EC%8B%9D%EC%9D%98_%EA%B3%B1%EC%9C%BC%EB%A1%9C_%EC%9D%B8%EC%88%98%EB%B6%84%ED%95%B4_%EC%B5%9C%EC%A2%85%ED%99%95%EC%A0%95.html","trophy80-v8",{"id":"grade3-2-8","size":30},"25",null,15],
           ["mathkoni_app_2_9_v1.trophy80.v1","2-9. 인수분해의 활용","2-9_인수분해의_활용_최종확정.html","trophy80-v8",{"id":"grade3-2-9","size":10},"24",null,5]
         ]},
         {id:3,title:'Ⅲ. 이차방정식',units:[
@@ -237,7 +237,7 @@
       const n=M.prerequisites().filter(Boolean).length;
       content.append(el('p','record-note',active?'시험 진행 중 · '+d.active.answers.filter(a=>a!==null).length+'/'+d.active.questions.length+'문항 응답':n===required?'응시 가능 · '+total+'문항':'소단원 트로피 '+n+'/'+required+'개 · '+required+'개 획득 시 응시 가능'));
     }
-    const a=el('a','progress-link',active?'이어서 응시':'종합시험 보기');a.href='learn/'+entry.unit[2]+'?v=24';a.setAttribute('aria-label',entry.unit[1]+' '+a.textContent);content.append(a);
+    const a=el('a','progress-link',active?'이어서 응시':'종합시험 보기');a.href='learn/'+entry.unit[2]+'?v='+(entry.id===2?'25':'24');a.setAttribute('aria-label',entry.unit[1]+' '+a.textContent);content.append(a);
     return item.details;
   }
   function render(){

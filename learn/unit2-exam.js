@@ -85,7 +85,7 @@
    '<div class="actions"><button id="prev" '+(e.index===0?'disabled':'')+'>← 이전 문제</button><button id="next" '+(e.index===e.questions.length-1?'disabled':'')+'>다음 문제 →</button></div></div>'+
    '<details class="exam-map" id="map" '+(mapOpen?'open':'')+'><summary>문제 번호로 이동 · '+answered+'/'+e.questions.length+'</summary><div class="exam-map-grid">'+e.answers.map((v,i)=>'<button class="map-number '+(v!==null?'answered':'')+'" data-jump="'+i+'" aria-current="'+(i===e.index)+'" aria-label="'+(i+1)+'번 문제 '+(v!==null?'응답함':'미응답')+'">'+(i+1)+'</button>').join('')+'</div></details>'+
    '<button class="primary wide" id="submit" '+(answered!==e.questions.length||blocked?'disabled':'')+'>시험 제출하기 ('+answered+'/'+e.questions.length+')</button>'+
-   '<div class="actions"><a class="exam-btn" href="../grade3.html?v=24#unit-2">저장하고 나가기</a><button id="discard" '+(blocked?'disabled':'')+'>시험 포기하기</button></div>';
+   '<div class="actions"><a class="exam-btn" href="../grade3.html?v=25#unit-2">저장하고 나가기</a><button id="discard" '+(blocked?'disabled':'')+'>시험 포기하기</button></div>';
   $('map').ontoggle=()=>{mapOpen=$('map')?.open||false};
   A.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.choice)));
   A.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>move(Number(b.dataset.jump)));
@@ -113,7 +113,7 @@
  }
  function review(q,selected,label){
   return '<details class="review-item"><summary>'+esc(label)+' · '+esc(lessonName(q.unit-1))+'<span class="review-type">'+esc(q.name)+ '</span></summary><p>'+prose(lessonWording(q.prompt))+'</p>'+expression(q)+F.renderVisual(q)+
-   '<p class="wrong">선택한 답: '+F.answer(selected)+'</p><p class="correct">정답: '+F.answer(q.correct)+'</p><div class="explanation">'+prose(q.explain)+'</div><a href="'+M.href(q.unit-1,'')+'" aria-label="'+esc(lessonName(q.unit-1))+' 복습하기">이 소단원 복습하기 →</a></details>';
+   '<p class="wrong">선택한 답: '+F.answer(selected)+'</p><p class="correct">정답: '+F.answer(q.correct)+'</p><div class="explanation">'+prose(lessonExplanation(q))+'</div><a href="'+M.href(q.unit-1,'')+'" aria-label="'+esc(lessonName(q.unit-1))+' 복습하기">이 소단원 복습하기 →</a></details>';
  }
  function result(){
   if(!data.last)return go('home');
